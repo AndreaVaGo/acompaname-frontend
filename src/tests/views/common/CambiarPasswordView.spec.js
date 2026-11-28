@@ -178,4 +178,55 @@ describe("CambiarPasswordView", () => {
     expect(wrapper.text()).not.toContain("Revisa que la actual sea correcta");
     expect(authStore.token).toBe("token-de-prueba");
   });
+  // ACOM-265
+  test("cerrar sesiones pide confirmación antes de llamar al servidor", async () => {
+    const espia = vi.spyOn(UsuarioRepository.prototype, "cerrarSesiones").mockResolvedValue();
+    const { wrapper } = montarVista();
+
+    await wrapper.find("#cerrar-sesiones").trigger("click");
+
+    expect(wrapper.text()).toContain("¿Seguro?");
+    expect(espia).not.toHaveBeenCalled();
+  });
+
+  test("cancelar la confirmación no cierra ninguna sesión", async () => {
+    const espia = vi.spyOn(UsuarioRepository.prototype, "cerrarSesiones").mockResolvedValue();
+    const { wrapper, authStore } = montarVista();
+
+    await wrapper.find("#cerrar-sesiones").trigger("click");
+    await wrapper.find("#cancelar-cierre").trigger("click");
+
+    expect(wrapper.find("#cerrar-sesiones").exists()).toBe(true);
+    expect(espia).not.toHaveBeenCalled();
+    expect(authStore.token).toBe("token-de-prueba");
+  });
+
+  test("confirmar cierra las sesiones, también la de este dispositivo, y ofrece iniciar sesión", async () => {
+    const espia = vi.spyOn(UsuarioRepository.prototype, "cerrarSesiones").mockResolvedValue();
+    const { wrapper, authStore } = montarVista();
+
+    await wrapper.find("#cerrar-sesiones").trigger("click");
+    await wrapper.find("#confirmar-cierre").trigger("click");
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(espia).toHaveBeenCalledWith(1);
+    expect(wrapper.text()).toContain("Hemos cerrado tus sesiones en todos los dispositivos.");
+    expect(wrapper.find("#ir-al-login-sesiones").attributes("href")).toBe("/login");
+    expect(authStore.token).toBe("");
+    expect(authStore.estaAutenticado).toBe(false);
+  });
+
+  test("si el servidor falla al cerrar sesiones muestra el error y mantiene la sesión", async () => {
+    vi.spyOn(UsuarioRepository.prototype, "cerrarSesiones").mockRejectedValue(
+      new Error("Error al cerrar las sesiones")
+    );
+    const { wrapper, authStore } = montarVista();
+
+    await wrapper.find("#cerrar-sesiones").trigger("click");
+    await wrapper.find("#confirmar-cierre").trigger("click");
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(wrapper.text()).toContain("No se pudieron cerrar las sesiones");
+    expect(authStore.token).toBe("token-de-prueba");
+  });
 });
