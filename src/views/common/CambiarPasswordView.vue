@@ -36,6 +36,24 @@ async function llevarElCursorAlPrimerError() {
   }
 }
 
+// ACOM-265: cerrar la sesión en todos los dispositivos (con confirmación en dos pasos)
+const confirmandoCierre = ref(false);
+const errorCierre = ref("");
+const cierreHecho = ref(false);
+
+async function cerrarTodasLasSesiones() {
+  errorCierre.value = "";
+  try {
+    await usuarioRepository.cerrarSesiones(authStore.id);
+    cierreHecho.value = true;
+    confirmandoCierre.value = false;
+    // El token de este dispositivo también deja de valer
+    authStore.logout();
+  } catch (err) {
+    errorCierre.value = mensajeDeError(err, "No se pudieron cerrar las sesiones.");
+  }
+}
+
 async function handleSubmit() {
   exito.value = "";
 
@@ -144,6 +162,45 @@ async function handleSubmit() {
             Cambiar contraseña
           </button>
         </form>
+      </div>
+
+      <div class="cambiar-password__sesiones tarjeta-cristal">
+        <h2 class="titulo-seccion" data-icono="📱">Tus sesiones abiertas</h2>
+        <p class="cambiar-password__ayuda cambiar-password__ayuda--sesiones">
+          Si has entrado desde un ordenador que no es tuyo o crees que alguien
+          más ha usado tu cuenta, puedes cerrar la sesión en todos los
+          dispositivos a la vez. Tendrás que volver a iniciar sesión.
+        </p>
+
+        <p v-if="cierreHecho" class="cambiar-password__exito" role="status">
+          Hemos cerrado tus sesiones en todos los dispositivos.
+        </p>
+        <a v-if="cierreHecho" id="ir-al-login-sesiones" class="btn btn--secondary cambiar-password__login" href="/login">
+          Iniciar sesión
+        </a>
+
+        <p role="alert" v-if="errorCierre" class="cambiar-password__error">{{ errorCierre }}</p>
+
+        <template v-if="!cierreHecho">
+          <button
+            v-if="!confirmandoCierre"
+            id="cerrar-sesiones"
+            type="button"
+            class="btn btn--secondary"
+            @click="confirmandoCierre = true"
+          >
+            Cerrar sesión en todos los dispositivos
+          </button>
+          <div v-else class="cambiar-password__confirmacion">
+            <p>¿Seguro? También se cerrará la sesión en este dispositivo.</p>
+            <button id="confirmar-cierre" type="button" class="btn btn--primary" @click="cerrarTodasLasSesiones">
+              Sí, cerrar todas
+            </button>
+            <button id="cancelar-cierre" type="button" class="btn btn--secondary" @click="confirmandoCierre = false">
+              Cancelar
+            </button>
+          </div>
+        </template>
       </div>
     </div>
   </div>
@@ -263,6 +320,40 @@ async function handleSubmit() {
   padding: 10px 14px;
   border-radius: var(--radius-input);
   margin: -4px 0 16px;
+}
+
+.cambiar-password__sesiones {
+  --borde-tarjeta: var(--color-accent);
+  padding: 24px 32px 28px;
+  margin-top: 24px;
+}
+
+.cambiar-password__sesiones:hover {
+  transform: none;
+  box-shadow: var(--shadow-card);
+}
+
+.cambiar-password__sesiones::after {
+  display: none;
+}
+
+.cambiar-password__sesiones .titulo-seccion {
+  margin-top: 0;
+}
+
+.cambiar-password__ayuda--sesiones {
+  margin: 0 0 16px;
+}
+
+.cambiar-password__confirmacion {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cambiar-password__confirmacion p {
+  margin: 0;
+  font-weight: bold;
 }
 
 @media (max-width: 768px) {
