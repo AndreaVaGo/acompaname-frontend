@@ -54,6 +54,34 @@ async function cerrarTodasLasSesiones() {
   }
 }
 
+// ACOM-267: descargar todos los datos de la cuenta en un archivo JSON
+const descargando = ref(false);
+const errorDescarga = ref("");
+const descargaHecha = ref(false);
+
+async function descargarMisDatos() {
+  errorDescarga.value = "";
+  descargaHecha.value = false;
+  descargando.value = true;
+  try {
+    const datos = await usuarioRepository.descargarMisDatos(authStore.id);
+    const archivo = new Blob([JSON.stringify(datos, null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(archivo);
+    const enlace = document.createElement("a");
+    enlace.href = url;
+    enlace.download = "mis-datos-acompaname.json";
+    enlace.click();
+    URL.revokeObjectURL(url);
+    descargaHecha.value = true;
+  } catch (err) {
+    errorDescarga.value = mensajeDeError(err, "No se pudieron descargar tus datos.");
+  } finally {
+    descargando.value = false;
+  }
+}
+
 async function handleSubmit() {
   exito.value = "";
 
@@ -162,6 +190,30 @@ async function handleSubmit() {
             Cambiar contraseña
           </button>
         </form>
+      </div>
+
+      <div class="cambiar-password__sesiones tarjeta-cristal">
+        <h2 class="titulo-seccion" data-icono="📦">Tus datos</h2>
+        <p class="cambiar-password__ayuda cambiar-password__ayuda--sesiones">
+          Descarga en un archivo todo lo que Acompáñame guarda de ti: tu
+          cuenta, tu perfil, tus solicitudes, pagos, valoraciones y los
+          mensajes que has escrito. No incluye tu contraseña.
+        </p>
+
+        <p v-if="descargaHecha" class="cambiar-password__exito" role="status">
+          Archivo descargado. Guárdalo en un sitio seguro: contiene datos personales.
+        </p>
+        <p role="alert" v-if="errorDescarga" class="cambiar-password__error">{{ errorDescarga }}</p>
+
+        <button
+          id="descargar-datos"
+          type="button"
+          class="btn btn--secondary"
+          :disabled="descargando"
+          @click="descargarMisDatos"
+        >
+          {{ descargando ? "Preparando el archivo…" : "Descargar mis datos" }}
+        </button>
       </div>
 
       <div class="cambiar-password__sesiones tarjeta-cristal">
