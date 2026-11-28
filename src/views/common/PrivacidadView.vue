@@ -179,6 +179,14 @@ const emailContacto = EMAIL_CONTACTO;
           >www.aepd.es</a
         >).
       </p>
+      <p>
+        Además, no hace falta que nos escribas para acceder a tus datos: desde
+        «Cambiar contraseña», en la tarjeta «Tus datos», puedes descargar en
+        un archivo todo lo que guardamos de ti (tu cuenta, tu perfil, tus
+        solicitudes, pagos, valoraciones y los mensajes que has escrito). No
+        incluye tu contraseña ni la dirección secreta de tu calendario
+        externo.
+      </p>
     </section>
 
     <section>
