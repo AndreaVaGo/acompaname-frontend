@@ -121,4 +121,10 @@ describe("PrivacidadView", () => {
     expect(wrapper.text()).toContain("cerca de un lugar");
     expect(wrapper.text()).toContain("Nominatim no recibe los datos de tu cuenta");
   });
+  test("explica que se pueden descargar los datos desde la cuenta (ACOM-267)", () => {
+    const wrapper = montarVista();
+
+    expect(wrapper.text()).toContain("Tus datos");
+    expect(wrapper.text()).toContain("descargar");
+  });
 });
