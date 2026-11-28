@@ -28,6 +28,15 @@ export default class UsuarioRepository extends Repository {
     if (!response.ok) await lanzarError(response, "Error al cerrar las sesiones");
   }
 
+  // ACOM-267: todos los datos de la cuenta, para que la persona pueda guardarlos
+  async descargarMisDatos(id) {
+    const response = await fetch(`${this.uri}/usuarios/${id}/mis-datos`, {
+      headers: this.getHeaders(),
+    });
+    if (!response.ok) await lanzarError(response, "Error al descargar tus datos");
+    return response.json();
+  }
+
   async actualizarContacto(id, nombre, email, telefono) {
     const response = await fetch(`${this.uri}/usuarios/${id}/contacto`, {
       method: "PATCH",
