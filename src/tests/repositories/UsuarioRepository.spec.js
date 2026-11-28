@@ -76,6 +76,32 @@ describe("UsuarioRepository", () => {
     expect(fallo.detalle).toBe("La contraseña actual no es correcta");
   });
 
+  test("cerrarSesiones llama a POST /usuarios/{id}/cerrar-sesiones (ACOM-265)", async () => {
+    const fetchFalso = prepararFetch({});
+    const repository = new UsuarioRepository();
+
+    await repository.cerrarSesiones(5);
+
+    expect(fetchFalso.mock.calls[0][0]).toBe(
+      "http://localhost:8080/api/v1/usuarios/5/cerrar-sesiones"
+    );
+    expect(fetchFalso.mock.calls[0][1].method).toBe("POST");
+  });
+
+  test("cerrarSesiones lanza un error si el backend responde con fallo", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue({ ok: false });
+    const repository = new UsuarioRepository();
+
+    let mensaje = "";
+    try {
+      await repository.cerrarSesiones(5);
+    } catch (error) {
+      mensaje = error.message;
+    }
+
+    expect(mensaje).toBe("Error al cerrar las sesiones");
+  });
+
   test("actualizarContacto envía nombre, email y teléfono con PATCH", async () => {
     const fetchFalso = prepararFetch({ id: 5, nombre: "Ana Nueva" });
     const repository = new UsuarioRepository();
