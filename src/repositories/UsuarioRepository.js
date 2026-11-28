@@ -19,6 +19,15 @@ export default class UsuarioRepository extends Repository {
     if (!response.ok) await lanzarError(response, "Error al cambiar la contraseña");
   }
 
+  async cerrarSesiones(id) {
+    const response = await fetch(`${this.uri}/usuarios/${id}/cerrar-sesiones`, {
+      method: "POST",
+      headers: this.getHeaders(),
+    });
+    // El backend responde 204 (sin cuerpo)
+    if (!response.ok) await lanzarError(response, "Error al cerrar las sesiones");
+  }
+
   async actualizarContacto(id, nombre, email, telefono) {
     const response = await fetch(`${this.uri}/usuarios/${id}/contacto`, {
       method: "PATCH",
