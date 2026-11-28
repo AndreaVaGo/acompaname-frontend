@@ -229,4 +229,41 @@ describe("CambiarPasswordView", () => {
     expect(wrapper.text()).toContain("No se pudieron cerrar las sesiones");
     expect(authStore.token).toBe("token-de-prueba");
   });
+  // ACOM-267
+  test("descargar mis datos pide los datos y guarda un archivo json", async () => {
+    const datos = { cuenta: { nombre: "Ana" } };
+    const espia = vi
+      .spyOn(UsuarioRepository.prototype, "descargarMisDatos")
+      .mockResolvedValue(datos);
+    globalThis.URL.createObjectURL = vi.fn(() => "blob:falso");
+    globalThis.URL.revokeObjectURL = vi.fn();
+    const clic = vi
+      .spyOn(HTMLAnchorElement.prototype, "click")
+      .mockImplementation(() => {});
+    const { wrapper } = montarVista();
+
+    await wrapper.find("#descargar-datos").trigger("click");
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(espia).toHaveBeenCalledWith(1);
+    expect(globalThis.URL.createObjectURL).toHaveBeenCalledTimes(1);
+    expect(clic).toHaveBeenCalledTimes(1);
+    expect(globalThis.URL.revokeObjectURL).toHaveBeenCalledWith("blob:falso");
+    expect(wrapper.text()).toContain("Archivo descargado.");
+  });
+
+  test("si falla la descarga de mis datos muestra el error y no crea ningún archivo", async () => {
+    vi.spyOn(UsuarioRepository.prototype, "descargarMisDatos").mockRejectedValue(
+      new Error("Error al descargar tus datos")
+    );
+    globalThis.URL.createObjectURL = vi.fn();
+    const { wrapper } = montarVista();
+
+    await wrapper.find("#descargar-datos").trigger("click");
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(wrapper.text()).toContain("No se pudieron descargar tus datos");
+    expect(globalThis.URL.createObjectURL).not.toHaveBeenCalled();
+    expect(wrapper.text()).not.toContain("Archivo descargado.");
+  });
 });
