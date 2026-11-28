@@ -102,6 +102,32 @@ describe("UsuarioRepository", () => {
     expect(mensaje).toBe("Error al cerrar las sesiones");
   });
 
+  test("descargarMisDatos pide GET /usuarios/{id}/mis-datos y devuelve el json (ACOM-267)", async () => {
+    const fetchFalso = prepararFetch({ cuenta: { nombre: "Ana" } });
+    const repository = new UsuarioRepository();
+
+    const datos = await repository.descargarMisDatos(5);
+
+    expect(fetchFalso.mock.calls[0][0]).toBe(
+      "http://localhost:8080/api/v1/usuarios/5/mis-datos"
+    );
+    expect(datos.cuenta.nombre).toBe("Ana");
+  });
+
+  test("descargarMisDatos lanza un error si el backend responde con fallo", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue({ ok: false });
+    const repository = new UsuarioRepository();
+
+    let mensaje = "";
+    try {
+      await repository.descargarMisDatos(5);
+    } catch (error) {
+      mensaje = error.message;
+    }
+
+    expect(mensaje).toBe("Error al descargar tus datos");
+  });
+
   test("actualizarContacto envía nombre, email y teléfono con PATCH", async () => {
     const fetchFalso = prepararFetch({ id: 5, nombre: "Ana Nueva" });
     const repository = new UsuarioRepository();
