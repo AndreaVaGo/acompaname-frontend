@@ -127,4 +127,37 @@ describe("PrivacidadView", () => {
     expect(wrapper.text()).toContain("Tus datos");
     expect(wrapper.text()).toContain("descargar");
   });
+
+  // ACOM-269
+  test("dice que Acompáñame es intermediaria y que la persona cuidadora usa los datos solo para el servicio", () => {
+    const wrapper = montarVista();
+
+    expect(wrapper.text()).toContain("Acompáñame actúa como intermediaria");
+    expect(wrapper.text()).toContain("a usarlos solo para eso");
+  });
+
+  test("incluye los datos de mensajes, sugerencias, verificaciones, calendario y pagos", () => {
+    const wrapper = montarVista();
+
+    expect(wrapper.text()).toContain("Mensajes:");
+    expect(wrapper.text()).toContain("Sugerencias:");
+    expect(wrapper.text()).toContain("Verificaciones de la persona cuidadora:");
+    expect(wrapper.text()).toContain("se guarda cifrada");
+    expect(wrapper.text()).toContain("Pagos:");
+  });
+
+  test("dice quién ve los mensajes y qué ve el equipo administrador", () => {
+    const wrapper = montarVista();
+
+    expect(wrapper.text()).toContain("los ven solo la familia y la persona cuidadora de esa solicitud");
+    expect(wrapper.text()).toContain("El equipo administrador de Acompáñame puede revisar");
+  });
+
+  test("avisa de cómo funcionarán los pagos reales y la comunicación a la Agencia Tributaria", () => {
+    const wrapper = montarVista();
+
+    expect(wrapper.text()).toContain("proveedor de pagos autorizado");
+    expect(wrapper.text()).toContain("no guardará datos de tarjetas");
+    expect(wrapper.text()).toContain("Agencia Tributaria");
+  });
 });
