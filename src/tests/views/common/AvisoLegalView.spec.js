@@ -63,4 +63,12 @@ describe("AvisoLegalView", () => {
       "mailto:" + EMAIL_CONTACTO,
     );
   });
+
+  // ACOM-269
+  test("dice que Acompáñame es intermediaria y no la empleadora", () => {
+    const wrapper = montarVista();
+
+    expect(wrapper.text()).toContain("actúa solo como intermediaria");
+    expect(wrapper.text()).toContain("no es la empleadora");
+  });
 });
