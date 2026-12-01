@@ -9,7 +9,7 @@ const emailContacto = EMAIL_CONTACTO;
   <div class="pantalla">
     <div class="legal tarjeta-cristal">
     <h1>Aviso legal</h1>
-    <p class="legal__fecha">Última actualización: octubre de 2026</p>
+    <p class="legal__fecha">Última actualización: diciembre de 2026</p>
 
     <section>
       <h2>1. Datos identificativos</h2>
@@ -33,6 +33,11 @@ const emailContacto = EMAIL_CONTACTO;
         dependientes, de cualquier edad. Se trata de un proyecto formativo y de demostración:
         no presta un servicio comercial real, y los pagos que se muestran son
         simulados.
+      </p>
+      <p>
+        Acompáñame actúa solo como intermediaria entre familias y personas
+        cuidadoras, que son profesionales independientes: no es la empleadora
+        de ninguna de ellas ni presta los cuidados.
       </p>
     </section>
 
