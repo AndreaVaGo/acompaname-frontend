@@ -9,7 +9,7 @@ const emailContacto = EMAIL_CONTACTO;
   <div class="pantalla">
     <div class="legal tarjeta-cristal">
     <h1>Política de privacidad</h1>
-    <p class="legal__fecha">Última actualización: noviembre de 2026</p>
+    <p class="legal__fecha">Última actualización: diciembre de 2026</p>
 
     <p class="legal__aviso">
       Acompáñame es un proyecto formativo y de demostración. Este texto es una
@@ -24,6 +24,12 @@ const emailContacto = EMAIL_CONTACTO;
         {{ titular }}, como autora del proyecto. Contacto:
         <a :href="`mailto:${emailContacto}`">{{ emailContacto }}</a>
       </p>
+      <p>
+        Acompáñame actúa como intermediaria. La persona cuidadora que recibe una
+        solicitud usa sus datos para prestar ese servicio y se compromete, en
+        los términos de uso, a usarlos solo para eso, a mantenerlos en secreto
+        y a no conservarlos cuando el servicio termine.
+      </p>
     </section>
 
     <section>
@@ -31,7 +37,8 @@ const emailContacto = EMAIL_CONTACTO;
       <ul>
         <li>
           <strong>Datos de la cuenta:</strong> nombre, correo electrónico,
-          contraseña (almacenada cifrada) y rol (familia o persona cuidadora).
+          teléfono, contraseña (almacenada cifrada) y rol (familia o persona
+          cuidadora).
         </li>
         <li>
           <strong>Datos del perfil de persona cuidadora:</strong> especialidad, años de
@@ -45,6 +52,27 @@ const emailContacto = EMAIL_CONTACTO;
         </li>
         <li>
           <strong>Valoraciones:</strong> puntuación, comentario y fecha.
+        </li>
+        <li>
+          <strong>Mensajes:</strong> los mensajes que escribes en el chat de
+          una solicitud, con su fecha.
+        </li>
+        <li>
+          <strong>Sugerencias:</strong> el texto que nos envías y su fecha.
+        </li>
+        <li>
+          <strong>Verificaciones de la persona cuidadora:</strong> el tipo de
+          dato verificado (por ejemplo, una titulación), la referencia que
+          aporta y el resultado de la revisión.
+        </li>
+        <li>
+          <strong>Disponibilidad y calendario externo:</strong> las horas en que
+          la persona cuidadora no está disponible y, si vincula un calendario
+          externo, su dirección secreta, que se guarda cifrada y solo se usa
+          para marcar esas horas como ocupadas.
+        </li>
+        <li>
+          <strong>Pagos:</strong> importe, estado y fecha de cada servicio.
         </li>
         <li>
           <strong>Fichajes del servicio:</strong> la hora a la que la persona
@@ -73,7 +101,9 @@ const emailContacto = EMAIL_CONTACTO;
         Para gestionar tu cuenta, permitir que las familias encuentren
         personas cuidadoras y soliciten servicios, que las personas cuidadoras
         gestionen esas solicitudes, simular el pago, publicar las valoraciones de los
-        servicios y dejar constancia de la hora de inicio y de fin de cada servicio.
+        servicios, dejar constancia de la hora de inicio y de fin de cada servicio,
+        permitir el chat entre las dos partes de una solicitud, revisar las
+        verificaciones de las personas cuidadoras y recoger tus sugerencias.
       </p>
     </section>
 
@@ -84,6 +114,14 @@ const emailContacto = EMAIL_CONTACTO;
           La <strong>familia</strong> ve el perfil público de la persona cuidadora, y la
           <strong>persona cuidadora</strong> elegida ve los datos de las solicitudes que
           recibe.
+        </li>
+        <li>
+          Los <strong>mensajes</strong> de una solicitud los ven solo la familia
+          y la persona cuidadora de esa solicitud.
+        </li>
+        <li>
+          El equipo administrador de Acompáñame puede revisar las
+          <strong>verificaciones</strong> y leer las <strong>sugerencias</strong>.
         </li>
         <li>
           Las <strong>valoraciones</strong> son públicas en el perfil de la
@@ -142,6 +180,17 @@ const emailContacto = EMAIL_CONTACTO;
       <p>
         Los pagos son simulados: no se procesan pagos reales ni se recogen
         datos bancarios.
+      </p>
+      <p>
+        Cuando Acompáñame funcione con pagos reales, los procesará un proveedor
+        de pagos autorizado, que recibirá los datos necesarios para cobrar a la
+        familia y pagar a la persona cuidadora (como el nombre, el correo, el
+        importe y, para la persona cuidadora, los datos que exige la ley para
+        identificarla y abonarle el dinero). Acompáñame no guardará datos de
+        tarjetas ni de cuentas bancarias. Además, la normativa fiscal puede
+        obligar a comunicar a la Agencia Tributaria datos de las personas
+        cuidadoras y de los importes de los servicios. Esta política se
+        actualizará antes de activar los pagos reales.
       </p>
     </section>
 
