@@ -54,7 +54,7 @@ export const GRUPOS = [
     edades: "De 18 a 64 años",
     edadMin: 18,
     edadMax: 64,
-    ejemploNombre: "Marta Gómez",
+    ejemploNombre: "Marta",
     ejemploEdad: "45",
     ejemploNotas:
       "Horario de medicación, alergias, movilidad, rutinas diarias, cualquier detalle que la persona cuidadora deba conocer...",
@@ -67,7 +67,7 @@ export const GRUPOS = [
     edades: "65 años o más",
     edadMin: 65,
     edadMax: 120,
-    ejemploNombre: "Antonio Serrano",
+    ejemploNombre: "Antonio",
     ejemploEdad: "81",
     ejemploNotas:
       "Horario de medicación, alergias, rutinas diarias, movilidad, cualquier detalle que la persona cuidadora deba conocer...",
@@ -80,7 +80,7 @@ export const GRUPOS = [
     edades: "A cualquier edad",
     edadMin: 0,
     edadMax: 120,
-    ejemploNombre: "Carmen Ruiz",
+    ejemploNombre: "Carmen",
     ejemploEdad: "34",
     ejemploNotas:
       "Apoyos que necesita, medicación, alergias, movilidad, cómo se comunica, rutinas diarias...",
