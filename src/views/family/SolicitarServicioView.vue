@@ -52,7 +52,8 @@ const horaFin = ref("");
 const MAX_PERSONAS = 5;
 const personas = ref([{ nombre: "", edad: "" }]);
 const necesidades = ref([]);
-const notas = ref("");
+// Casilla de consentimiento explícito para tratar los datos de la persona cuidada (nunca marcada de inicio)
+const consentimiento = ref(false);
 // Aviso general (arriba del botón) y errores de cada campo: { campo: "mensaje" }
 const error = ref("");
 const errores = ref({});
@@ -172,7 +173,7 @@ function datosDelFormulario() {
     horaInicio: horaInicio.value,
     horaFin: horaFin.value,
     personas: lista,
-    notas: notas.value,
+    consentimiento: consentimiento.value,
   };
 }
 
@@ -186,7 +187,7 @@ function idDelCampo(campo) {
     fechaFin: "fecha-fin",
     horaInicio: "hora-inicio",
     horaFin: "hora-fin",
-    notas: "notas",
+    consentimiento: "consentimiento",
   };
   if (fijos[campo]) {
     return fijos[campo];
@@ -268,7 +269,6 @@ async function enviarSolicitud() {
       direccion: direccionCompleta(),
       personas: personasParaEnviar(),
       grupoEdad: grupoEdad.value,
-      notas: notas.value,
       fechaCuidado: fechaInicio.value,
       fechaFin: fechaFin.value || null,
       horaInicio: horaInicio.value,
@@ -276,6 +276,7 @@ async function enviarSolicitud() {
       familiaId: authStore.id,
       cuidadorId: Number(cuidadorId),
       necesidades: necesidades.value,
+      consentimiento: consentimiento.value,
     });
     router.push({ name: "confirmacion", query: { id: solicitudCreada.id } });
   } catch (err) {
@@ -599,17 +600,29 @@ async function enviarSolicitud() {
               {{ cuidado.nombre }}
             </label>
           </div>
-
-          <label for="notas">Información sobre la persona cuidada</label>
-          <textarea
-            id="notas"
-            v-model="notas"
-            :aria-invalid="ariaInvalido('notas')"
-            :aria-describedby="ariaDescrito('notas')"
-            :placeholder="grupo.ejemploNotas"
-          ></textarea>
-          <p v-if="errores.notas" id="error-notas" class="campo-error">{{ errores.notas }}</p>
         </template>
+
+        <div class="solicitar__consentimiento">
+          <label class="solicitar__consentimiento-check" for="consentimiento">
+            <input
+              type="checkbox"
+              id="consentimiento"
+              aria-required="true"
+              :aria-invalid="ariaInvalido('consentimiento')"
+              :aria-describedby="ariaDescrito('consentimiento')"
+              v-model="consentimiento"
+            />
+            <span>
+              Acepto que Acompáñame trate los datos de la persona cuidada (nombre, edad,
+              dirección y necesidades de cuidado, que pueden referirse a su salud) y los
+              comparta solo con la persona cuidadora elegida, para gestionar esta solicitud.
+              Confirmo que soy quien la cuida o que tengo su permiso para darlos. Más
+              información en la
+              <RouterLink to="/privacidad" target="_blank">política de privacidad</RouterLink>.
+            </span>
+          </label>
+          <p v-if="errores.consentimiento" id="error-consentimiento" class="campo-error">{{ errores.consentimiento }}</p>
+        </div>
 
         <div v-if="estimacion" class="solicitar__precio" data-testid="precio-estimado">
           <p class="solicitar__titulo-grupo">Precio estimado</p>
@@ -739,6 +752,31 @@ async function enviarSolicitud() {
     border-radius: var(--radius-input);
     background-color: var(--color-white);
     cursor: pointer;
+  }
+
+  /* Casilla de consentimiento: mismo aspecto que las de necesidades, pero con un texto largo */
+  & .solicitar__consentimiento-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-weight: normal;
+    font-size: 0.95rem;
+    margin-top: 16px;
+    margin-bottom: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-input);
+    background-color: var(--color-white);
+    cursor: pointer;
+  }
+
+  & .solicitar__consentimiento-check input {
+    accent-color: var(--color-accent);
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    margin: 2px 0 0;
+    flex-shrink: 0;
   }
 
   & .solicitar__check--marcado {
