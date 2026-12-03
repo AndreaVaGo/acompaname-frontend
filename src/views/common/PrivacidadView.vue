@@ -211,6 +211,13 @@ const emailContacto = EMAIL_CONTACTO;
         persona los necesita para su historial.
       </p>
       <p>
+        Si eres familia, además se borran los datos de la persona cuidada de
+        tus solicitudes: su nombre, la dirección o el lugar del cuidado y las
+        necesidades indicadas. Solo se conservan el tipo de cuidado, las
+        fechas, el estado y la edad, para que la persona cuidadora mantenga su
+        historial.
+      </p>
+      <p>
         Los registros técnicos con la dirección IP de los intentos fallidos de
         inicio de sesión se conservan durante 30 días.
       </p>
