@@ -53,6 +53,11 @@ async function elegirGrupo(wrapper, codigo) {
 }
 
 // Rellena la hora de inicio y la de fin (por defecto, de 9:00 a 12:00)
+// La casilla de consentimiento es obligatoria para enviar la solicitud
+async function marcarConsentimiento(wrapper) {
+  await wrapper.find("#consentimiento").setValue(true);
+}
+
 async function elegirHoras(wrapper, inicio = "09:00", fin = "12:00") {
   await wrapper.find("#hora-inicio").setValue(inicio);
   await wrapper.find("#hora-fin").setValue(fin);
@@ -114,6 +119,7 @@ describe("SolicitarServicioView", () => {
 
     const { wrapper } = await montarVista();
 
+    await marcarConsentimiento(wrapper);
     await wrapper.find("form").trigger("submit.prevent");
 
     expect(wrapper.text()).toContain(
@@ -142,8 +148,8 @@ describe("SolicitarServicioView", () => {
     await elegirGrupo(wrapper, "MAYORES");
     await wrapper.find("#paciente").setValue("Antonio Serrano");
     await wrapper.find("#edad").setValue("81");
-    await wrapper.find("#notas").setValue("Alergia a la penicilina");
 
+    await marcarConsentimiento(wrapper);
     await wrapper.find("form").trigger("submit.prevent");
     await new Promise((resolve) => setTimeout(resolve, 0));
 
@@ -152,7 +158,6 @@ describe("SolicitarServicioView", () => {
       direccion: "Hospital de Cabueñes, Planta 2, habitación 214",
       personas: [{ nombre: "Antonio Serrano", edad: 81, grupoEdad: "MAYORES" }],
       grupoEdad: "MAYORES",
-      notas: "Alergia a la penicilina",
       fechaCuidado: "2026-10-10",
       fechaFin: null,
       horaInicio: "09:00",
@@ -160,6 +165,7 @@ describe("SolicitarServicioView", () => {
       familiaId: 1,
       cuidadorId: 3,
       necesidades: [],
+      consentimiento: true,
     });
     expect(router.currentRoute.value.name).toBe("confirmacion");
     expect(router.currentRoute.value.query.id).toBe("9");
@@ -186,6 +192,7 @@ describe("SolicitarServicioView", () => {
     await wrapper.find("#paciente").setValue("Antonio Serrano");
     await wrapper.find("#edad").setValue("81");
 
+    await marcarConsentimiento(wrapper);
     await wrapper.find("form").trigger("submit.prevent");
     await new Promise((resolve) => setTimeout(resolve, 0));
 
@@ -219,6 +226,7 @@ describe("SolicitarServicioView", () => {
     await wrapper.find("#paciente").setValue("Antonio Serrano");
     await wrapper.find("#edad").setValue("81");
 
+    await marcarConsentimiento(wrapper);
     await wrapper.find("form").trigger("submit.prevent");
 
     expect(wrapper.text()).toContain(
@@ -247,6 +255,7 @@ describe("SolicitarServicioView", () => {
     await wrapper.find("#paciente").setValue("Antonio Serrano");
     await wrapper.find("#edad").setValue("81");
 
+    await marcarConsentimiento(wrapper);
     await wrapper.find("form").trigger("submit.prevent");
     await new Promise((resolve) => setTimeout(resolve, 0));
 
@@ -275,6 +284,7 @@ describe("SolicitarServicioView", () => {
     await wrapper.find("#paciente").setValue("Antonio Serrano");
     await wrapper.find("#edad").setValue("81");
 
+    await marcarConsentimiento(wrapper);
     await wrapper.find("form").trigger("submit.prevent");
     await new Promise((resolve) => setTimeout(resolve, 0));
 
@@ -322,6 +332,7 @@ describe("SolicitarServicioView", () => {
     await wrapper.find("#necesidad-movilidad").setValue(true);
     await wrapper.find("#necesidad-nocturno").setValue(true);
 
+    await marcarConsentimiento(wrapper);
     await wrapper.find("form").trigger("submit.prevent");
     await new Promise((resolve) => setTimeout(resolve, 0));
 
@@ -353,6 +364,7 @@ describe("SolicitarServicioView", () => {
     await wrapper.find("#necesidad-higiene").setValue(true);
     await wrapper.find("#necesidad-higiene").setValue(false);
 
+    await marcarConsentimiento(wrapper);
     await wrapper.find("form").trigger("submit.prevent");
     await new Promise((resolve) => setTimeout(resolve, 0));
 
@@ -402,6 +414,7 @@ describe("SolicitarServicioView", () => {
     await wrapper.find("#paciente").setValue("Antonio Serrano");
     await wrapper.find("#edad").setValue("81");
 
+    await marcarConsentimiento(wrapper);
     await wrapper.find("form").trigger("submit.prevent");
 
     expect(wrapper.text()).toContain(
@@ -430,6 +443,7 @@ describe("SolicitarServicioView", () => {
     await wrapper.find("#paciente").setValue("Antonio Serrano");
     await wrapper.find("#edad").setValue("81");
 
+    await marcarConsentimiento(wrapper);
     await wrapper.find("form").trigger("submit.prevent");
 
     expect(wrapper.text()).toContain(
@@ -479,7 +493,56 @@ describe("SolicitarServicioView", () => {
     expect(wrapper.text().toLowerCase()).not.toContain("paciente");
     expect(wrapper.text()).toContain("Nombre de la persona cuidada");
     expect(wrapper.text()).toContain("Edad de la persona cuidada");
-    expect(wrapper.text()).toContain("Información sobre la persona cuidada");
+    expect(wrapper.text()).toContain("Acepto que Acompáñame trate los datos de la persona cuidada");
+  });
+
+  test("la casilla de consentimiento empieza sin marcar y no hay cuadro de texto libre", async () => {
+    vi.spyOn(CuidadorRepository.prototype, "getById").mockResolvedValue({
+      usuarioNombre: "Pepe",
+    });
+
+    const { wrapper } = await montarVista();
+    await elegirGrupo(wrapper, "MAYORES");
+
+    expect(wrapper.find("#consentimiento").element.checked).toBe(false);
+    expect(wrapper.find("#notas").exists()).toBe(false);
+    expect(wrapper.find("textarea").exists()).toBe(false);
+  });
+
+  test("la casilla de consentimiento enlaza a la política de privacidad", async () => {
+    vi.spyOn(CuidadorRepository.prototype, "getById").mockResolvedValue({
+      usuarioNombre: "Pepe",
+    });
+
+    const { wrapper } = await montarVista();
+
+    const enlace = wrapper.find(".solicitar__consentimiento a");
+    expect(enlace.attributes("href")).toBe("/privacidad");
+    expect(enlace.attributes("target")).toBe("_blank");
+  });
+
+  test("sin marcar el consentimiento no se envía la solicitud y se avisa en la casilla", async () => {
+    vi.spyOn(CuidadorRepository.prototype, "getById").mockResolvedValue({
+      usuarioNombre: "Pepe",
+    });
+    const createSpy = vi
+      .spyOn(SolicitudRepository.prototype, "create")
+      .mockResolvedValue({ id: 9 });
+
+    const { wrapper } = await montarVista();
+    await wrapper.findAll(".solicitar__opcion")[1].trigger("click");
+    await wrapper.find("#fecha").setValue("2030-10-10");
+    await elegirHoras(wrapper);
+    await wrapper.find("#direccion").setValue("Calle Uría 10, Oviedo");
+    await elegirGrupo(wrapper, "MAYORES");
+    await wrapper.find("#paciente").setValue("Antonio Serrano");
+    await wrapper.find("#edad").setValue("81");
+
+    await wrapper.find("form").trigger("submit.prevent");
+
+    expect(createSpy).not.toHaveBeenCalled();
+    expect(wrapper.find("#error-consentimiento").exists()).toBe(true);
+    expect(wrapper.find("#consentimiento").attributes("aria-invalid")).toBe("true");
   });
 
   test("los textos de ejemplo cambian según el grupo elegido", async () => {
@@ -492,18 +555,12 @@ describe("SolicitarServicioView", () => {
     await elegirGrupo(wrapper, "BEBES");
     expect(wrapper.find("#paciente").attributes("placeholder")).toBe("Lucía");
     expect(wrapper.find("#edad").attributes("placeholder")).toBe("1");
-    expect(wrapper.find("#notas").attributes("placeholder")).toContain(
-      "Pediatra",
-    );
 
     await elegirGrupo(wrapper, "MAYORES");
     expect(wrapper.find("#paciente").attributes("placeholder")).toBe(
       "Antonio Serrano",
     );
     expect(wrapper.find("#edad").attributes("placeholder")).toBe("81");
-    expect(wrapper.find("#notas").attributes("placeholder")).not.toContain(
-      "Pediatra",
-    );
   });
 
   test("la edad acepta solo los años del grupo elegido", async () => {
@@ -555,6 +612,7 @@ describe("SolicitarServicioView", () => {
     await elegirHoras(wrapper);
     await wrapper.find("#direccion").setValue("Calle Uría 10, Oviedo");
 
+    await marcarConsentimiento(wrapper);
     await wrapper.find("form").trigger("submit.prevent");
 
     expect(wrapper.text()).toContain(
@@ -581,6 +639,7 @@ describe("SolicitarServicioView", () => {
     await wrapper.find("#paciente").setValue("Lucía");
     await wrapper.find("#edad").setValue("5");
 
+    await marcarConsentimiento(wrapper);
     await wrapper.find("form").trigger("submit.prevent");
 
     expect(wrapper.text()).toContain(
@@ -607,6 +666,7 @@ describe("SolicitarServicioView", () => {
     await wrapper.find("#paciente").setValue("Lucía");
     await wrapper.find("#edad").setValue("0");
 
+    await marcarConsentimiento(wrapper);
     await wrapper.find("form").trigger("submit.prevent");
     await new Promise((resolve) => setTimeout(resolve, 0));
 
@@ -648,6 +708,7 @@ describe("SolicitarServicioView", () => {
     await wrapper.find("#paciente").setValue("Antonio Serrano");
     await wrapper.find("#edad").setValue("81");
 
+    await marcarConsentimiento(wrapper);
     await wrapper.find("form").trigger("submit.prevent");
 
     expect(wrapper.text()).toContain(
@@ -674,6 +735,7 @@ describe("SolicitarServicioView", () => {
     await wrapper.find("#paciente").setValue("Antonio Serrano");
     await wrapper.find("#edad").setValue("81");
 
+    await marcarConsentimiento(wrapper);
     await wrapper.find("form").trigger("submit.prevent");
 
     expect(wrapper.text()).toContain(
@@ -701,6 +763,7 @@ describe("SolicitarServicioView", () => {
     await wrapper.find("#paciente").setValue("Antonio Serrano");
     await wrapper.find("#edad").setValue("81");
 
+    await marcarConsentimiento(wrapper);
     await wrapper.find("form").trigger("submit.prevent");
 
     expect(wrapper.text()).toContain(
@@ -728,6 +791,7 @@ describe("SolicitarServicioView", () => {
     await wrapper.find("#paciente").setValue("Antonio Serrano");
     await wrapper.find("#edad").setValue("81");
 
+    await marcarConsentimiento(wrapper);
     await wrapper.find("form").trigger("submit.prevent");
     await new Promise((resolve) => setTimeout(resolve, 0));
 
