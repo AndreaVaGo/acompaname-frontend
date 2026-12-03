@@ -42,6 +42,7 @@ async function montarVista() {
 }
 
 async function enviar(wrapper) {
+  await wrapper.find("#consentimiento").setValue(true);
   await wrapper.find("form").trigger("submit.prevent");
   await new Promise((resolve) => setTimeout(resolve, 0));
 }
@@ -150,15 +151,15 @@ describe("SolicitarServicioView · errores por campo", () => {
   test("cuando el servidor devuelve errores por campo, se marcan en pantalla", async () => {
     const error = new Error("Error en la petición POST");
     error.status = 400;
-    error.detalle = JSON.stringify({ notas: "Texto demasiado largo" });
+    error.detalle = JSON.stringify({ direccion: "Dirección no válida" });
     vi.spyOn(SolicitudRepository.prototype, "create").mockRejectedValue(error);
     wrapper = await montarVista();
     await rellenarTodoMenosLaFecha(wrapper);
     await wrapper.find("#fecha").setValue("2026-02-01");
     await enviar(wrapper);
 
-    expect(wrapper.find("#error-notas").text()).toBe("Texto demasiado largo");
-    expect(wrapper.find("#notas").attributes("aria-invalid")).toBe("true");
+    expect(wrapper.find("#error-direccion").text()).toBe("Dirección no válida");
+    expect(wrapper.find("#direccion").attributes("aria-invalid")).toBe("true");
     expect(wrapper.find(".solicitar__error").text()).toBe(
       "Revisa los campos marcados en rojo.",
     );
