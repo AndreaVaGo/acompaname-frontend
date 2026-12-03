@@ -21,7 +21,7 @@ function solicitudCorrecta(cambios = {}) {
     horaInicio: "09:00",
     horaFin: "13:00",
     personas: [{ nombre: "Lucía", edad: "1" }],
-    notas: "",
+    consentimiento: true,
     ...cambios,
   };
 }
@@ -174,10 +174,18 @@ describe("validarSolicitud", () => {
     expect(errores["personas.0.edad"]).toBeUndefined();
   });
 
-  test("las notas no pueden superar 1000 caracteres", () => {
-    const errores = validarSolicitud(solicitudCorrecta({ notas: "a".repeat(1001) }), HOY);
+  test("sin el consentimiento marcado hay un error en la casilla", () => {
+    const errores = validarSolicitud(solicitudCorrecta({ consentimiento: false }), HOY);
 
-    expect(errores.notas).toBe("La información no puede superar 1000 caracteres.");
+    expect(errores.consentimiento).toBe(
+      "Marca la casilla para aceptar el tratamiento de los datos y poder enviar la solicitud.",
+    );
+  });
+
+  test("si falta el dato del consentimiento también es un error", () => {
+    const errores = validarSolicitud(solicitudCorrecta({ consentimiento: undefined }), HOY);
+
+    expect(errores.consentimiento).toBeDefined();
   });
 });
 
@@ -194,7 +202,7 @@ describe("ordenDeCampos", () => {
 
     expect(orden.indexOf("fechaInicio")).toBeLessThan(orden.indexOf("personas.0.nombre"));
     expect(orden.indexOf("personas.0.edad")).toBeLessThan(orden.indexOf("personas.1.nombre"));
-    expect(orden[orden.length - 1]).toBe("notas");
+    expect(orden[orden.length - 1]).toBe("consentimiento");
   });
 });
 
