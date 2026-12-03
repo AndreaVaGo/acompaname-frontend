@@ -135,6 +135,11 @@ onBeforeUnmount(() => {
         </li>
       </ul>
 
+      <p class="chat__aviso">
+        Escribe solo lo necesario para organizar el servicio. No compartas
+        diagnósticos, informes médicos ni datos bancarios.
+      </p>
+
       <form class="chat__form" @submit.prevent="enviar">
         <label for="chat-texto" class="chat__label">Escribe un mensaje</label>
         <textarea
@@ -281,6 +286,20 @@ onBeforeUnmount(() => {
   margin-top: 4px;
   font-size: 0.75rem;
   color: var(--color-text-muted);
+}
+
+.chat__aviso {
+  margin: 0;
+  padding: 8px 20px 0;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+/* El aviso ya lleva la línea de arriba */
+.chat__aviso + .chat__form {
+  border-top: none;
+  padding-top: 8px;
 }
 
 .chat__form {

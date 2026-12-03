@@ -147,6 +147,11 @@ async function enviarValoracion() {
           <h2 class="titulo-seccion" data-icono="📝">Tu comentario</h2>
 
           <label for="comentario">Comentario</label>
+          <p class="valorar__aviso-comentario">
+            Tu comentario será público en el perfil de la persona cuidadora.
+            Cuenta cómo fue el servicio, sin datos de salud ni nombres de otras
+            personas.
+          </p>
           <textarea
             id="comentario"
             v-model="comentario"
@@ -191,6 +196,12 @@ async function enviarValoracion() {
 .valorar h1 {
   font-size: 1.8rem;
   margin: 0 0 6px;
+}
+
+.valorar__aviso-comentario {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  margin: 0 0 8px;
 }
 
 .valorar__subtitle {

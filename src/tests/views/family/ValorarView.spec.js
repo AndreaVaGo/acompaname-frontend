@@ -42,6 +42,17 @@ describe("ValorarView", () => {
     expect(wrapper.text()).toContain("Pepe");
   });
 
+  test("avisa de que el comentario es público y de que no se escriban datos de salud", async () => {
+    vi.spyOn(SolicitudRepository.prototype, "getById").mockResolvedValue({
+      cuidadorNombre: "Pepe",
+    });
+
+    const { wrapper } = await montarVista();
+
+    expect(wrapper.find(".valorar__aviso-comentario").text()).toContain("será público");
+    expect(wrapper.find(".valorar__aviso-comentario").text()).toContain("sin datos de salud");
+  });
+
   test("muestra error si falla la carga de la solicitud", async () => {
     vi.spyOn(SolicitudRepository.prototype, "getById").mockRejectedValue(
       new Error("fallo")
