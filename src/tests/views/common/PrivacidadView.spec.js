@@ -160,4 +160,13 @@ describe("PrivacidadView", () => {
     expect(wrapper.text()).toContain("no guardará datos de tarjetas");
     expect(wrapper.text()).toContain("Agencia Tributaria");
   });
+
+  test("explica el consentimiento explícito de la solicitud y que no hay texto libre de salud", () => {
+    const wrapper = montarVista();
+
+    expect(wrapper.text()).toContain("casilla de consentimiento explícito");
+    expect(wrapper.text()).toContain("nunca viene marcada de inicio");
+    expect(wrapper.text()).toContain("la versión del texto que aceptaste");
+    expect(wrapper.text()).toContain("no hay ningún campo de texto libre");
+  });
 });
