@@ -53,7 +53,7 @@ test("la familia solicita, el cuidador acepta y completa, y la familia paga", as
   await page.fill("#hora-fin", "12:00");
   await page.fill("#paciente", "Antonio Serrano");
   await page.fill("#edad", "81");
-  await page.fill("#notas", "Alergia a la penicilina");
+  await page.check("#consentimiento");
   await page.getByRole("button", { name: "Enviar solicitud" }).click();
 
   // La pantalla de confirmación enseña los datos reales de la solicitud
