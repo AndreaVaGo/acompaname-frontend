@@ -491,9 +491,23 @@ describe("SolicitarServicioView", () => {
     await elegirGrupo(wrapper, "MAYORES");
 
     expect(wrapper.text().toLowerCase()).not.toContain("paciente");
-    expect(wrapper.text()).toContain("Nombre de la persona cuidada");
+    expect(wrapper.text()).toContain("Nombre de pila de la persona cuidada");
     expect(wrapper.text()).toContain("Edad de la persona cuidada");
     expect(wrapper.text()).toContain("Acepto que Acompáñame trate los datos de la persona cuidada");
+  });
+
+  test("pide solo datos mínimos: nombre de pila, ayuda imprescindible y sin diagnósticos", async () => {
+    vi.spyOn(CuidadorRepository.prototype, "getById").mockResolvedValue({
+      usuarioNombre: "Pepe",
+    });
+
+    const { wrapper } = await montarVista();
+    await elegirGrupo(wrapper, "MAYORES");
+
+    expect(wrapper.text()).toContain("Ayuda que necesita (opcional)");
+    expect(wrapper.text()).toContain("Marca solo lo imprescindible");
+    expect(wrapper.text()).toContain("No hace falta indicar enfermedades ni diagnósticos");
+    expect(wrapper.find("#paciente").attributes("placeholder")).toBe("Antonio");
   });
 
   test("la casilla de consentimiento empieza sin marcar y no hay cuadro de texto libre", async () => {
@@ -557,9 +571,7 @@ describe("SolicitarServicioView", () => {
     expect(wrapper.find("#edad").attributes("placeholder")).toBe("1");
 
     await elegirGrupo(wrapper, "MAYORES");
-    expect(wrapper.find("#paciente").attributes("placeholder")).toBe(
-      "Antonio Serrano",
-    );
+    expect(wrapper.find("#paciente").attributes("placeholder")).toBe("Antonio");
     expect(wrapper.find("#edad").attributes("placeholder")).toBe("81");
   });
 
