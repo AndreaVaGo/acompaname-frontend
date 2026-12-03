@@ -170,6 +170,15 @@ describe("PrivacidadView", () => {
     expect(wrapper.text()).toContain("no hay ningún campo de texto libre");
   });
 
+  test("pide no escribir datos de salud en el chat ni en las valoraciones y avisa de los futuros proveedores", () => {
+    const wrapper = montarVista();
+
+    expect(wrapper.text()).toContain("mensajes del chat");
+    expect(wrapper.text()).toContain("no escribas en ellos datos de salud");
+    expect(wrapper.text()).toContain("Los comentarios de las valoraciones son públicos");
+    expect(wrapper.text()).toContain("los nombraremos aquí");
+  });
+
   test("explica que al borrar la cuenta de una familia se borran los datos de la persona cuidada", () => {
     const wrapper = montarVista();
 
