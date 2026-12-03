@@ -156,6 +156,12 @@ const emailContacto = EMAIL_CONTACTO;
           que Nominatim no recibe los datos de tu cuenta.
         </li>
         <li>
+          El enlace <strong>«Ver en el mapa»</strong> de una solicitud abre
+          Google Maps con la dirección del servicio, solo cuando lo pulsas. A
+          partir de ahí, Google trata esa dirección según su propia política de
+          privacidad.
+        </li>
+        <li>
           Los <strong>mensajes del chat</strong> y los <strong>comentarios de las
           valoraciones</strong> son texto libre. Te pedimos que no escribas en
           ellos datos de salud (diagnósticos, informes, medicación) ni datos
