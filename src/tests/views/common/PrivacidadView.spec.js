@@ -179,6 +179,14 @@ describe("PrivacidadView", () => {
     expect(wrapper.text()).toContain("los nombraremos aquí");
   });
 
+  test("nombra Google Maps como tercero del enlace «Ver en el mapa»", () => {
+    const wrapper = montarVista();
+
+    expect(wrapper.text()).toContain("Ver en el mapa");
+    expect(wrapper.text()).toContain("abre Google Maps con la dirección del servicio");
+    expect(wrapper.text()).toContain("solo cuando lo pulsas");
+  });
+
   test("explica que al borrar la cuenta de una familia se borran los datos de la persona cuidada", () => {
     const wrapper = montarVista();
 
