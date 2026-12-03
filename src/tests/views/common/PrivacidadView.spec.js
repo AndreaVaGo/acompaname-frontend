@@ -169,4 +169,11 @@ describe("PrivacidadView", () => {
     expect(wrapper.text()).toContain("la versión del texto que aceptaste");
     expect(wrapper.text()).toContain("no hay ningún campo de texto libre");
   });
+
+  test("explica que al borrar la cuenta de una familia se borran los datos de la persona cuidada", () => {
+    const wrapper = montarVista();
+
+    expect(wrapper.text()).toContain("se borran los datos de la persona cuidada");
+    expect(wrapper.text()).toContain("su nombre, la dirección o el lugar del cuidado");
+  });
 });
