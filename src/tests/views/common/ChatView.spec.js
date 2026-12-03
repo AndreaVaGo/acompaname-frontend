@@ -57,6 +57,15 @@ describe("ChatView", () => {
     expect(wrapper.text()).toContain("nº 5");
   });
 
+  test("avisa de que no se compartan datos de salud ni bancarios", async () => {
+    vi.spyOn(MensajeRepository.prototype, "getMensajes").mockResolvedValue([]);
+
+    const wrapper = await montarVista();
+
+    expect(wrapper.find(".chat__aviso").text()).toContain("No compartas diagnósticos");
+    expect(wrapper.find(".chat__aviso").text()).toContain("datos bancarios");
+  });
+
   test("marca como míos los mensajes propios y enseña el nombre solo del otro", async () => {
     vi.spyOn(MensajeRepository.prototype, "getMensajes").mockResolvedValue([UNO, DOS]);
 

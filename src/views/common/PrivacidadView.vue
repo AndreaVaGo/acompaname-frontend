@@ -156,8 +156,17 @@ const emailContacto = EMAIL_CONTACTO;
           que Nominatim no recibe los datos de tu cuenta.
         </li>
         <li>
+          Los <strong>mensajes del chat</strong> y los <strong>comentarios de las
+          valoraciones</strong> son texto libre. Te pedimos que no escribas en
+          ellos datos de salud (diagnósticos, informes, medicación) ni datos
+          bancarios: para organizar el servicio basta con lo necesario. Los
+          comentarios de las valoraciones son públicos.
+        </li>
+        <li>
           Fuera de eso, no cedemos datos a terceros ni los usamos para
-          publicidad, salvo obligación legal.
+          publicidad, salvo obligación legal. Cuando la app se publique con un
+          servidor, un servicio de correo o un proveedor de pagos, los nombraremos
+          aquí, junto con el contrato que nos obliga a proteger tus datos.
         </li>
       </ul>
     </section>
