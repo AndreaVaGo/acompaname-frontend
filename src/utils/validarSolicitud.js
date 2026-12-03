@@ -3,12 +3,10 @@
 // reglas que aplica el back, para avisar de cada fallo en su campo sin esperar a un 400.
 //
 // Nombres de los campos: grupoEdad, tipoCuidado, hospital, ubicacionHospital, direccion,
-// fechaInicio, fechaFin, horaInicio, horaFin, notas y, por cada persona (empezando en 0),
+// fechaInicio, fechaFin, horaInicio, horaFin, consentimiento y, por cada persona (empezando en 0),
 // "personas.0.nombre", "personas.0.edad" y "personas.0.grupoEdad".
 
 import { buscarGrupo, edadValidaParaGrupo } from "@/utils/catalogoGrupos";
-
-const MAX_NOTAS = 1000;
 
 function dosCifras(numero) {
   if (numero < 10) {
@@ -32,7 +30,7 @@ export function ordenDeCampos(numeroDePersonas) {
   for (let i = 0; i < numeroDePersonas; i++) {
     orden.push(`personas.${i}.nombre`, `personas.${i}.edad`, `personas.${i}.grupoEdad`);
   }
-  orden.push("necesidades", "notas");
+  orden.push("necesidades", "consentimiento");
   return orden;
 }
 
@@ -142,7 +140,7 @@ function validarPersonas(datos, errores) {
 }
 
 // datos: { grupoEdad, tipoCuidado, hospital, ubicacionHospital, direccion, fechaInicio,
-//          fechaFin, horaInicio, horaFin, personas: [{ nombre, edad, grupoEdad }], notas }
+//          fechaFin, horaInicio, horaFin, personas: [{ nombre, edad, grupoEdad }], consentimiento }
 // hoy: la fecha de hoy como AAAA-MM-DD (se puede pasar otra para los tests)
 export function validarSolicitud(datos, hoy = fechaDeHoy()) {
   const errores = {};
@@ -158,8 +156,9 @@ export function validarSolicitud(datos, hoy = fechaDeHoy()) {
   validarHoras(datos, errores);
   validarPersonas(datos, errores);
 
-  if (datos.notas && datos.notas.length > MAX_NOTAS) {
-    errores.notas = `La información no puede superar ${MAX_NOTAS} caracteres.`;
+  // Los datos de la persona cuidada pueden ser de salud: sin consentimiento explícito no se envía
+  if (!datos.consentimiento) {
+    errores.consentimiento = "Marca la casilla para aceptar el tratamiento de los datos y poder enviar la solicitud.";
   }
   return errores;
 }
