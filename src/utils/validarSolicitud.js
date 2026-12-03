@@ -74,7 +74,7 @@ function validarLugar(datos, errores) {
       errores.hospital = "Escribe el nombre del hospital.";
     }
     if (faltaTexto(datos.ubicacionHospital)) {
-      errores.ubicacionHospital = "Indica la planta, el área y la habitación.";
+      errores.ubicacionHospital = "Indica la planta y la habitación.";
     }
   } else if (datos.tipoCuidado === "domicilio" && faltaTexto(datos.direccion)) {
     errores.direccion = "Escribe la dirección del domicilio.";
