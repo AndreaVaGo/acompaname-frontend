@@ -375,7 +375,7 @@ async function enviarSolicitud() {
           </datalist>
           <p v-if="errores.hospital" id="error-hospital" class="campo-error">{{ errores.hospital }}</p>
 
-          <label class="obligatorio" for="ubicacion">Planta, área y habitación</label>
+          <label class="obligatorio" for="ubicacion">Planta y habitación</label>
           <input
             type="text"
             id="ubicacion"
@@ -383,7 +383,7 @@ async function enviarSolicitud() {
             :aria-invalid="ariaInvalido('ubicacionHospital')" :aria-describedby="ariaDescrito('ubicacionHospital')"
             v-model="ubicacionHospital"
             maxlength="90"
-            placeholder="Planta 2, Medicina Interna, habitación 214"
+            placeholder="Planta 2, habitación 214"
           />
           <p v-if="errores.ubicacionHospital" id="error-ubicacionHospital" class="campo-error">{{ errores.ubicacionHospital }}</p>
         </template>
@@ -478,7 +478,7 @@ async function enviarSolicitud() {
             <div class="solicitar__row">
               <div>
                 <label class="obligatorio" :for="indice === 0 ? 'paciente' : 'paciente-' + (indice + 1)"
-                  >Nombre de la persona cuidada</label
+                  >Nombre de pila de la persona cuidada</label
                 >
                 <input
                   type="text"
@@ -578,7 +578,11 @@ async function enviarSolicitud() {
           </p>
 
           <p class="solicitar__titulo-grupo">
-            Necesidades de la persona cuidada (opcional)
+            Ayuda que necesita (opcional)
+          </p>
+          <p class="solicitar__ayuda">
+            Marca solo lo imprescindible para el servicio. No hace falta indicar
+            enfermedades ni diagnósticos.
           </p>
           <div class="solicitar__necesidades">
             <label
