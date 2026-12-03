@@ -48,6 +48,7 @@ async function rellenarDatosComunes(wrapper) {
 }
 
 async function enviar(wrapper) {
+  await wrapper.find("#consentimiento").setValue(true);
   await wrapper.find("form").trigger("submit.prevent");
   await new Promise((resolve) => setTimeout(resolve, 0));
 }
