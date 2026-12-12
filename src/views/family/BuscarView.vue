@@ -8,7 +8,7 @@ import InsigniaVerificado from "@/components/InsigniaVerificado.vue";
 import FotoCuidador from "@/components/FotoCuidador.vue";
 import SelectorGrupos from "@/components/SelectorGrupos.vue";
 import SugerenciasMunicipios from "@/components/SugerenciasMunicipios.vue";
-import { CUIDADOS } from "@/utils/catalogoCuidados";
+import { TAREAS } from "@/utils/catalogoTareas";
 import {
   codigoModalidad,
   buscarModalidad,
@@ -549,10 +549,10 @@ const cuidadoresMostrados = computed(() => {
 
       <!-- Los servicios van al final, en un bloque propio de ancho completo -->
       <div class="buscar__filter-group buscar__filter-group--ancho">
-        <p class="buscar__filter-titulo">Servicios que necesitas</p>
+        <p class="buscar__filter-titulo">Ayuda que necesitas</p>
         <div class="buscar__servicios">
           <label
-            v-for="servicio in CUIDADOS"
+            v-for="servicio in TAREAS"
             :key="servicio.codigo"
             class="buscar__check"
             :class="{
@@ -696,6 +696,7 @@ const cuidadoresMostrados = computed(() => {
             v-for="codigo in serviciosDe(cuidador)"
             :key="codigo"
             :codigo="codigo"
+            tipo="necesidad"
           />
         </div>
 

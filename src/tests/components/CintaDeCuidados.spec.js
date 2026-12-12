@@ -25,18 +25,22 @@ describe("CintaDeCuidados", () => {
     }
   });
 
-  test("tiene dos listas iguales para que el bucle no se note", () => {
+  test("tiene seis listas iguales para que la cinta llene también las pantallas anchas", () => {
     const listas = mount(CintaDeCuidados).findAll("ul");
 
-    expect(listas.length).toBe(2);
-    expect(listas[0].findAll("li").length).toBe(listas[1].findAll("li").length);
+    expect(listas.length).toBe(6);
+    for (const lista of listas) {
+      expect(lista.findAll("li").length).toBe(listas[0].findAll("li").length);
+    }
   });
 
-  test("la segunda copia no la leen los lectores de pantalla", () => {
+  test("solo la primera copia la leen los lectores de pantalla", () => {
     const listas = mount(CintaDeCuidados).findAll("ul");
 
     expect(listas[0].attributes("aria-hidden")).toBeUndefined();
-    expect(listas[1].attributes("aria-hidden")).toBe("true");
+    for (const copia of listas.slice(1)) {
+      expect(copia.attributes("aria-hidden")).toBe("true");
+    }
   });
 
   test("la sección tiene una etiqueta que la describe", () => {

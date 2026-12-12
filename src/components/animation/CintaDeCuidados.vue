@@ -3,6 +3,8 @@ import { gruposActivos } from "@/utils/catalogoGrupos";
 
 // Palabras que se deslizan: dónde se cuida y a quién (los grupos salen del catálogo)
 const dondes = ["En el hospital", "En casa"];
+// Cuántas veces se repite la lista; la cinta avanza la mitad de ellas y vuelve al principio
+const COPIAS = 6;
 const elementos = [];
 for (const donde of dondes) {
   elementos.push(donde);
@@ -15,13 +17,14 @@ for (const grupo of gruposActivos()) {
 <template>
   <section class="cinta" aria-label="Cuidado en el hospital o en casa, para cualquier edad">
     <div class="cinta__pista">
-      <ul class="cinta__lista">
-        <li v-for="elemento in elementos" :key="elemento" class="cinta__item">
-          {{ elemento }}
-        </li>
-      </ul>
-      <!-- Segunda copia para que el bucle no tenga saltos. Los lectores de pantalla no la leen -->
-      <ul class="cinta__lista" aria-hidden="true">
+      <!-- Seis copias iguales: así la cinta llena también las pantallas muy anchas.
+           Solo la primera la leen los lectores de pantalla -->
+      <ul
+        v-for="copia in COPIAS"
+        :key="copia"
+        class="cinta__lista"
+        :aria-hidden="copia > 1 ? 'true' : null"
+      >
         <li v-for="elemento in elementos" :key="elemento" class="cinta__item">
           {{ elemento }}
         </li>
@@ -42,7 +45,7 @@ for (const grupo of gruposActivos()) {
 .cinta__pista {
   display: flex;
   width: max-content;
-  animation: cinta 40s linear infinite;
+  animation: cinta 120s linear infinite;
 }
 
 /* Al pasar el ratón o llegar con el teclado, la cinta se para para poder leerla */
@@ -73,7 +76,7 @@ for (const grupo of gruposActivos()) {
   color: var(--color-accent);
 }
 
-/* La pista tiene dos copias iguales: al llegar a la mitad vuelve al principio sin que se note */
+/* La pista tiene copias iguales: al llegar a la mitad vuelve al principio sin que se note */
 @keyframes cinta {
   to {
     transform: translateX(-50%);

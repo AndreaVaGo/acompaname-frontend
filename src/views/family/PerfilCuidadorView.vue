@@ -215,13 +215,14 @@ function estrellas(puntuacion) {
           class="perfil__servicios"
           v-if="cuidador.servicios && cuidador.servicios.length > 0"
         >
-          <h2>Servicios</h2>
+          <h2>Tareas en las que ayuda</h2>
           <div class="perfil__servicios-lista">
             <EtiquetaCuidado
               class="perfil__servicio"
               v-for="codigo in cuidador.servicios"
               :key="codigo"
               :codigo="codigo"
+              tipo="necesidad"
             />
           </div>
         </div>

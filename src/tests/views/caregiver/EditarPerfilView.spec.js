@@ -493,14 +493,14 @@ describe("EditarPerfilView", () => {
   test("carga los servicios marcados del perfil", async () => {
     vi.spyOn(CuidadorRepository.prototype, "getMiPerfil").mockResolvedValue({
       ...perfil,
-      servicios: ["medicacion", "higiene"],
+      servicios: ["compania", "movimiento"],
     });
 
     const wrapper = await montarVista();
 
-    expect(wrapper.find("#servicio-medicacion").element.checked).toBe(true);
-    expect(wrapper.find("#servicio-higiene").element.checked).toBe(true);
-    expect(wrapper.find("#servicio-nocturno").element.checked).toBe(false);
+    expect(wrapper.find("#servicio-compania").element.checked).toBe(true);
+    expect(wrapper.find("#servicio-movimiento").element.checked).toBe(true);
+    expect(wrapper.find("#servicio-casa").element.checked).toBe(false);
   });
 
   test("guarda los servicios marcados", async () => {
@@ -512,27 +512,27 @@ describe("EditarPerfilView", () => {
       .mockResolvedValue({});
 
     const wrapper = await montarVista();
-    await wrapper.find("#servicio-medicacion").setValue(true);
-    await wrapper.find("#servicio-nocturno").setValue(true);
+    await wrapper.find("#servicio-compania").setValue(true);
+    await wrapper.find("#servicio-casa").setValue(true);
     await enviar(wrapper);
 
     expect(updateSpy).toHaveBeenCalledWith(
       3,
-      expect.objectContaining({ servicios: ["medicacion", "nocturno"] })
+      expect.objectContaining({ servicios: ["compania", "casa"] })
     );
   });
 
   test("si se desmarcan todos los servicios se guarda la lista vacía", async () => {
     vi.spyOn(CuidadorRepository.prototype, "getMiPerfil").mockResolvedValue({
       ...perfil,
-      servicios: ["medicacion"],
+      servicios: ["compania"],
     });
     const updateSpy = vi
       .spyOn(CuidadorRepository.prototype, "update")
       .mockResolvedValue({});
 
     const wrapper = await montarVista();
-    await wrapper.find("#servicio-medicacion").setValue(false);
+    await wrapper.find("#servicio-compania").setValue(false);
     await enviar(wrapper);
 
     expect(updateSpy).toHaveBeenCalledWith(
