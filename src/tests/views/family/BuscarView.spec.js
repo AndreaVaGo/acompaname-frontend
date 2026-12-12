@@ -25,7 +25,7 @@ vi.spyOn(CuidadorRepository.prototype, "getAll").mockResolvedValue([
     valoracionMedia: 4.7,
     numValoraciones: 3,
     tipoCuidado: "hospitalario",
-    servicios: ["medicacion", "higiene"],
+    servicios: ["compania", "movimiento"],
     sexo: "HOMBRE",
     gruposEdad: ["ADULTOS", "MAYORES"],
     titulaciones: ["PRIMEROS_AUXILIOS"],
@@ -42,7 +42,7 @@ vi.spyOn(CuidadorRepository.prototype, "getAll").mockResolvedValue([
     valoracionMedia: null,
     numValoraciones: 0,
     tipoCuidado: "domicilio",
-    servicios: ["medicacion"],
+    servicios: ["compania"],
     sexo: "MUJER",
     gruposEdad: ["BEBES", "NINOS"],
     titulaciones: ["ENFERMERIA", "AUXILIAR_ENFERMERIA"],
@@ -353,9 +353,9 @@ describe("BuscarView", () => {
 
     const etiquetas = wrapper.findAll(".buscar__tag--servicio");
     expect(etiquetas.length).toBe(3);
-    expect(etiquetas[0].text()).toBe("Medicación");
-    expect(etiquetas[1].text()).toBe("Higiene personal");
-    expect(etiquetas[2].text()).toBe("Medicación");
+    expect(etiquetas[0].text()).toBe("Compañía y estimulación");
+    expect(etiquetas[1].text()).toBe("Moverse y pasear");
+    expect(etiquetas[2].text()).toBe("Compañía y estimulación");
   });
 
   test("muestra las titulaciones del cuidador con su nombre corto", async () => {
@@ -392,7 +392,7 @@ describe("BuscarView", () => {
 
     await new Promise((resolve) => setTimeout(resolve, 0));
 
-    await wrapper.find("#filtro-servicio-medicacion").setValue(true);
+    await wrapper.find("#filtro-servicio-compania").setValue(true);
 
     expect(wrapper.text()).toContain("Pepe");
     expect(wrapper.text()).toContain("Ana");
@@ -406,8 +406,8 @@ describe("BuscarView", () => {
 
     await new Promise((resolve) => setTimeout(resolve, 0));
 
-    await wrapper.find("#filtro-servicio-medicacion").setValue(true);
-    await wrapper.find("#filtro-servicio-higiene").setValue(true);
+    await wrapper.find("#filtro-servicio-compania").setValue(true);
+    await wrapper.find("#filtro-servicio-movimiento").setValue(true);
 
     expect(wrapper.text()).toContain("Pepe");
     expect(wrapper.text()).not.toContain("Ana");
@@ -421,8 +421,8 @@ describe("BuscarView", () => {
 
     await new Promise((resolve) => setTimeout(resolve, 0));
 
-    await wrapper.find("#filtro-servicio-medicacion").setValue(true);
-    await wrapper.find("#filtro-servicio-medicacion").setValue(false);
+    await wrapper.find("#filtro-servicio-compania").setValue(true);
+    await wrapper.find("#filtro-servicio-compania").setValue(false);
 
     expect(wrapper.text()).toContain("Pepe");
     expect(wrapper.text()).toContain("Ana");
@@ -483,7 +483,7 @@ describe("BuscarView", () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
 
     await wrapper.find("#filtro-sexo-mujer").trigger("click");
-    await wrapper.find("#filtro-servicio-higiene").setValue(true);
+    await wrapper.find("#filtro-servicio-movimiento").setValue(true);
 
     expect(wrapper.text()).not.toContain("Ana");
     expect(wrapper.text()).toContain("0 personas cuidadoras");
