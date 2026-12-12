@@ -205,6 +205,27 @@ describe('SolicitudCard', () => {
     expect(etiquetas[1].text()).toBe('Acompañamiento nocturno')
   })
 
+  test('muestra con su nombre las tareas nuevas (ACOM-279)', () => {
+    const wrapper = mount(SolicitudCard, {
+      props: {
+        solicitud: {
+          ...crearSolicitud('PENDIENTE'),
+          necesidades: ['compania', 'citas'],
+        },
+        nombreMostrado: 'Familia Serrano',
+        mostrarAcciones: false,
+      },
+      global: {
+        stubs: { RouterLink: RouterLinkStub },
+      },
+    })
+
+    const etiquetas = wrapper.findAll('.solicitudes__necesidad')
+    expect(etiquetas.length).toBe(2)
+    expect(etiquetas[0].text()).toBe('Compañía y estimulación')
+    expect(etiquetas[1].text()).toBe('Acompañar a citas o pruebas')
+  })
+
   test('no muestra el bloque de necesidades si no hay ninguna', () => {
     const wrapper = mount(SolicitudCard, {
       props: {

@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from "vue";
 import { buscarCuidado } from "@/utils/catalogoCuidados";
+import { buscarNecesidad } from "@/utils/catalogoTareas";
 import { buscarTitulacion } from "@/utils/catalogoTitulaciones";
 import { buscarGrupo } from "@/utils/catalogoGrupos";
 import { buscarModalidad, buscarExtra } from "@/utils/catalogoModalidades";
@@ -8,7 +9,8 @@ import { coloresDe } from "@/utils/paletaEtiquetas";
 
 // Etiqueta con icono y color fijos: la misma en todas las pantallas y en todos los perfiles.
 // Según "tipo" busca el código en un catálogo u otro:
-//  - "cuidado": servicio o necesidad (medicación, higiene...)
+//  - "cuidado": servicio en el que una persona cuidadora tiene experiencia (medicación, higiene...)
+//  - "necesidad": ayuda pedida en una solicitud (tareas nuevas; también entiende las antiguas)
 //  - "titulacion": enfermería, TCAE... (se destaca: fondo lleno y letra blanca)
 //  - "grupo": a quién cuida (bebés, personas mayores...)
 //  - "modalidad": dónde cuida (hospital, domicilio)
@@ -23,6 +25,7 @@ const props = defineProps({
 
 const BUSCADORES = {
   cuidado: buscarCuidado,
+  necesidad: buscarNecesidad,
   titulacion: buscarTitulacion,
   grupo: buscarGrupo,
   modalidad: buscarModalidad,

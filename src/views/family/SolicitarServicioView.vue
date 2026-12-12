@@ -5,7 +5,7 @@ import { RouterLink } from "vue-router";
 import SolicitudRepository from "@/repositories/SolicitudRepository";
 import CuidadorRepository from "@/repositories/CuidadorRepository";
 import SelectorGrupos from "@/components/SelectorGrupos.vue";
-import { CUIDADOS } from "@/utils/catalogoCuidados";
+import { TAREAS } from "@/utils/catalogoTareas";
 import { HOSPITALES } from "@/utils/catalogoHospitales";
 import { GRUPOS, buscarGrupo } from "@/utils/catalogoGrupos";
 import {
@@ -586,22 +586,20 @@ async function enviarSolicitud() {
           </p>
           <div class="solicitar__necesidades">
             <label
-              v-for="cuidado in CUIDADOS"
-              :key="cuidado.codigo"
+              v-for="tarea in TAREAS"
+              :key="tarea.codigo"
               class="solicitar__check"
               :class="{
-                'solicitar__check--marcado': necesidades.includes(
-                  cuidado.codigo,
-                ),
+                'solicitar__check--marcado': necesidades.includes(tarea.codigo),
               }"
             >
               <input
                 type="checkbox"
-                :id="'necesidad-' + cuidado.codigo"
-                :value="cuidado.codigo"
+                :id="'necesidad-' + tarea.codigo"
+                :value="tarea.codigo"
                 v-model="necesidades"
               />
-              {{ cuidado.nombre }}
+              {{ tarea.nombre }}
             </label>
           </div>
         </template>
@@ -617,8 +615,8 @@ async function enviarSolicitud() {
               v-model="consentimiento"
             />
             <span>
-              Acepto que Acompáñame trate los datos de la persona cuidada (nombre, edad,
-              dirección y necesidades de cuidado, que pueden referirse a su salud) y los
+              Acepto que Acompáñame trate los datos de la persona cuidada (nombre de pila,
+              edad, dirección o lugar del cuidado y ayuda que necesita, que pueden referirse a su salud) y los
               comparta solo con la persona cuidadora elegida, para gestionar esta solicitud.
               Confirmo que soy quien la cuida o que tengo su permiso para darlos. Más
               información en la
