@@ -35,6 +35,7 @@ async function rellenarYEnviar(wrapper) {
   await wrapper.find('#password').setValue(PASSWORD_VALIDA)
   await wrapper.find('#password-repetida').setValue(PASSWORD_VALIDA)
   await wrapper.find('#telefono').setValue('600111222')
+  await wrapper.find('#acepta-terminos').setValue(true)
   await wrapper.findAll('.register__role')[0].trigger('click')
   await wrapper.find('form').trigger('submit')
   await esperar()
