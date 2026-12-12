@@ -219,6 +219,7 @@ const avisoDireccion = computed(
             v-for="codigo in solicitud.necesidades"
             :key="codigo"
             :codigo="codigo"
+            tipo="necesidad"
           />
         </div>
 
