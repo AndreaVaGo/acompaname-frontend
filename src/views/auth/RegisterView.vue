@@ -26,6 +26,8 @@ const password = ref("");
 // Segunda vez que se escribe la contraseña, para evitar errores al teclearla
 const passwordRepetida = ref("");
 const telefono = ref("");
+// Casilla de aceptar los términos y la política de privacidad (nunca marcada de inicio)
+const aceptaTerminos = ref(false);
 // Aviso general (CAPTCHA, errores del servidor sin campo) y errores de cada campo
 const error = ref("");
 const errores = ref({});
@@ -37,6 +39,7 @@ const ID_DE_CAMPO = {
   password: "password",
   passwordRepetida: "password-repetida",
   telefono: "telefono",
+  aceptaTerminos: "acepta-terminos",
 };
 // CAPTCHA: solo se muestra y se exige si hay clave de Turnstile configurada
 const conCaptcha = captchaActivo();
@@ -78,6 +81,7 @@ async function handleSubmit() {
     password: password.value,
     passwordRepetida: passwordRepetida.value,
     telefono: telefono.value,
+    aceptaTerminos: aceptaTerminos.value,
   });
   if (hayErrores(errores.value)) {
     error.value = MENSAJE_REVISAR;
@@ -95,6 +99,7 @@ async function handleSubmit() {
     email: email.value,
     telefono: telefono.value,
     password: password.value,
+    aceptaTerminos: true,
     rolesIds: [
       rolesDisponibles.value.find(
         (r) => r.name === rolSeleccionado.value.toUpperCase(),
@@ -279,6 +284,24 @@ async function handleSubmit() {
               </button>
             </div>
 
+            <label class="register__terminos" for="acepta-terminos">
+              <input
+                type="checkbox"
+                id="acepta-terminos"
+                aria-required="true"
+                :aria-invalid="ariaInvalido('aceptaTerminos')"
+                :aria-describedby="ariaDescrito('aceptaTerminos')"
+                v-model="aceptaTerminos"
+              />
+              <span>
+                He leído y acepto los
+                <RouterLink to="/terminos" target="_blank">términos y condiciones</RouterLink>
+                y la
+                <RouterLink to="/privacidad" target="_blank">política de privacidad</RouterLink>.
+              </span>
+            </label>
+            <p v-if="errores.aceptaTerminos" id="error-aceptaTerminos" class="campo-error">{{ errores.aceptaTerminos }}</p>
+
             <CaptchaTurnstile
               v-if="conCaptcha"
               ref="captchaRef"
@@ -403,6 +426,31 @@ async function handleSubmit() {
   padding: 10px 14px;
   border-radius: var(--radius-input);
   margin: -4px 0 16px;
+}
+
+/* Casilla de términos y privacidad */
+.register__terminos {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-weight: normal;
+  font-size: 0.95rem;
+  margin: 0 0 16px;
+  cursor: pointer;
+
+  & input {
+    accent-color: var(--color-accent);
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    margin: 3px 0 0;
+    flex-shrink: 0;
+  }
+
+  & a {
+    color: var(--color-accent-dark);
+    font-weight: bold;
+  }
 }
 
 .register__roles {
