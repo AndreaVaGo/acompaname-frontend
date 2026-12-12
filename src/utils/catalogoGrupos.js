@@ -1,3 +1,5 @@
+import { MENORES_ACTIVOS, GRUPOS_DE_MENORES } from "@/utils/funcionesBeta";
+
 // Catálogo de grupos de edad de la persona que recibe el cuidado.
 // Lo usan el perfil de la persona cuidadora, el buscador y el formulario de solicitud,
 // así que está escrito UNA sola vez aquí.
@@ -86,6 +88,15 @@ export const GRUPOS = [
       "Apoyos que necesita, medicación, alergias, movilidad, cómo se comunica, rutinas diarias...",
   },
 ];
+
+// Los grupos que se pueden elegir ahora. Con los menores desactivados (beta) se esconden
+// bebés, niños y adolescentes, pero GRUPOS sigue completo para leer solicitudes antiguas.
+export function gruposActivos(menoresActivos = MENORES_ACTIVOS) {
+  if (menoresActivos) {
+    return GRUPOS;
+  }
+  return GRUPOS.filter((grupo) => !GRUPOS_DE_MENORES.includes(grupo.codigo));
+}
 
 // Devuelve el grupo completo a partir del código (o undefined si no existe)
 export function buscarGrupo(codigo) {

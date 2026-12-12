@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from "vue";
-import { GRUPOS } from "../utils/catalogoGrupos";
+import { gruposActivos } from "../utils/catalogoGrupos";
 
 // Selector de grupos de edad. Se usa en tres sitios:
 // - perfil de la persona cuidadora: se pueden marcar varios (multiple)
@@ -81,7 +81,7 @@ function elegir(codigo) {
       </label>
 
       <label
-        v-for="grupo in GRUPOS"
+        v-for="grupo in gruposActivos()"
         :key="grupo.codigo"
         class="grupos__opcion"
         :class="{ 'grupos__opcion--marcada': marcado(grupo.codigo) }"

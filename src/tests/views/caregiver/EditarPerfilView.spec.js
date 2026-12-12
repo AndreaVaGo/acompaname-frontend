@@ -6,6 +6,14 @@ import CuidadorRepository from "../../../repositories/CuidadorRepository";
 import { reducirImagen } from "../../../utils/reducirImagen";
 import { useAuthStore } from "../../../stores/auth";
 
+// Estos tests comprueban los grupos de menores y los antecedentes, que en la beta están
+// desactivados: se activa el interruptor solo aquí. Lo que pasa con el interruptor
+// apagado se prueba en funcionesBeta.spec.js y SelectorGruposBeta.spec.js.
+vi.mock("@/utils/funcionesBeta", () => ({
+  MENORES_ACTIVOS: true,
+  GRUPOS_DE_MENORES: ["BEBES", "NINOS", "ADOLESCENTES"],
+}));
+
 vi.mock("../../../utils/reducirImagen", () => ({
   reducirImagen: vi.fn(),
 }));

@@ -1,8 +1,16 @@
-import { describe, test, expect } from "vitest";
+import { describe, test, expect, vi } from "vitest";
 import { mount } from "@vue/test-utils";
 import { readFileSync } from "node:fs";
 import CintaDeCuidados from "../../components/animation/CintaDeCuidados.vue";
 import { GRUPOS } from "../../utils/catalogoGrupos";
+
+// Estos tests comprueban los grupos de menores y los antecedentes, que en la beta están
+// desactivados: se activa el interruptor solo aquí. Lo que pasa con el interruptor
+// apagado se prueba en funcionesBeta.spec.js y SelectorGruposBeta.spec.js.
+vi.mock("@/utils/funcionesBeta", () => ({
+  MENORES_ACTIVOS: true,
+  GRUPOS_DE_MENORES: ["BEBES", "NINOS", "ADOLESCENTES"],
+}));
 
 const archivo = readFileSync("src/components/animation/CintaDeCuidados.vue", "utf-8");
 
