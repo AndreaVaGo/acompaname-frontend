@@ -6,6 +6,7 @@ import CuidadorRepository from "@/repositories/CuidadorRepository";
 import UsuarioRepository from "@/repositories/UsuarioRepository";
 import SolicitudRepository from "@/repositories/SolicitudRepository";
 import PagoRepository from "@/repositories/PagoRepository";
+import { PAGOS_ACTIVOS } from "@/utils/funcionesBeta";
 import MensajeRepository from "@/repositories/MensajeRepository";
 import FotoCuidador from "@/components/FotoCuidador.vue";
 
@@ -110,6 +111,9 @@ async function cargarAvisos() {
 
     if (authStore.rol === "CUIDADOR") {
       avisos.value = solicitudes.filter((s) => s.estado === "PENDIENTE").length;
+    } else if (!PAGOS_ACTIVOS) {
+      // Sin pagos no hay pagos pendientes que avisar
+      avisos.value = 0;
     } else {
       const pagos = await pagoRepository.getMisPagos();
       const idsPagados = pagos
@@ -247,7 +251,7 @@ function irAMiPerfil() {
         <span v-if="avisosTotal > 0" class="navbar__aviso">{{ avisosTotal }}</span>
       </RouterLink>
       <RouterLink
-        v-if="authStore.rol === 'FAMILIA'"
+        v-if="PAGOS_ACTIVOS && authStore.rol === 'FAMILIA'"
         to="/pagos"
         class="navbar__link"
         >Pagos</RouterLink
