@@ -39,6 +39,7 @@ async function rellenarFormulario(wrapper) {
   await wrapper.find('#password').setValue(PASSWORD_VALIDA)
   await wrapper.find('#password-repetida').setValue(PASSWORD_VALIDA)
   await wrapper.find('#telefono').setValue('600111222')
+  await wrapper.find('#acepta-terminos').setValue(true)
 }
 
 describe('RegisterView', () => {
@@ -52,7 +53,7 @@ describe('RegisterView', () => {
     await wrapper.find('form').trigger('submit')
 
     expect(wrapper.find('.register__error').exists()).toBe(true)
-    expect(wrapper.findAll('.campo-error')).toHaveLength(5)
+    expect(wrapper.findAll('.campo-error')).toHaveLength(6)
   })
 
   test('un email sin formato válido se marca en su campo y no registra', async () => {
@@ -106,6 +107,7 @@ describe('RegisterView', () => {
       email: 'ana@test.com',
       telefono: '600111222',
       password: PASSWORD_VALIDA,
+      aceptaTerminos: true,
       rolesIds: [4],
     })
     expect(push).toHaveBeenCalledWith('/login')
@@ -125,6 +127,36 @@ describe('RegisterView', () => {
 
     expect(registrar).toHaveBeenCalledTimes(1)
     expect(registrar.mock.calls[0][0].rolesIds).toEqual([5])
+  })
+
+  test('sin marcar la casilla de términos y privacidad no registra y lo avisa', async () => {
+    const registrar = vi
+      .spyOn(AuthRepository.prototype, 'register')
+      .mockResolvedValue({})
+    const wrapper = await montarVista()
+
+    await rellenarFormulario(wrapper)
+    await wrapper.find('#acepta-terminos').setValue(false)
+    await wrapper.find('form').trigger('submit')
+    await esperar()
+
+    expect(wrapper.find('#error-aceptaTerminos').text()).toBe(
+      'Marca la casilla para poder crear tu cuenta.'
+    )
+    expect(wrapper.find('#acepta-terminos').attributes('aria-invalid')).toBe('true')
+    expect(registrar).not.toHaveBeenCalled()
+  })
+
+  test('la casilla enlaza con los términos y con la política de privacidad', async () => {
+    const wrapper = await montarVista()
+
+    const enlaces = wrapper
+      .find('.register__terminos')
+      .findAll('a')
+      .map((enlace) => enlace.attributes('href'))
+
+    expect(enlaces).toEqual(['/terminos', '/privacidad'])
+    expect(wrapper.find('#acepta-terminos').element.checked).toBe(false)
   })
 
   test('si el registro falla, muestra el error y no cambia de página', async () => {
