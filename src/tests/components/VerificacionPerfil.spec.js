@@ -3,6 +3,14 @@ import { mount, flushPromises } from "@vue/test-utils";
 import VerificacionPerfil from "../../components/VerificacionPerfil.vue";
 import VerificacionRepository from "../../repositories/VerificacionRepository";
 
+// Estos tests comprueban los grupos de menores y los antecedentes, que en la beta están
+// desactivados: se activa el interruptor solo aquí. Lo que pasa con el interruptor
+// apagado se prueba en funcionesBeta.spec.js y SelectorGruposBeta.spec.js.
+vi.mock("@/utils/funcionesBeta", () => ({
+  MENORES_ACTIVOS: true,
+  GRUPOS_DE_MENORES: ["BEBES", "NINOS", "ADOLESCENTES"],
+}));
+
 const PENDIENTE = {
   id: 1,
   tipo: "TITULACION",
