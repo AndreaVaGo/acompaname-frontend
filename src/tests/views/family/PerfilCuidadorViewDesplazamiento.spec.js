@@ -6,6 +6,14 @@ import PerfilCuidadorView from "../../../views/family/PerfilCuidadorView.vue";
 import CuidadorRepository from "../../../repositories/CuidadorRepository";
 import { useAuthStore } from "../../../stores/auth";
 
+// Estos tests comprueban los pagos y los precios, que en la beta están escondidos:
+// se activa el interruptor solo aquí. Lo que se ve con el interruptor apagado se
+// prueba en PagosEscondidosBeta.spec.js.
+vi.mock("@/utils/funcionesBeta", async (importOriginal) => ({
+  ...(await importOriginal()),
+  PAGOS_ACTIVOS: true,
+}));
+
 // ACOM-232: la ficha deja claro que la tarifa incluye el desplazamiento
 async function montarVista() {
   const router = createRouter({

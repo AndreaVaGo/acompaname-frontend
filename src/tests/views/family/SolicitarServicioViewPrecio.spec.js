@@ -6,6 +6,14 @@ import SolicitarServicioView from "../../../views/family/SolicitarServicioView.v
 import CuidadorRepository from "../../../repositories/CuidadorRepository";
 import { useAuthStore } from "../../../stores/auth";
 
+// Estos tests comprueban los pagos y los precios, que en la beta están escondidos:
+// se activa el interruptor solo aquí. Lo que se ve con el interruptor apagado se
+// prueba en PagosEscondidosBeta.spec.js.
+vi.mock("@/utils/funcionesBeta", async (importOriginal) => ({
+  ...(await importOriginal()),
+  PAGOS_ACTIVOS: true,
+}));
+
 // Precio estimado del formulario: horas x tarifa, con recargo por cada persona extra
 async function montarVista(cuidador = { usuarioNombre: "Pepe", tarifaHora: 15 }) {
   vi.spyOn(CuidadorRepository.prototype, "getById").mockResolvedValue(cuidador);

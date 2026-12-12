@@ -9,6 +9,14 @@ import SolicitudRepository from '../../repositories/SolicitudRepository'
 import PagoRepository from '../../repositories/PagoRepository'
 import NavBar from '../../components/NavBar.vue'
 
+// Estos tests comprueban los pagos y los precios, que en la beta están escondidos:
+// se activa el interruptor solo aquí. Lo que se ve con el interruptor apagado se
+// prueba en PagosEscondidosBeta.spec.js.
+vi.mock('@/utils/funcionesBeta', async (importOriginal) => ({
+  ...(await importOriginal()),
+  PAGOS_ACTIVOS: true,
+}))
+
 const router = createRouter({
   history: createWebHistory(),
   routes: [],

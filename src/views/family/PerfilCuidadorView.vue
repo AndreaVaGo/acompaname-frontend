@@ -13,6 +13,7 @@ import { codigoModalidad } from "@/utils/catalogoModalidades";
 import { formatearFecha } from "@/utils/formatearFecha";
 import { mensajeDeError } from "@/utils/mensajeDeError";
 import { recargoAplicable } from "@/utils/estimacionImporte";
+import { PAGOS_ACTIVOS } from "@/utils/funcionesBeta";
 
 const route = useRoute();
 const cuidadorId = route.params.id;
@@ -230,17 +231,19 @@ function estrellas(puntuacion) {
       </div>
 
       <div class="perfil__sidebar tarjeta-cristal" style="--i: 1">
-        <p class="perfil__precio">
-          {{ cuidador.tarifaHora }} €<span>/hora</span>
-        </p>
-        <!-- Cuánto se suma por cada persona extra que reciba el cuidado -->
-        <p class="perfil__recargo" data-testid="recargo-persona-extra">
-          +{{ recargoMostrado }} % por cada persona extra
-        </p>
-        <!-- La tarifa ya incluye el desplazamiento: no se cobra aparte -->
-        <p class="perfil__recargo" data-testid="desplazamiento-incluido">
-          🚗 La tarifa incluye el desplazamiento
-        </p>
+        <template v-if="PAGOS_ACTIVOS">
+          <p class="perfil__precio">
+            {{ cuidador.tarifaHora }} €<span>/hora</span>
+          </p>
+          <!-- Cuánto se suma por cada persona extra que reciba el cuidado -->
+          <p class="perfil__recargo" data-testid="recargo-persona-extra">
+            +{{ recargoMostrado }} % por cada persona extra
+          </p>
+          <!-- La tarifa ya incluye el desplazamiento: no se cobra aparte -->
+          <p class="perfil__recargo" data-testid="desplazamiento-incluido">
+            🚗 La tarifa incluye el desplazamiento
+          </p>
+        </template>
         <RouterLink
           v-if="authStore.rol === 'FAMILIA'"
           :to="`/solicitar/${cuidadorId}`"

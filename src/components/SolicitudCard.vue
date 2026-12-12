@@ -4,6 +4,7 @@ import { RouterLink } from "vue-router";
 import EtiquetaCuidado from "@/components/EtiquetaCuidado.vue";
 import FichajeServicio from "@/components/FichajeServicio.vue";
 import { nombreGrupo } from "@/utils/catalogoGrupos";
+import { PAGOS_ACTIVOS } from "@/utils/funcionesBeta";
 import { iconoTipo } from "@/utils/nombreTipo";
 import {
   listaDePersonas,
@@ -305,10 +306,12 @@ const avisoDireccion = computed(
       class="solicitudes__acciones"
       v-if="!mostrarAcciones && solicitud.estado === 'COMPLETADA'"
     >
-      <p v-if="pagado" class="solicitudes__pagado">Pagado ✓</p>
-      <RouterLink v-else :to="`/pagar/${solicitud.id}`" class="btn btn--primary">
-        Pagar
-      </RouterLink>
+      <template v-if="PAGOS_ACTIVOS">
+        <p v-if="pagado" class="solicitudes__pagado">Pagado ✓</p>
+        <RouterLink v-else :to="`/pagar/${solicitud.id}`" class="btn btn--primary">
+          Pagar
+        </RouterLink>
+      </template>
 
       <p v-if="valorada" class="solicitudes__pagado">Valoración enviada ✓</p>
       <RouterLink

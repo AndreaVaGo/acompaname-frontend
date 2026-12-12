@@ -1,8 +1,16 @@
-import { describe, test, expect, afterEach } from "vitest";
+import { describe, test, expect, afterEach, vi } from "vitest";
 import { mount } from "@vue/test-utils";
 import { createRouter, createWebHistory } from "vue-router";
 import LandingView from "../../../views/common/LandingView.vue";
 import fuente from "../../../views/common/LandingView.vue?raw";
+
+// Estos tests comprueban los pagos y los precios, que en la beta están escondidos:
+// se activa el interruptor solo aquí. Lo que se ve con el interruptor apagado se
+// prueba en PagosEscondidosBeta.spec.js.
+vi.mock("@/utils/funcionesBeta", async (importOriginal) => ({
+  ...(await importOriginal()),
+  PAGOS_ACTIVOS: true,
+}));
 
 // ACOM-198: las tarjetas de "Así de sencillo" llevan un número grande, un color por paso y un icono redondo
 function montar() {
