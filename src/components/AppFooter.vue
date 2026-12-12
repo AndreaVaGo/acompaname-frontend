@@ -44,6 +44,9 @@ import { RouterLink } from "vue-router";
 
       <div class="footer__derecha">
         <p class="footer__text">© 2026 Acompáñame</p>
+        <p class="footer__text" data-testid="footer-autoria">
+          Diseñada y desarrollada por Andrea Vallina González
+        </p>
       </div>
     </div>
   </footer>
