@@ -39,6 +39,16 @@ describe("validarPerfilCuidador", () => {
     expect(con({ tarifaHora: "" }).tarifaHora).toBeDefined();
   });
 
+  test("con los pagos apagados no se piden ni la tarifa ni el recargo", () => {
+    const errores = validarPerfilCuidador(
+      { ...VALIDOS, tarifaHora: 0, recargoPersonaExtra: 500 },
+      false,
+    );
+
+    expect(errores.tarifaHora).toBeUndefined();
+    expect(errores.recargoPersonaExtra).toBeUndefined();
+  });
+
   test("el recargo es opcional, pero si se pone es un entero entre 0 y 100", () => {
     expect(con({ recargoPersonaExtra: "" }).recargoPersonaExtra).toBeUndefined();
     expect(con({ recargoPersonaExtra: null }).recargoPersonaExtra).toBeUndefined();

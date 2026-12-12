@@ -9,6 +9,7 @@ import { reducirImagen } from "@/utils/reducirImagen";
 import { TAREAS } from "@/utils/catalogoTareas";
 import { TITULACIONES } from "@/utils/catalogoTitulaciones";
 import { useAuthStore } from "@/stores/auth";
+import { PAGOS_ACTIVOS } from "@/utils/funcionesBeta";
 import { mensajeDeError } from "@/utils/mensajeDeError";
 import {
   validarPerfilCuidador,
@@ -129,7 +130,7 @@ async function guardar() {
     tarifaHora: tarifaHora.value,
     recargoPersonaExtra: recargoPersonaExtra.value,
     bio: bio.value,
-  });
+  }, PAGOS_ACTIVOS);
   if (hayErrores(errores.value)) {
     error.value = MENSAJE_REVISAR;
     await llevarElCursorAlPrimerError();
@@ -362,7 +363,9 @@ async function guardar() {
 
             <VerificacionPerfil />
 
-            <h2 class="editar__seccion">Experiencia y tarifa</h2>
+            <h2 class="editar__seccion">
+              {{ PAGOS_ACTIVOS ? "Experiencia y tarifa" : "Experiencia" }}
+            </h2>
             <div class="editar__row">
               <div>
                 <label for="anos">Años de experiencia</label>
@@ -376,7 +379,7 @@ async function guardar() {
                 />
                 <p v-if="errores.anosExperiencia" id="error-anosExperiencia" class="campo-error">{{ errores.anosExperiencia }}</p>
               </div>
-              <div>
+              <div v-if="PAGOS_ACTIVOS">
                 <label class="obligatorio" for="tarifa">Tarifa por hora (€)</label>
                 <input
                   type="number"
@@ -391,13 +394,14 @@ async function guardar() {
                 <p v-if="errores.tarifaHora" id="error-tarifaHora" class="campo-error">{{ errores.tarifaHora }}</p>
               </div>
             </div>
-            <p class="editar__ayuda" data-testid="ayuda-desplazamiento">
+            <p v-if="PAGOS_ACTIVOS" class="editar__ayuda" data-testid="ayuda-desplazamiento">
               Esta tarifa incluye tu desplazamiento: no se cobra aparte a la familia. Tenlo en
               cuenta al fijar el precio si sueles ir lejos.
             </p>
 
-            <label for="recargo">Recargo por persona extra (%)</label>
+            <label v-if="PAGOS_ACTIVOS" for="recargo">Recargo por persona extra (%)</label>
             <input
+              v-if="PAGOS_ACTIVOS"
               type="number"
               id="recargo"
               :aria-invalid="ariaInvalido('recargoPersonaExtra')"
@@ -408,8 +412,8 @@ async function guardar() {
               step="1"
               placeholder="25 (por defecto)"
             />
-            <p v-if="errores.recargoPersonaExtra" id="error-recargoPersonaExtra" class="campo-error">{{ errores.recargoPersonaExtra }}</p>
-            <p class="editar__ayuda">
+            <p v-if="PAGOS_ACTIVOS && errores.recargoPersonaExtra" id="error-recargoPersonaExtra" class="campo-error">{{ errores.recargoPersonaExtra }}</p>
+            <p v-if="PAGOS_ACTIVOS" class="editar__ayuda">
               Si cuidas a varias personas a la vez, cada persona extra suma este porcentaje de tu
               tarifa. Déjalo vacío para usar el 25 % por defecto.
             </p>

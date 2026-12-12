@@ -5,6 +5,12 @@ import EditarPerfilView from "../../../views/caregiver/EditarPerfilView.vue";
 import CuidadorRepository from "../../../repositories/CuidadorRepository";
 
 // ACOM-232: el cuidador sabe que su tarifa incluye el desplazamiento
+// La tarifa solo se ve con los pagos activos, que en la beta están apagados: se activan aquí.
+vi.mock("@/utils/funcionesBeta", async (importOriginal) => ({
+  ...(await importOriginal()),
+  PAGOS_ACTIVOS: true,
+}));
+
 const perfil = {
   id: 3,
   especialidad: "Geriatría",
