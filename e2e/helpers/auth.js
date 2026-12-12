@@ -32,6 +32,7 @@ export async function rellenarRegistro(page, usuario) {
   await page.fill("#password", usuario.password);
   await page.fill("#password-repetida", repetida);
   await page.fill("#telefono", usuario.telefono);
+  await page.check("#acepta-terminos");
 
   // Cada botón de rol tiene un texto distinto: "Ofrezco servicios" / "Busco una persona cuidadora"
   if (usuario.rol === "cuidador") {
