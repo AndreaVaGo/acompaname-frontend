@@ -31,14 +31,10 @@ export function visible(t, a, b, c, d) {
   return suave(tramo(t, a, b)) * (1 - suave(tramo(t, c, d)));
 }
 
-// Texto de la edad que se escribe en el formulario: 12, se borra y se escribe 85
+// Texto de la edad que se escribe en el formulario: primero un 8 y luego 85
 export function textoEdad(t) {
   if (t < 7.2) return "";
-  if (t < 7.5) return "1";
-  if (t < 8.5) return "12";
-  if (t < 8.7) return "1";
-  if (t < 8.9) return "";
-  if (t < 9.2) return "8";
+  if (t < 7.6) return "8";
   return "85";
 }
 
@@ -52,9 +48,9 @@ function texto(t, entraA, entraB, saleC, saleD) {
 
 // Pinta todo lo que cambia en el segundo t
 export function calcular(t) {
-  // Escena A (0 a 3,4 s): cinco siluetas de distintas edades suben una tras otra
+  // Escena A (0 a 3,4 s): tres siluetas de personas adultas y mayores suben una tras otra
   const salidaA = suave(tramo(t, 2.9, 3.4));
-  const figuras = [0, 1, 2, 3, 4].map((i) => {
+  const figuras = [0, 1, 2].map((i) => {
     const p = suave(tramo(t, 0.15 + i * 0.22, 0.75 + i * 0.22));
     return { o: p * (1 - salidaA), y: (1 - p) * 6 };
   });
@@ -71,14 +67,13 @@ export function calcular(t) {
   // Escena B: buscador y filtro por edad
   const tarjetas = [0, 1, 2].map((k) => {
     const p = suave(tramo(t, 3.8 + k * 0.3, 4.4 + k * 0.3));
-    // Al elegir "Niños", la primera tarjeta se queda y las otras se apagan
+    // Al elegir "Mayores", la primera tarjeta se queda y las otras se apagan
     const apagar = k > 0 ? suave(tramo(t, 5.6, 6.0)) * 0.72 : 0;
     return { o: p * (1 - apagar), y: (1 - p) * 1.5 };
   });
 
-  // Escena C: el formulario cambia según la edad
-  const camposNinos = suave(tramo(t, 7.8, 8.3)) * (1 - suave(tramo(t, 8.6, 9.0)));
-  const camposMayores = suave(tramo(t, 9.3, 9.8));
+  // Escena C: el formulario pide la edad y las tareas que necesita (sin datos de salud)
+  const tareas = suave(tramo(t, 8.0, 8.5));
 
   // Escena D: solicitud aceptada
   const q1 = suave(tramo(t, 11.5, 11.9));
@@ -99,16 +94,16 @@ export function calcular(t) {
 
     p1: visible(t, 3.3, 3.7, 6.4, 6.8),
     tarjetas,
-    fichaNinosElegida: t >= 5.35,
-    fichaNinosEscala: 1 + 0.1 * Math.sin(Math.PI * tramo(t, 5.2, 5.5)),
+    fichaElegida: t >= 5.35,
+    fichaEscala: 1 + 0.1 * Math.sin(Math.PI * tramo(t, 5.2, 5.5)),
     tarjetaAcierto: t > 5.8,
 
     p2: visible(t, 6.6, 7.0, 10.2, 10.5),
     edad: textoEdad(t),
-    grupoNinos: suave(tramo(t, 7.7, 8.0)) * (1 - suave(tramo(t, 8.5, 8.8))),
-    grupoMayores: suave(tramo(t, 9.3, 9.6)),
-    camposNinos: { o: camposNinos, y: (1 - suave(tramo(t, 7.8, 8.3))) * 1.5 },
-    camposMayores: { o: camposMayores, y: (1 - suave(tramo(t, 9.3, 9.8))) * 1.5 },
+    grupoMayores: suave(tramo(t, 7.8, 8.1)),
+    tareas: { o: tareas, y: (1 - tareas) * 1.5 },
+    // Las tres tareas se van marcando una tras otra
+    tareasMarcadas: [t >= 8.8, t >= 9.2, t >= 9.6],
     botonEscala: 1 - 0.06 * Math.sin(Math.PI * tramo(t, 9.9, 10.2)),
 
     p3: visible(t, 10.3, 10.7, 12.9, 13.3),

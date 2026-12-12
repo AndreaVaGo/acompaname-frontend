@@ -35,9 +35,18 @@ describe("AnimacionComoFunciona", () => {
     expect(escenario.attributes("aria-label")).toContain("Acompáñame");
   });
 
-  test("dibuja las cinco siluetas de la escena de apertura", () => {
+  test("dibuja las tres siluetas de la escena de apertura", () => {
     const wrapper = mount(AnimacionComoFunciona);
-    expect(wrapper.findAll(".animacion__figura")).toHaveLength(5);
+    expect(wrapper.findAll(".animacion__figura")).toHaveLength(3);
+  });
+
+  test("no enseña nada de menores ni datos de salud, que la beta no ofrece", () => {
+    const wrapper = mount(AnimacionComoFunciona);
+    const texto = wrapper.text();
+    for (const prohibido of ["Niños", "Niñas", "Pediatría", "Medicación", "Orientación y memoria"]) {
+      expect(texto).not.toContain(prohibido);
+    }
+    expect(texto).toContain("Tareas que necesitas");
   });
 
   test("contiene los textos de las escenas y el lema final", () => {
@@ -47,7 +56,7 @@ describe("AnimacionComoFunciona", () => {
     expect(texto).toContain("Buscar");
     expect(texto).toContain("Solicitar");
     expect(texto).toContain("Coordinar");
-    expect(texto).toContain("Cuidado y acompañamiento, a cualquier edad.");
+    expect(texto).toContain("Cuidado y acompañamiento, cerca de ti.");
   });
 
   test("el botón empieza ofreciendo pausar y al pulsarlo cambia a reproducir", async () => {
