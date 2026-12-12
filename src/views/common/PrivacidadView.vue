@@ -47,7 +47,8 @@ const emailContacto = EMAIL_CONTACTO;
         </li>
         <li>
           <strong>Datos de las solicitudes:</strong> nombre y edad de la
-          persona a cuidar, tipo de cuidado, necesidades, fechas y
+          persona a cuidar, tipo de cuidado, ayuda que necesita
+          (tareas como compañía o ayuda en las comidas), fechas y
           dirección del domicilio u hospital.
         </li>
         <li>
@@ -87,9 +88,9 @@ const emailContacto = EMAIL_CONTACTO;
         </li>
       </ul>
       <p>
-        Las necesidades de cuidado pueden revelar información sobre la salud de
-        la persona cuidada, que el RGPD considera una categoría especial de
-        datos. Por eso, para enviar una solicitud tienes que marcar una casilla
+        El tipo de cuidado, la ayuda que necesita, la edad y el lugar (por
+        ejemplo, un hospital) pueden revelar información sobre la salud de la persona cuidada, que el RGPD
+        considera una categoría especial de datos. Por eso, para enviar una solicitud tienes que marcar una casilla
         de consentimiento explícito, que nunca viene marcada de inicio. Guardamos
         la fecha en que la marcaste y la versión del texto que aceptaste, y solo
         pedimos los datos necesarios: no hay ningún campo de texto libre para
