@@ -18,23 +18,23 @@ const textoBoton = computed(() =>
   pausada.value ? "Reproducir animación" : "Pausar animación",
 );
 
-// Siluetas de la escena A: bebé, niño, adolescente, adulto y persona mayor (sin caras)
+// Siluetas de la escena A: personas adultas y mayores (sin caras). La beta no atiende a menores
 const figuras = [
-  { alto: 15, ancho: 10, izquierda: 5.5, color: "var(--color-accent)" },
-  { alto: 21, ancho: 12, izquierda: 20.5, color: "var(--color-secondary)" },
-  { alto: 27, ancho: 14, izquierda: 37.5, color: "var(--color-accent)" },
-  { alto: 36, ancho: 17, izquierda: 56.5, color: "var(--color-secondary)" },
-  { alto: 31, ancho: 16, izquierda: 78.5, color: "var(--color-accent-dark)" },
+  { alto: 36, ancho: 17, izquierda: 14, color: "var(--color-accent)" },
+  { alto: 31, ancho: 16, izquierda: 42, color: "var(--color-secondary)" },
+  { alto: 33, ancho: 16, izquierda: 68, color: "var(--color-accent-dark)" },
 ];
 
-const fichas = ["Niños", "Adultos", "Mayores", "Disponible ahora"];
+// La ficha elegida en el buscador es "Mayores"
+const fichas = ["Adultos", "Mayores", "Dependencia", "Disponible ahora"];
+const FICHA_ELEGIDA = 1;
 const tarjetas = [
-  { inicial: "L", nombre: "Lucía M.", detalle: "Pediatría · Oviedo" },
-  { inicial: "D", nombre: "Daniel R.", detalle: "Geriatría · Gijón" },
+  { inicial: "D", nombre: "Daniel R.", detalle: "Geriatría · Oviedo" },
   { inicial: "M", nombre: "Marta P.", detalle: "Acompañamiento hospitalario · Oviedo" },
+  { inicial: "L", nombre: "Lucía M.", detalle: "Compañía y paseos · Oviedo" },
 ];
-const camposNinos = ["Pediatra de referencia", "Alergias", "Rutinas de comida y sueño"];
-const camposMayores = ["Medicación", "Movilidad", "Orientación y memoria"];
+// Tareas del formulario (las mismas de la solicitud real, sin datos de salud)
+const tareas = ["Compañía y estimulación", "Moverse y pasear", "Ayuda en casa"];
 
 // Estilos que dependen del segundo en el que estamos
 function estilo(pieza) {
@@ -108,9 +108,9 @@ onBeforeUnmount(() => {
       ref="raiz"
       class="animacion"
       role="img"
-      aria-label="Animación de 15 segundos. Una familia busca a una persona cuidadora, rellena una solicitud que se adapta a la edad de la persona cuidada y la persona cuidadora la acepta. Termina con el nombre Acompáñame."
+      aria-label="Animación de 15 segundos. Una familia busca a una persona cuidadora, rellena una solicitud con las tareas que necesita y la persona cuidadora la acepta. Termina con el nombre Acompáñame."
     >
-      <!-- Escena A: siluetas de todas las edades -->
+      <!-- Escena A: siluetas de personas adultas y mayores -->
       <span class="animacion__suelo" :style="{ opacity: e.suelo }"></span>
       <span
         v-for="(figura, i) in figuras"
@@ -135,7 +135,7 @@ onBeforeUnmount(() => {
       </div>
       <div class="animacion__texto" :style="estilo(e.capC)">
         <span class="animacion__etiqueta">Solicitar</span>
-        <p>Cuéntanos qué necesita. El formulario se adapta.</p>
+        <p>Cuéntanos qué necesita. Solo pedimos lo imprescindible.</p>
       </div>
       <div class="animacion__texto" :style="estilo(e.capD)">
         <span class="animacion__etiqueta">Coordinar</span>
@@ -154,7 +154,7 @@ onBeforeUnmount(() => {
             Acompáñame
           </div>
 
-          <!-- Pantalla 1: buscador con filtro por edad -->
+          <!-- Pantalla 1: buscador con filtro por grupo -->
           <div class="animacion__capa" :style="{ opacity: e.p1 }">
             <div class="animacion__buscador">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
@@ -168,8 +168,8 @@ onBeforeUnmount(() => {
                 v-for="(ficha, i) in fichas"
                 :key="ficha"
                 class="animacion__ficha"
-                :class="{ 'animacion__ficha--elegida': i === 0 && e.fichaNinosElegida }"
-                :style="i === 0 ? { transform: `scale(${e.fichaNinosEscala})` } : null"
+                :class="{ 'animacion__ficha--elegida': i === FICHA_ELEGIDA && e.fichaElegida }"
+                :style="i === FICHA_ELEGIDA ? { transform: `scale(${e.fichaEscala})` } : null"
                 >{{ ficha }}</span
               >
             </div>
@@ -189,7 +189,7 @@ onBeforeUnmount(() => {
             </div>
           </div>
 
-          <!-- Pantalla 2: el formulario cambia según la edad -->
+          <!-- Pantalla 2: el formulario pide la edad y las tareas -->
           <div class="animacion__capa" :style="{ opacity: e.p2 }">
             <p class="animacion__titulo-form">Solicitar cuidado</p>
             <div class="animacion__modo">
@@ -200,22 +200,21 @@ onBeforeUnmount(() => {
             <div class="animacion__campo animacion__campo--edad">
               <span class="animacion__valor">{{ e.edad }}</span>
               <span class="animacion__grupos">
-                <span class="animacion__grupo" :style="{ opacity: e.grupoNinos }">Niños y niñas</span>
                 <span class="animacion__grupo" :style="{ opacity: e.grupoMayores }">Personas mayores</span>
               </span>
             </div>
             <div class="animacion__campos">
-              <div :style="estilo(e.camposNinos)">
-                <template v-for="campo in camposNinos" :key="campo">
-                  <span class="animacion__etq">{{ campo }}</span>
-                  <div class="animacion__campo animacion__campo--chico"><span class="animacion__relleno"></span></div>
-                </template>
-              </div>
-              <div :style="estilo(e.camposMayores)">
-                <template v-for="campo in camposMayores" :key="campo">
-                  <span class="animacion__etq">{{ campo }}</span>
-                  <div class="animacion__campo animacion__campo--chico"><span class="animacion__relleno"></span></div>
-                </template>
+              <div :style="estilo(e.tareas)">
+                <span class="animacion__etq">Tareas que necesitas</span>
+                <div class="animacion__fichas">
+                  <span
+                    v-for="(tarea, i) in tareas"
+                    :key="tarea"
+                    class="animacion__ficha"
+                    :class="{ 'animacion__ficha--elegida': e.tareasMarcadas[i] }"
+                    >{{ tarea }}</span
+                  >
+                </div>
               </div>
             </div>
             <div class="animacion__enviar" :style="{ transform: `scale(${e.botonEscala})` }">
@@ -255,7 +254,7 @@ onBeforeUnmount(() => {
           <IconoManoCorazon />
         </div>
         <p class="animacion__nombre" :style="{ transform: `translateY(${e.nombreY}cqw)` }">Acompáñame</p>
-        <p class="animacion__lema" :style="{ opacity: e.lema }">Cuidado y acompañamiento, a cualquier edad.</p>
+        <p class="animacion__lema" :style="{ opacity: e.lema }">Cuidado y acompañamiento, cerca de ti.</p>
       </div>
     </div>
 

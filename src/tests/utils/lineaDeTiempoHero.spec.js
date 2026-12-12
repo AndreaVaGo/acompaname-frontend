@@ -45,11 +45,8 @@ describe("funciones de ayuda", () => {
 describe("textoEdad", () => {
   test.each([
     [0, ""],
-    [7.3, "1"],
-    [8, "12"],
-    [8.6, "1"],
-    [8.8, ""],
-    [9.0, "8"],
+    [7.3, "8"],
+    [8, "85"],
     [10, "85"],
   ])("en el segundo %s se ve '%s'", (t, esperado) => {
     expect(textoEdad(t)).toBe(esperado);
@@ -63,13 +60,13 @@ describe("calcular", () => {
 
   test("al empezar solo se ve el suelo asomando y nada más", () => {
     const e = calcular(0);
-    expect(e.figuras).toHaveLength(5);
+    expect(e.figuras).toHaveLength(3);
     expect(e.figuras.every((f) => f.o === 0)).toBe(true);
     expect(e.movil.o).toBe(0);
     expect(e.cierre).toBe(0);
   });
 
-  test("las cinco siluetas se ven a la vez en la escena A", () => {
+  test("las tres siluetas se ven a la vez en la escena A", () => {
     const e = calcular(2);
     expect(e.figuras.every((f) => f.o === 1)).toBe(true);
     expect(e.lineasA.every((l) => l.o === 1)).toBe(true);
@@ -77,7 +74,7 @@ describe("calcular", () => {
 
   test("las siluetas aparecen una tras otra", () => {
     const e = calcular(0.6);
-    expect(e.figuras[0].o).toBeGreaterThan(e.figuras[4].o);
+    expect(e.figuras[0].o).toBeGreaterThan(e.figuras[2].o);
   });
 
   test("las siluetas ya no se ven cuando entra el buscador", () => {
@@ -86,37 +83,35 @@ describe("calcular", () => {
     expect(e.suelo).toBe(0);
   });
 
-  test("escena B: el móvil enseña el buscador y se elige Niños", () => {
+  test("escena B: el móvil enseña el buscador y se elige Mayores", () => {
     const e = calcular(5.5);
     expect(e.movil.o).toBe(1);
     expect(e.p1).toBe(1);
-    expect(e.fichaNinosElegida).toBe(true);
+    expect(e.fichaElegida).toBe(true);
     expect(e.tarjetaAcierto).toBe(false);
   });
 
-  test("escena B: tras elegir Niños se apagan las otras tarjetas", () => {
+  test("escena B: tras elegir Mayores se apagan las otras tarjetas", () => {
     const e = calcular(6);
     expect(e.tarjetaAcierto).toBe(true);
     expect(e.tarjetas[0].o).toBe(1);
     expect(e.tarjetas[1].o).toBeLessThan(0.5);
   });
 
-  test("escena C: con 12 años salen los campos de niños", () => {
-    const e = calcular(8.4);
+  test("escena C: se escribe la edad y salen las tareas, sin campos de salud", () => {
+    const e = calcular(8.6);
     expect(e.p2).toBe(1);
-    expect(e.edad).toBe("12");
-    expect(e.grupoNinos).toBe(1);
-    expect(e.camposNinos.o).toBe(1);
-    expect(e.camposMayores.o).toBe(0);
+    expect(e.edad).toBe("85");
+    expect(e.grupoMayores).toBe(1);
+    expect(e.tareas.o).toBe(1);
+    expect(e.camposNinos).toBeUndefined();
+    expect(e.camposMayores).toBeUndefined();
   });
 
-  test("escena C: con 85 años salen los campos de personas mayores", () => {
-    const e = calcular(10);
-    expect(e.edad).toBe("85");
-    expect(e.grupoNinos).toBe(0);
-    expect(e.grupoMayores).toBe(1);
-    expect(e.camposNinos.o).toBe(0);
-    expect(e.camposMayores.o).toBe(1);
+  test("escena C: las tareas se marcan una tras otra", () => {
+    expect(calcular(8.6).tareasMarcadas).toEqual([false, false, false]);
+    expect(calcular(9).tareasMarcadas).toEqual([true, false, false]);
+    expect(calcular(10).tareasMarcadas).toEqual([true, true, true]);
   });
 
   test("escena D: solicitud aceptada con las dos burbujas", () => {
@@ -148,7 +143,7 @@ describe("calcular", () => {
         ...e.tarjetas.map((c) => c.o),
         e.suelo, e.movil.o, e.p1, e.p2, e.p3, e.cierre, e.lema,
         e.capB.o, e.capC.o, e.capD.o,
-        e.camposNinos.o, e.camposMayores.o,
+        e.tareas.o,
         e.burbuja1.o, e.burbuja2.o,
       ];
       for (const o of opacidades) {
