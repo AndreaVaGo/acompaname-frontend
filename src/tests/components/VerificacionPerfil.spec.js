@@ -6,9 +6,9 @@ import VerificacionRepository from "../../repositories/VerificacionRepository";
 // Estos tests comprueban los grupos de menores y los antecedentes, que en la beta están
 // desactivados: se activa el interruptor solo aquí. Lo que pasa con el interruptor
 // apagado se prueba en funcionesBeta.spec.js y SelectorGruposBeta.spec.js.
-vi.mock("@/utils/funcionesBeta", () => ({
+vi.mock("@/utils/funcionesBeta", async (importOriginal) => ({
+  ...(await importOriginal()),
   MENORES_ACTIVOS: true,
-  GRUPOS_DE_MENORES: ["BEBES", "NINOS", "ADOLESCENTES"],
 }));
 
 const PENDIENTE = {

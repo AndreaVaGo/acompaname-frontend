@@ -7,6 +7,14 @@ import CuidadorRepository from "../../../repositories/CuidadorRepository";
 import ValoracionRepository from "../../../repositories/ValoracionRepository";
 import { useAuthStore } from "../../../stores/auth";
 
+// Estos tests comprueban los pagos y los precios, que en la beta están escondidos:
+// se activa el interruptor solo aquí. Lo que se ve con el interruptor apagado se
+// prueba en PagosEscondidosBeta.spec.js.
+vi.mock("@/utils/funcionesBeta", async (importOriginal) => ({
+  ...(await importOriginal()),
+  PAGOS_ACTIVOS: true,
+}));
+
 function crearRouter() {
   return createRouter({
     history: createWebHistory(),

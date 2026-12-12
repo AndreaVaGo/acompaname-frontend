@@ -8,7 +8,7 @@ import SelectorGrupos from "@/components/SelectorGrupos.vue";
 import { TAREAS } from "@/utils/catalogoTareas";
 import { HOSPITALES } from "@/utils/catalogoHospitales";
 import { gruposActivos, buscarGrupo } from "@/utils/catalogoGrupos";
-import { PEDIR_NOMBRE_PERSONA, nombreGenerico } from "@/utils/funcionesBeta";
+import { PAGOS_ACTIVOS, PEDIR_NOMBRE_PERSONA, nombreGenerico } from "@/utils/funcionesBeta";
 import {
   validarSolicitud,
   ordenDeCampos,
@@ -640,7 +640,7 @@ async function enviarSolicitud() {
           <p v-if="errores.consentimiento" id="error-consentimiento" class="campo-error">{{ errores.consentimiento }}</p>
         </div>
 
-        <div v-if="estimacion" class="solicitar__precio" data-testid="precio-estimado">
+        <div v-if="PAGOS_ACTIVOS && estimacion" class="solicitar__precio" data-testid="precio-estimado">
           <p class="solicitar__titulo-grupo">Precio estimado</p>
           <p class="solicitar__precio-linea">
             {{ estimacion.horas }} {{ estimacion.horas === 1 ? "hora" : "horas" }}

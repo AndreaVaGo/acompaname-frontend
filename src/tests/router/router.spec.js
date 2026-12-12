@@ -1,7 +1,15 @@
-import { describe, test, expect, beforeEach, afterEach } from 'vitest'
+import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest'
 import pinia from '../../pinia/pinia'
 import { useAuthStore } from '../../stores/auth'
 import router from '../../router/index'
+
+// Estos tests comprueban los pagos y los precios, que en la beta están escondidos:
+// se activa el interruptor solo aquí. Lo que se ve con el interruptor apagado se
+// prueba en PagosEscondidosBeta.spec.js.
+vi.mock('@/utils/funcionesBeta', async (importOriginal) => ({
+  ...(await importOriginal()),
+  PAGOS_ACTIVOS: true,
+}))
 
 describe('guard del router', () => {
   beforeEach(async () => {

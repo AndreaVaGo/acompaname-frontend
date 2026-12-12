@@ -1,8 +1,16 @@
-import { describe, test, expect } from "vitest";
+import { describe, test, expect, vi } from "vitest";
 import { mount } from "@vue/test-utils";
 import { createRouter, createWebHistory } from "vue-router";
 import LandingView from "../../../views/common/LandingView.vue";
 import fuente from "../../../views/common/LandingView.vue?raw";
+
+// Estos tests comprueban los pagos y los precios, que en la beta están escondidos:
+// se activa el interruptor solo aquí. Lo que se ve con el interruptor apagado se
+// prueba en PagosEscondidosBeta.spec.js.
+vi.mock("@/utils/funcionesBeta", async (importOriginal) => ({
+  ...(await importOriginal()),
+  PAGOS_ACTIVOS: true,
+}));
 
 // ACOM-198: la tarjeta "¿Eres persona cuidadora profesional?" lleva ventajas, una vista previa y un botón con flecha
 function montar() {

@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from "vue-router";
 import pinia from "../pinia/pinia";
+import { PAGOS_ACTIVOS } from "../utils/funcionesBeta";
 import { useAuthStore } from "../stores/auth";
 import LandingView from "../views/common/LandingView.vue";
 import LoginView from "../views/auth/LoginView.vue";
@@ -59,8 +60,8 @@ const router = createRouter({
     { path: "/sugerencias", name: "sugerencias", component: EnviarSugerenciaView, meta: { titulo: "Enviar una sugerencia", requiereLogin: true, roles: ["FAMILIA", "CUIDADOR"] } },
     { path: "/solicitudes", name: "solicitudes", component: SolicitudesFamiliaView, meta: { titulo: "Mis solicitudes", requiereLogin: true, rol: "FAMILIA" } },
     { path: "/chat/:id", name: "chat", component: ChatView, meta: { titulo: "Chat de la solicitud", requiereLogin: true, roles: ["FAMILIA", "CUIDADOR"] } },
-    { path: "/pagos", name: "pagos", component: PagosView, meta: { titulo: "Mis pagos", requiereLogin: true, rol: "FAMILIA" } },
-    { path: "/pagar/:id", name: "pagar", component: CheckoutView, meta: { titulo: "Pagar", requiereLogin: true, rol: "FAMILIA" } },
+    { path: "/pagos", name: "pagos", component: PagosView, beforeEnter: () => PAGOS_ACTIVOS || "/", meta: { titulo: "Mis pagos", requiereLogin: true, rol: "FAMILIA" } },
+    { path: "/pagar/:id", name: "pagar", component: CheckoutView, beforeEnter: () => PAGOS_ACTIVOS || "/", meta: { titulo: "Pagar", requiereLogin: true, rol: "FAMILIA" } },
     { path: "/admin", name: "admin", component: AdminView, meta: { titulo: "Administración", requiereLogin: true, rol: "ADMIN" } },
     // Va la última: recoge cualquier dirección que no exista
     { path: "/:pathMatch(.*)*", name: "no-encontrado", component: NoEncontradoView, meta: { titulo: "Página no encontrada" } },
