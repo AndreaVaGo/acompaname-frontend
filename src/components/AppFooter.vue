@@ -43,9 +43,9 @@ import { RouterLink } from "vue-router";
       </nav>
 
       <div class="footer__derecha">
-        <p class="footer__text">© 2026 Acompáñame</p>
-        <p class="footer__text" data-testid="footer-autoria">
-          Diseñada y desarrollada por Andrea Vallina González
+        <p class="footer__text">
+          © 2026 Acompáñame ·
+          <span data-testid="footer-autoria">Diseñada y desarrollada por Andrea Vallina González</span>
         </p>
       </div>
     </div>
@@ -60,8 +60,8 @@ import { RouterLink } from "vue-router";
   background-color: var(--color-bg);
 }
 
-/* Tres columnas: los extremos miden siempre lo mismo (minmax(0, 1fr)),
-   así los enlaces del centro quedan centrados */
+/* Tres columnas: la marca y el texto de la derecha miden lo que necesitan y los enlaces
+   se centran en el espacio que queda entre los dos */
 .footer__content {
   width: 100%;
   max-width: 1400px;
@@ -69,7 +69,7 @@ import { RouterLink } from "vue-router";
   padding: 14px 40px;
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 8px 32px;
 }
@@ -108,17 +108,35 @@ import { RouterLink } from "vue-router";
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 4px 20px;
 }
 
 .footer__text {
   color: var(--color-text-muted);
   font-size: 0.85rem;
+  white-space: nowrap;
 }
 
 @media (hover: hover) {
   .footer__enlace:hover {
     color: var(--color-accent);
+  }
+}
+
+/* En pantallas medianas el texto largo no cabe en la misma fila: se apila */
+@media (max-width: 1100px) {
+  .footer__content {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .footer__logo,
+  .footer__derecha {
+    justify-self: center;
+  }
+
+  .footer__text {
+    white-space: normal;
   }
 }
 
