@@ -8,6 +8,7 @@ import AparecerAlVer from "../../components/animation/AparecerAlVer.vue";
 import AvataresPersonas from "../../components/animation/AvataresPersonas.vue";
 import CintaDeCuidados from "../../components/animation/CintaDeCuidados.vue";
 import { progresoDeScroll, pasoDeProgreso } from "../../utils/pasosScroll";
+import { PAGOS_ACTIVOS } from "../../utils/funcionesBeta";
 import IconoManoCorazon from "../../components/animation/IconoManoCorazon.vue";
 
 const authStore = useAuthStore(pinia);
@@ -200,7 +201,9 @@ const botones = computed(() => {
             </svg>
           </span>
           <h3>2. Elige a la persona</h3>
-          <p>Perfiles con experiencia, tarifa y valoraciones reales.</p>
+          <p>
+            {{ PAGOS_ACTIVOS ? "Perfiles con experiencia, tarifa y valoraciones reales." : "Perfiles con experiencia y valoraciones reales." }}
+          </p>
         </AparecerAlVer>
         <AparecerAlVer
           class="landing__step-card"
@@ -238,7 +241,7 @@ const botones = computed(() => {
           agenda desde un único sitio.
         </p>
         <ul class="landing__cta-ventajas">
-          <li>Tú pones tu tarifa</li>
+          <li v-if="PAGOS_ACTIVOS">Tú pones tu tarifa</li>
           <li>Tú eliges tus horarios</li>
           <li>Familias cerca de ti</li>
         </ul>
@@ -260,7 +263,7 @@ const botones = computed(() => {
           </div>
           <p class="landing__cta-perfil-estrellas">★★★★★</p>
           <div class="landing__cta-perfil-pie">
-            <span class="landing__cta-perfil-precio">18 €/hora</span>
+            <span v-if="PAGOS_ACTIVOS" class="landing__cta-perfil-precio">18 €/hora</span>
             <span class="landing__cta-perfil-estado">Disponible</span>
           </div>
         </div>
