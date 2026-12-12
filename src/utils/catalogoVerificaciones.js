@@ -1,3 +1,5 @@
+import { MENORES_ACTIVOS } from "@/utils/funcionesBeta";
+
 // Lo que la persona cuidadora puede demostrar y cómo se explica en pantalla
 export const TIPOS_VERIFICACION = [
   {
@@ -17,6 +19,15 @@ export const TIPOS_VERIFICACION = [
       "Para cuidar a menores se pide el certificado de delitos de naturaleza sexual. Pídelo en la sede electrónica del Ministerio de Justicia y escribe aquí su código seguro de verificación (empieza por SD:). No subimos el documento.",
   },
 ];
+
+// Lo que se puede demostrar ahora. Los antecedentes solo hacen falta para cuidar menores,
+// así que con los menores desactivados (beta) no se piden.
+export function tiposActivos(menoresActivos = MENORES_ACTIVOS) {
+  if (menoresActivos) {
+    return TIPOS_VERIFICACION;
+  }
+  return TIPOS_VERIFICACION.filter((tipo) => tipo.codigo !== "ANTECEDENTES");
+}
 
 const ESTADOS = {
   PENDIENTE: "En revisión",
