@@ -10,6 +10,7 @@ export const ORDEN_REGISTRO = [
   "password",
   "passwordRepetida",
   "telefono",
+  "aceptaTerminos",
 ];
 
 // Algo, una @, algo, un punto y algo; sin espacios. El back hace la comprobación definitiva
@@ -55,7 +56,12 @@ export function validarRegistro(datos) {
     errores.passwordRepetida = "Las contraseñas no coinciden.";
   }
 
-  // Mismo orden que en pantalla: nombre, email, contraseñas y teléfono
+  // Sin la casilla de términos y privacidad no se crea la cuenta (el back también lo exige)
+  if (!datos.aceptaTerminos) {
+    errores.aceptaTerminos = "Marca la casilla para poder crear tu cuenta.";
+  }
+
+  // Mismo orden que en pantalla: nombre, email, contraseñas, teléfono y la casilla
   const ordenados = {};
   for (const campo of ORDEN_REGISTRO) {
     if (errores[campo]) {

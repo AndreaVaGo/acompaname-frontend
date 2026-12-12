@@ -11,6 +11,7 @@ const VALIDOS = {
   password: "Segura123!",
   passwordRepetida: "Segura123!",
   telefono: "600111222",
+  aceptaTerminos: true,
 };
 
 function con(cambios) {
@@ -83,6 +84,12 @@ describe("validarRegistro", () => {
     const errores = con({ passwordRepetida: "Otra123!x" });
     expect(errores.passwordRepetida).toBe("Las contraseñas no coinciden.");
     expect(errores.password).toBeUndefined();
+  });
+
+  test("sin marcar la casilla de términos y privacidad no se puede registrar", () => {
+    expect(con({ aceptaTerminos: false }).aceptaTerminos).toBe(
+      "Marca la casilla para poder crear tu cuenta.",
+    );
   });
 
   test("solo se marcan los campos que fallan", () => {
