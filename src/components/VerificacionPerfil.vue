@@ -2,7 +2,7 @@
 import { ref, onMounted } from "vue";
 import VerificacionRepository from "@/repositories/VerificacionRepository";
 import {
-  TIPOS_VERIFICACION,
+  tiposActivos,
   nombreEstadoVerificacion,
 } from "@/utils/catalogoVerificaciones";
 import { mensajeDeError } from "@/utils/mensajeDeError";
@@ -73,7 +73,7 @@ async function enviar(tipo) {
       <strong>verificado</strong>.
     </p>
 
-    <div class="verif__bloque" v-for="tipo in TIPOS_VERIFICACION" :key="tipo.codigo">
+    <div class="verif__bloque" v-for="tipo in tiposActivos()" :key="tipo.codigo">
       <div class="verif__cabecera">
         <h3>{{ tipo.nombre }}</h3>
         <span

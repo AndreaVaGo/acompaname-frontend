@@ -7,6 +7,14 @@ import CuidadorRepository from "../../../repositories/CuidadorRepository";
 import SolicitudRepository from "../../../repositories/SolicitudRepository";
 import { useAuthStore } from "../../../stores/auth";
 
+// Estos tests comprueban los grupos de menores y los antecedentes, que en la beta están
+// desactivados: se activa el interruptor solo aquí. Lo que pasa con el interruptor
+// apagado se prueba en funcionesBeta.spec.js y SelectorGruposBeta.spec.js.
+vi.mock("@/utils/funcionesBeta", () => ({
+  MENORES_ACTIVOS: true,
+  GRUPOS_DE_MENORES: ["BEBES", "NINOS", "ADOLESCENTES"],
+}));
+
 // Tests del grupo de edad de cada persona (por ejemplo, tres niños y un abuelo)
 
 async function montarVista() {
@@ -226,6 +234,6 @@ describe("SolicitarServicioView · grupo de edad por persona", () => {
 
     await wrapper.find(".solicitar__anadir").trigger("click");
 
-    expect(wrapper.text()).toContain("tres niños y un abuelo");
+    expect(wrapper.text()).toContain("dos personas mayores");
   });
 });

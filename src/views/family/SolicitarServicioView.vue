@@ -7,7 +7,7 @@ import CuidadorRepository from "@/repositories/CuidadorRepository";
 import SelectorGrupos from "@/components/SelectorGrupos.vue";
 import { TAREAS } from "@/utils/catalogoTareas";
 import { HOSPITALES } from "@/utils/catalogoHospitales";
-import { GRUPOS, buscarGrupo } from "@/utils/catalogoGrupos";
+import { gruposActivos, buscarGrupo } from "@/utils/catalogoGrupos";
 import {
   validarSolicitud,
   ordenDeCampos,
@@ -534,7 +534,7 @@ async function enviarSolicitud() {
               >
                 <option value="">Elige un grupo</option>
                 <option
-                  v-for="opcion in GRUPOS"
+                  v-for="opcion in gruposActivos()"
                   :key="opcion.codigo"
                   :value="opcion.codigo"
                 >
@@ -562,7 +562,7 @@ async function enviarSolicitud() {
 
           <p v-if="personas.length > 1" class="solicitar__ayuda">
             Cada persona tiene su propio grupo de edad: así puedes pedir, por
-            ejemplo, tres niños y un abuelo en la misma solicitud.
+            ejemplo, ayuda para dos personas mayores en la misma solicitud.
           </p>
 
           <button

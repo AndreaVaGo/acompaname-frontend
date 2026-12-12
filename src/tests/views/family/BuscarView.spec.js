@@ -5,6 +5,14 @@ import BuscarView from "../../../views/family/BuscarView.vue";
 import CuidadorRepository from "../../../repositories/CuidadorRepository";
 import SolicitudRepository from "../../../repositories/SolicitudRepository";
 
+// Estos tests comprueban los grupos de menores y los antecedentes, que en la beta están
+// desactivados: se activa el interruptor solo aquí. Lo que pasa con el interruptor
+// apagado se prueba en funcionesBeta.spec.js y SelectorGruposBeta.spec.js.
+vi.mock("@/utils/funcionesBeta", () => ({
+  MENORES_ACTIVOS: true,
+  GRUPOS_DE_MENORES: ["BEBES", "NINOS", "ADOLESCENTES"],
+}));
+
 vi.spyOn(CuidadorRepository.prototype, "getAll").mockResolvedValue([
   {
     id: 1,
