@@ -103,6 +103,7 @@ function textoEstado(estado) {
             v-for="codigo in item.necesidades"
             :key="codigo"
             :codigo="codigo"
+            tipo="necesidad"
           />
         </div>
 
