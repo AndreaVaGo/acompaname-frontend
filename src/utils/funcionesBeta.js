@@ -5,3 +5,16 @@ export const MENORES_ACTIVOS = false;
 
 // Códigos de los grupos que se esconden mientras MENORES_ACTIVOS sea false
 export const GRUPOS_DE_MENORES = ["BEBES", "NINOS", "ADOLESCENTES"];
+
+// PEDIR_NOMBRE_PERSONA: si se pregunta el nombre de pila de la persona cuidada en la solicitud.
+// En la beta no se pregunta (minimización de datos): se envía un texto fijo.
+export const PEDIR_NOMBRE_PERSONA = false;
+
+// Nombre que se envía cuando no se pregunta: "Persona cuidada", o "Persona 1", "Persona 2"...
+// si hay varias, para que se distingan en la tarjeta
+export function nombreGenerico(indice, total) {
+  if (total > 1) {
+    return "Persona " + (indice + 1);
+  }
+  return "Persona cuidada";
+}

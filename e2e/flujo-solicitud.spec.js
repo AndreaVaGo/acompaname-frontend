@@ -51,14 +51,13 @@ test("la familia solicita, el cuidador acepta y completa, y la familia paga", as
   await page.fill("#fecha", "2030-01-15");
   await page.fill("#hora-inicio", "09:00");
   await page.fill("#hora-fin", "12:00");
-  await page.fill("#paciente", "Antonio Serrano");
   await page.fill("#edad", "81");
   await page.check("#consentimiento");
   await page.getByRole("button", { name: "Enviar solicitud" }).click();
 
   // La pantalla de confirmación enseña los datos reales de la solicitud
   await expect(page.getByText("Solicitud enviada")).toBeVisible();
-  await expect(page.getByText("Antonio Serrano, 81 años")).toBeVisible();
+  await expect(page.getByText("Persona cuidada, 81 años")).toBeVisible();
   await page.screenshot({ path: "docs/screenshots/e2e-06-confirmacion.png" });
 
   // La solicitud aparece como pendiente

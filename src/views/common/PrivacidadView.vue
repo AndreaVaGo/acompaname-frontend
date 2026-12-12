@@ -46,8 +46,8 @@ const emailContacto = EMAIL_CONTACTO;
           aporta, su foto.
         </li>
         <li>
-          <strong>Datos de las solicitudes:</strong> nombre y edad de la
-          persona a cuidar, tipo de cuidado, ayuda que necesita
+          <strong>Datos de las solicitudes:</strong> edad de la persona a
+          cuidar (no se pide su nombre), tipo de cuidado, ayuda que necesita
           (tareas como compañía o ayuda en las comidas), fechas y
           dirección del domicilio u hospital.
         </li>

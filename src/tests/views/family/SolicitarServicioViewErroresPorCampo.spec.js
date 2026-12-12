@@ -7,6 +7,12 @@ import CuidadorRepository from "../../../repositories/CuidadorRepository";
 import SolicitudRepository from "../../../repositories/SolicitudRepository";
 import { useAuthStore } from "../../../stores/auth";
 
+// Estos tests escriben el nombre de la persona, que en la beta no se pregunta
+vi.mock("@/utils/funcionesBeta", async (importOriginal) => ({
+  ...(await importOriginal()),
+  PEDIR_NOMBRE_PERSONA: true,
+}));
+
 function crearRouter() {
   return createRouter({
     history: createWebHistory(),
