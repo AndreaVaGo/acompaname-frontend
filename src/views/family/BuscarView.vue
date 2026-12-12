@@ -18,6 +18,7 @@ import EtiquetaCuidado from "@/components/EtiquetaCuidado.vue";
 import { mensajeDeError } from "@/utils/mensajeDeError";
 import { moverFoco } from "@/utils/focoTarjeta";
 import { textoDistancia } from "@/utils/textoDistancia";
+import { PAGOS_ACTIVOS } from "@/utils/funcionesBeta";
 
 const cuidadorRepository = new CuidadorRepository();
 const solicitudRepository = new SolicitudRepository();
@@ -701,7 +702,7 @@ const cuidadoresMostrados = computed(() => {
         </div>
 
         <div class="buscar__card-footer">
-          <span class="buscar__precio">{{ cuidador.tarifaHora }} €/hora</span>
+          <span v-if="PAGOS_ACTIVOS" class="buscar__precio">{{ cuidador.tarifaHora }} €/hora</span>
           <RouterLink :to="`/cuidador/${cuidador.id}`" class="btn btn--primary"
             >Ver perfil</RouterLink
           >
@@ -1210,7 +1211,7 @@ const cuidadoresMostrados = computed(() => {
 
 .buscar__card-footer {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   margin-top: auto;
   border-top: 1px solid var(--color-neutral-bg);
@@ -1222,6 +1223,7 @@ const cuidadoresMostrados = computed(() => {
 }
 
 .buscar__precio {
+  margin-right: auto;
   font-size: 1.25rem;
   font-weight: bold;
 }
