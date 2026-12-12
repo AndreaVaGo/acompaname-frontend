@@ -6,7 +6,7 @@ import VerificacionPerfil from "@/components/VerificacionPerfil.vue";
 import SelectorGrupos from "@/components/SelectorGrupos.vue";
 import SugerenciasMunicipios from "@/components/SugerenciasMunicipios.vue";
 import { reducirImagen } from "@/utils/reducirImagen";
-import { CUIDADOS } from "@/utils/catalogoCuidados";
+import { TAREAS } from "@/utils/catalogoTareas";
 import { TITULACIONES } from "@/utils/catalogoTitulaciones";
 import { useAuthStore } from "@/stores/auth";
 import { mensajeDeError } from "@/utils/mensajeDeError";
@@ -301,11 +301,11 @@ async function guardar() {
             </div>
 
             <h2 class="editar__seccion">
-              Servicios en los que tienes experiencia
+              Tareas en las que puedes ayudar
             </h2>
             <div class="editar__servicios">
               <label
-                v-for="servicio in CUIDADOS"
+                v-for="servicio in TAREAS"
                 :key="servicio.codigo"
                 class="editar__check"
                 :class="{
