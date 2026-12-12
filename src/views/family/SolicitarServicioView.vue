@@ -8,6 +8,7 @@ import SelectorGrupos from "@/components/SelectorGrupos.vue";
 import { TAREAS } from "@/utils/catalogoTareas";
 import { HOSPITALES } from "@/utils/catalogoHospitales";
 import { gruposActivos, buscarGrupo } from "@/utils/catalogoGrupos";
+import { PEDIR_NOMBRE_PERSONA, nombreGenerico } from "@/utils/funcionesBeta";
 import {
   validarSolicitud,
   ordenDeCampos,
@@ -152,12 +153,25 @@ function ariaDescrito(campo) {
   return errores.value[campo] ? "error-" + campo : undefined;
 }
 
+// El nombre de la persona: el que se escribe o, en la beta (no se pregunta), un texto fijo
+function nombreDePersona(indice) {
+  if (PEDIR_NOMBRE_PERSONA) {
+    return personas.value[indice].nombre;
+  }
+  return nombreGenerico(indice, personas.value.length);
+}
+
+// Los datos que se mencionan en el texto del consentimiento
+const DATOS_CONSENTIDOS = PEDIR_NOMBRE_PERSONA
+  ? "nombre de pila, edad, dirección o lugar del cuidado y ayuda que necesita"
+  : "edad, dirección o lugar del cuidado y ayuda que necesita";
+
 // Los datos del formulario tal como los pide validarSolicitud
 function datosDelFormulario() {
   const lista = [];
   for (let i = 0; i < personas.value.length; i++) {
     lista.push({
-      nombre: personas.value[i].nombre,
+      nombre: nombreDePersona(i),
       edad: personas.value[i].edad,
       grupoEdad: codigoDeGrupo(i),
     });
@@ -246,7 +260,7 @@ function personasParaEnviar() {
   const lista = [];
   for (const persona of personas.value) {
     lista.push({
-      nombre: persona.nombre.trim(),
+      nombre: nombreDePersona(lista.length).trim(),
       edad: Number(persona.edad),
       grupoEdad: codigoDeGrupo(lista.length),
     });
@@ -476,7 +490,7 @@ async function enviarSolicitud() {
               Persona {{ indice + 1 }}
             </p>
             <div class="solicitar__row">
-              <div>
+              <div v-if="PEDIR_NOMBRE_PERSONA">
                 <label class="obligatorio" :for="indice === 0 ? 'paciente' : 'paciente-' + (indice + 1)"
                   >Nombre de pila de la persona cuidada</label
                 >
@@ -615,8 +629,8 @@ async function enviarSolicitud() {
               v-model="consentimiento"
             />
             <span>
-              Acepto que Acompáñame trate los datos de la persona cuidada (nombre de pila,
-              edad, dirección o lugar del cuidado y ayuda que necesita, que pueden referirse a su salud) y los
+              Acepto que Acompáñame trate los datos de la persona cuidada ({{ DATOS_CONSENTIDOS }},
+              que pueden referirse a su salud) y los
               comparta solo con la persona cuidadora elegida, para gestionar esta solicitud.
               Confirmo que soy quien la cuida o que tengo su permiso para darlos. Más
               información en la
