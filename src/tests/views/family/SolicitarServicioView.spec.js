@@ -301,12 +301,14 @@ describe("SolicitarServicioView", () => {
     const { wrapper } = await montarVista();
     await elegirGrupo(wrapper, "MAYORES");
 
-    expect(wrapper.findAll(".solicitar__check").length).toBe(10);
-    expect(wrapper.text()).toContain("Ayuda a domicilio");
-    expect(wrapper.text()).toContain("Acompañamiento general");
-    expect(wrapper.text()).toContain("Movilidad reducida");
-    expect(wrapper.text()).toContain("Cuidados paliativos");
-    expect(wrapper.find("#necesidad-medicacion").element.checked).toBe(false);
+    expect(wrapper.findAll(".solicitar__check").length).toBe(6);
+    expect(wrapper.text()).toContain("Compañía y estimulación");
+    expect(wrapper.text()).toContain("Supervisión y presencia");
+    expect(wrapper.text()).toContain("Rutinas del día");
+    expect(wrapper.text()).toContain("Moverse y pasear");
+    expect(wrapper.text()).toContain("Ayuda en casa");
+    expect(wrapper.text()).toContain("Acompañar a citas o pruebas");
+    expect(wrapper.find("#necesidad-rutinas").element.checked).toBe(false);
   });
 
   test("envía las necesidades marcadas", async () => {
@@ -329,15 +331,15 @@ describe("SolicitarServicioView", () => {
     await elegirGrupo(wrapper, "MAYORES");
     await wrapper.find("#paciente").setValue("Antonio Serrano");
     await wrapper.find("#edad").setValue("81");
-    await wrapper.find("#necesidad-movilidad").setValue(true);
-    await wrapper.find("#necesidad-nocturno").setValue(true);
+    await wrapper.find("#necesidad-movimiento").setValue(true);
+    await wrapper.find("#necesidad-supervision").setValue(true);
 
     await marcarConsentimiento(wrapper);
     await wrapper.find("form").trigger("submit.prevent");
     await new Promise((resolve) => setTimeout(resolve, 0));
 
     expect(createSpy).toHaveBeenCalledWith(
-      expect.objectContaining({ necesidades: ["movilidad", "nocturno"] }),
+      expect.objectContaining({ necesidades: ["movimiento", "supervision"] }),
     );
   });
 
@@ -361,8 +363,8 @@ describe("SolicitarServicioView", () => {
     await elegirGrupo(wrapper, "MAYORES");
     await wrapper.find("#paciente").setValue("Antonio Serrano");
     await wrapper.find("#edad").setValue("81");
-    await wrapper.find("#necesidad-higiene").setValue(true);
-    await wrapper.find("#necesidad-higiene").setValue(false);
+    await wrapper.find("#necesidad-rutinas").setValue(true);
+    await wrapper.find("#necesidad-rutinas").setValue(false);
 
     await marcarConsentimiento(wrapper);
     await wrapper.find("form").trigger("submit.prevent");
@@ -605,8 +607,22 @@ describe("SolicitarServicioView", () => {
       .map((c) => c.text());
 
     expect(paraBebes).toEqual(paraMayores);
-    expect(paraBebes).toContain("Cuidados paliativos");
+    expect(paraBebes).toContain("Rutinas del día");
     expect(wrapper.text()).not.toContain("Apoyo escolar");
+  });
+
+  test("las casillas describen tareas, no enfermedades ni diagnósticos", async () => {
+    vi.spyOn(CuidadorRepository.prototype, "getById").mockResolvedValue({
+      usuarioNombre: "Pepe",
+    });
+
+    const { wrapper } = await montarVista();
+    await elegirGrupo(wrapper, "MAYORES");
+
+    expect(wrapper.text()).not.toContain("Movilidad reducida");
+    expect(wrapper.text()).not.toContain("Deterioro cognitivo");
+    expect(wrapper.text()).not.toContain("Cuidados paliativos");
+    expect(wrapper.text()).not.toContain("Medicación");
   });
 
   test("no envía la solicitud si no se ha elegido el grupo de edad", async () => {
