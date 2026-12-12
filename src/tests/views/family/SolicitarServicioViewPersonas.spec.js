@@ -10,9 +10,10 @@ import { useAuthStore } from "../../../stores/auth";
 // Estos tests comprueban los grupos de menores y los antecedentes, que en la beta están
 // desactivados: se activa el interruptor solo aquí. Lo que pasa con el interruptor
 // apagado se prueba en funcionesBeta.spec.js y SelectorGruposBeta.spec.js.
-vi.mock("@/utils/funcionesBeta", () => ({
+vi.mock("@/utils/funcionesBeta", async (importOriginal) => ({
+  ...(await importOriginal()),
   MENORES_ACTIVOS: true,
-  GRUPOS_DE_MENORES: ["BEBES", "NINOS", "ADOLESCENTES"],
+  PEDIR_NOMBRE_PERSONA: true,
 }));
 
 // Tests de la lista de personas a cuidar en el formulario de solicitud (de 1 a 5)
