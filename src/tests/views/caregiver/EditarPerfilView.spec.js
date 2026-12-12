@@ -6,12 +6,13 @@ import CuidadorRepository from "../../../repositories/CuidadorRepository";
 import { reducirImagen } from "../../../utils/reducirImagen";
 import { useAuthStore } from "../../../stores/auth";
 
-// Estos tests comprueban los grupos de menores y los antecedentes, que en la beta están
-// desactivados: se activa el interruptor solo aquí. Lo que pasa con el interruptor
-// apagado se prueba en funcionesBeta.spec.js y SelectorGruposBeta.spec.js.
+// Estos tests comprueban los grupos de menores, los antecedentes y la tarifa, que en la beta
+// están desactivados: se activan los interruptores solo aquí. Lo que pasa con ellos apagados
+// se prueba en funcionesBeta.spec.js, SelectorGruposBeta.spec.js y EditarPerfilViewBeta.spec.js.
 vi.mock("@/utils/funcionesBeta", async (importOriginal) => ({
   ...(await importOriginal()),
   MENORES_ACTIVOS: true,
+  PAGOS_ACTIVOS: true,
 }));
 
 vi.mock("../../../utils/reducirImagen", () => ({
