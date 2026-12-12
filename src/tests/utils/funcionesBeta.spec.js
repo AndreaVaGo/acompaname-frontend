@@ -1,5 +1,10 @@
 import { describe, test, expect } from "vitest";
-import { MENORES_ACTIVOS, GRUPOS_DE_MENORES } from "../../utils/funcionesBeta";
+import {
+  MENORES_ACTIVOS,
+  GRUPOS_DE_MENORES,
+  PEDIR_NOMBRE_PERSONA,
+  nombreGenerico,
+} from "../../utils/funcionesBeta";
 import { GRUPOS, gruposActivos } from "../../utils/catalogoGrupos";
 import {
   TIPOS_VERIFICACION,
@@ -45,5 +50,19 @@ describe("interruptores de la beta", () => {
 
   test("por defecto los antecedentes no se piden", () => {
     expect(tiposActivos()).toEqual(tiposActivos(false));
+  });
+
+  test("en la beta no se pide el nombre de la persona cuidada", () => {
+    expect(PEDIR_NOMBRE_PERSONA).toBe(false);
+  });
+
+  test("con una sola persona el nombre genérico es «Persona cuidada»", () => {
+    expect(nombreGenerico(0, 1)).toBe("Persona cuidada");
+  });
+
+  test("con varias personas el nombre genérico lleva su número", () => {
+    expect(nombreGenerico(0, 3)).toBe("Persona 1");
+    expect(nombreGenerico(1, 3)).toBe("Persona 2");
+    expect(nombreGenerico(2, 3)).toBe("Persona 3");
   });
 });
