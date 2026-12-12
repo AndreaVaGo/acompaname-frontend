@@ -2,6 +2,7 @@ import { describe, test, expect } from "vitest";
 import {
   MENORES_ACTIVOS,
   GRUPOS_DE_MENORES,
+  PAGOS_ACTIVOS,
   PEDIR_NOMBRE_PERSONA,
   nombreGenerico,
 } from "../../utils/funcionesBeta";
@@ -50,6 +51,10 @@ describe("interruptores de la beta", () => {
 
   test("por defecto los antecedentes no se piden", () => {
     expect(tiposActivos()).toEqual(tiposActivos(false));
+  });
+
+  test("en la beta los pagos y los precios están escondidos", () => {
+    expect(PAGOS_ACTIVOS).toBe(false);
   });
 
   test("en la beta no se pide el nombre de la persona cuidada", () => {
