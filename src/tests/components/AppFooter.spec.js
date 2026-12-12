@@ -34,6 +34,14 @@ describe("AppFooter", () => {
     expect(wrapper.find(".footer__text").text()).toBe("© 2026 Acompáñame");
   });
 
+  test("muestra quién ha diseñado y desarrollado la web", () => {
+    const wrapper = montarFooter();
+
+    expect(wrapper.find('[data-testid="footer-autoria"]').text()).toBe(
+      "Diseñada y desarrollada por Andrea Vallina González",
+    );
+  });
+
   test("tiene un enlace al aviso legal", () => {
     const wrapper = montarFooter();
 
