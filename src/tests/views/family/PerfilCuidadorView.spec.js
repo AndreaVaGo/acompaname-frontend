@@ -260,15 +260,15 @@ describe("PerfilCuidadorView", () => {
       tarifaHora: 18,
       disponibleAhora: true,
       bio: "Cuidador con experiencia",
-      servicios: ["medicacion", "nocturno"],
+      servicios: ["compania", "casa"],
     });
 
     const wrapper = await montarVista("FAMILIA");
 
     const servicios = wrapper.findAll(".perfil__servicio");
     expect(servicios.length).toBe(2);
-    expect(servicios[0].text()).toBe("Medicación");
-    expect(servicios[1].text()).toBe("Acompañamiento nocturno");
+    expect(servicios[0].text()).toBe("Compañía y estimulación");
+    expect(servicios[1].text()).toBe("Ayuda en casa");
   });
 
   test("no muestra la sección de servicios si el cuidador no tiene", async () => {
@@ -285,7 +285,7 @@ describe("PerfilCuidadorView", () => {
     const wrapper = await montarVista("FAMILIA");
 
     expect(wrapper.find(".perfil__servicios").exists()).toBe(false);
-    expect(wrapper.text()).not.toContain("Servicios");
+    expect(wrapper.text()).not.toContain("Tareas en las que ayuda");
   });
 
   test("muestra la formación con sus nombres y, al final, las otras titulaciones", async () => {
