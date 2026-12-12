@@ -1,5 +1,5 @@
 <script setup>
-import { GRUPOS } from "@/utils/catalogoGrupos";
+import { gruposActivos } from "@/utils/catalogoGrupos";
 
 // Palabras que se deslizan: dónde se cuida y a quién (los grupos salen del catálogo)
 const dondes = ["En el hospital", "En casa"];
@@ -7,7 +7,7 @@ const elementos = [];
 for (const donde of dondes) {
   elementos.push(donde);
 }
-for (const grupo of GRUPOS) {
+for (const grupo of gruposActivos()) {
   elementos.push(grupo.nombre);
 }
 </script>
