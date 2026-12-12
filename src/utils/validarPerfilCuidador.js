@@ -11,7 +11,9 @@ export const ORDEN_PERFIL = [
   "bio",
 ];
 
-export function validarPerfilCuidador(datos) {
+// pagosActivos: con los pagos apagados (beta gratuita) el formulario no tiene tarifa ni recargo,
+// así que no se comprueban.
+export function validarPerfilCuidador(datos, pagosActivos = true) {
   const errores = {};
 
   if (!datos.especialidad.trim()) {
@@ -22,14 +24,14 @@ export function validarPerfilCuidador(datos) {
     errores.anosExperiencia = "Los años de experiencia no pueden ser negativos.";
   }
 
-  if (!(Number(datos.tarifaHora) > 0)) {
+  if (pagosActivos && !(Number(datos.tarifaHora) > 0)) {
     errores.tarifaHora = "La tarifa por hora debe ser mayor que 0.";
   }
 
   // El recargo es opcional, pero si se pone tiene que ser un número entero entre 0 y 100
   const recargoVacio =
     datos.recargoPersonaExtra === "" || datos.recargoPersonaExtra === null;
-  if (!recargoVacio) {
+  if (pagosActivos && !recargoVacio) {
     const recargo = Number(datos.recargoPersonaExtra);
     if (!Number.isInteger(recargo) || recargo < 0 || recargo > 100) {
       errores.recargoPersonaExtra =
