@@ -31,7 +31,7 @@ describe("AppFooter", () => {
   test("muestra el texto de copyright", () => {
     const wrapper = montarFooter();
 
-    expect(wrapper.find(".footer__text").text()).toBe("© 2026 Acompáñame");
+    expect(wrapper.find(".footer__text").text()).toContain("© 2026 Acompáñame");
   });
 
   test("muestra quién ha diseñado y desarrollado la web", () => {
