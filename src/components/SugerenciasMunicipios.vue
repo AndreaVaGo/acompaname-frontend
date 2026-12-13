@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onMounted } from "vue";
+import { ref, computed, watch } from "vue";
 
 // Lista de sugerencias de municipios de España para un campo de ciudad.
 // Se usa así: el campo lleva list="lista-municipios" y en algún sitio de la pantalla
@@ -19,11 +19,19 @@ const coincidencias = computed(() => {
     .slice(0, 30);
 });
 
-// La lista es grande: se carga cuando aparece el campo, no al abrir la web
-onMounted(async () => {
-  const catalogo = await import("@/utils/catalogoMunicipios");
-  municipios.value = catalogo.MUNICIPIOS;
-});
+// La lista es grande (más de 200 KB): solo se descarga cuando alguien empieza a escribir una ciudad
+let cargando = false;
+
+watch(
+  () => props.texto,
+  async (texto) => {
+    if (texto.trim().length < 2 || cargando) return;
+    cargando = true;
+    const catalogo = await import("@/utils/catalogoMunicipios");
+    municipios.value = catalogo.MUNICIPIOS;
+  },
+  { immediate: true },
+);
 </script>
 
 <template>
