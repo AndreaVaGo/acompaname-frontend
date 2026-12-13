@@ -320,3 +320,16 @@ summary:focus-visible,
   border-color: var(--color-error);
   outline-color: var(--color-error);
 }
+
+/* El pie siempre queda abajo: la página ocupa como mínimo toda la ventana y el contenido se estira.
+   Así el pie no salta de sitio cuando llega una pantalla que se carga de forma diferida */
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+#contenido {
+  flex: 1 0 auto;
+}

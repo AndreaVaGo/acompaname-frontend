@@ -1,11 +1,20 @@
 import { describe, test, expect } from "vitest";
-import { mount } from "@vue/test-utils";
+import { mount, flushPromises } from "@vue/test-utils";
+import { createRouter, createMemoryHistory } from "vue-router";
 import App from "../App.vue";
 
 // Solo interesa la estructura de la página, así que las partes se sustituyen por vacías
+function crearRouter() {
+  return createRouter({
+    history: createMemoryHistory(),
+    routes: [{ path: "/", component: { template: "<div></div>" } }],
+  });
+}
+
 function montarApp() {
   return mount(App, {
     global: {
+      plugins: [crearRouter()],
       stubs: { NavBar: true, AppFooter: true, RouterView: true },
     },
   });
@@ -49,10 +58,20 @@ describe("App", () => {
     };
     const wrapper = mount(App, {
       global: {
+        plugins: [crearRouter()],
         stubs: { NavBar: true, AppFooter: true, RouterView: RouterViewFalso },
       },
     });
 
     expect(wrapper.find("main .pagina-de-prueba").exists()).toBe(true);
+  });
+
+  test("el pie no se muestra hasta que la primera pantalla está lista", async () => {
+    const wrapper = montarApp();
+    expect(wrapper.find("app-footer-stub").exists()).toBe(false);
+
+    await flushPromises();
+
+    expect(wrapper.find("app-footer-stub").exists()).toBe(true);
   });
 });

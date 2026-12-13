@@ -322,7 +322,7 @@ const cuidadoresMostrados = computed(() => {
           placeholder="Oviedo, Gijón, Madrid..."
           class="buscar__input buscar__input--ciudad"
         />
-        <SugerenciasMunicipios />
+        <SugerenciasMunicipios :texto="ciudadBuscada" />
       </div>
 
       <div class="buscar__filter-group">
@@ -607,7 +607,7 @@ const cuidadoresMostrados = computed(() => {
             :tamano="64"
           />
           <div>
-            <h3>{{ cuidador.usuarioNombre }}</h3>
+            <h2>{{ cuidador.usuarioNombre }}</h2>
             <p class="buscar__card-especialidad">{{ cuidador.especialidad }}</p>
             <p v-if="cuidador.ciudad" class="buscar__card-ciudad">
               📍 {{ cuidador.ciudad }}
@@ -1051,7 +1051,7 @@ const cuidadoresMostrados = computed(() => {
     transform var(--dur-med) var(--ease-out),
     box-shadow var(--dur-med) var(--ease-out);
 
-  & h3 {
+  & h2 {
     margin: 0 0 4px;
     font-size: 1.2rem;
   }

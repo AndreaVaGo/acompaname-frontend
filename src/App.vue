@@ -1,7 +1,16 @@
 <script setup>
-import { RouterView } from 'vue-router'
+import { ref } from 'vue'
+import { RouterView, useRouter } from 'vue-router'
 import NavBar from './components/NavBar.vue'
 import AppFooter from './components/AppFooter.vue'
+
+// El pie no se pinta hasta que la primera pantalla está lista (las pantallas se cargan bajo demanda).
+// Si se pintara antes, aparecería en mitad de la ventana y saltaría hacia abajo al llegar el contenido
+const router = useRouter()
+const primeraPantallaLista = ref(false)
+router.isReady().then(() => {
+  primeraPantallaLista.value = true
+})
 </script>
 
 <template>
@@ -16,6 +25,6 @@ import AppFooter from './components/AppFooter.vue'
       </Transition>
     </RouterView>
   </main>
-  <AppFooter />
+  <AppFooter v-if="primeraPantallaLista" />
 </template>
 
