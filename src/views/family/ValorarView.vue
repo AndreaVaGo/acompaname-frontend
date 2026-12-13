@@ -14,12 +14,10 @@ const valoracionRepository = new ValoracionRepository();
 const solicitudId = route.params.id;
 const cuidadorNombre = ref("");
 const puntuacion = ref(0);
-const comentario = ref("");
 // Aviso general y errores de cada campo: { campo: "mensaje" }
 const error = ref("");
 const errores = ref({});
 const MENSAJE_REVISAR = "Revisa los campos marcados en rojo.";
-const MAXIMO_COMENTARIO = 500;
 
 // Texto que se muestra debajo de las estrellas según la puntuación elegida
 const textosPuntuacion = ["Muy mala", "Mala", "Normal", "Buena", "Excelente"];
@@ -40,21 +38,18 @@ function seleccionarEstrella(valor) {
 }
 
 // Los campos que se pueden marcar: el id del elemento al que va el cursor
-const ID_DE_CAMPO = { puntuacion: "estrellas", comentario: "comentario" };
+const ID_DE_CAMPO = { puntuacion: "estrellas" };
 
 function validarValoracion() {
   const resultado = {};
   if (puntuacion.value === 0) {
     resultado.puntuacion = "Elige de 1 a 5 estrellas.";
   }
-  if (comentario.value.length > MAXIMO_COMENTARIO) {
-    resultado.comentario = `El comentario no puede superar ${MAXIMO_COMENTARIO} caracteres.`;
-  }
   return resultado;
 }
 
 async function llevarElCursorAlPrimerError() {
-  const campo = ["puntuacion", "comentario"].find((c) => errores.value[c]);
+  const campo = ["puntuacion"].find((c) => errores.value[c]);
   await nextTick();
   if (campo) {
     document.getElementById(ID_DE_CAMPO[campo])?.focus();
@@ -71,7 +66,6 @@ async function enviarValoracion() {
   error.value = "";
   try {
     await valoracionRepository.create({
-      comentario: comentario.value,
       puntuacion: puntuacion.value,
       solicitudId: Number(solicitudId),
     });
@@ -80,7 +74,7 @@ async function enviarValoracion() {
     // Si el back dice qué campos fallan, se marcan; si no, un aviso general según el código HTTP
     const delServidor = erroresDelServidor(err);
     const visibles = {};
-    for (const campo of ["puntuacion", "comentario"]) {
+    for (const campo of ["puntuacion"]) {
       if (delServidor[campo]) {
         visibles[campo] = delServidor[campo];
       }
@@ -108,7 +102,7 @@ async function enviarValoracion() {
         <div class="valorar__cabecera">
           <span class="valorar__icono">💬</span>
           <span class="valorar__aviso">
-            Cuéntanos cómo fue la experiencia con la persona cuidadora.
+            Puntúa cómo fue la experiencia con la persona cuidadora.
           </span>
         </div>
 
@@ -144,25 +138,6 @@ async function enviarValoracion() {
             {{ errores.puntuacion }}
           </p>
 
-          <h2 class="titulo-seccion" data-icono="📝">Tu comentario</h2>
-
-          <label for="comentario">Comentario</label>
-          <p class="valorar__aviso-comentario">
-            Tu comentario será público en el perfil de la persona cuidadora.
-            Cuenta cómo fue el servicio, sin datos de salud ni nombres de otras
-            personas.
-          </p>
-          <textarea
-            id="comentario"
-            v-model="comentario"
-            :aria-invalid="errores.comentario ? 'true' : undefined"
-            :aria-describedby="errores.comentario ? 'error-comentario' : undefined"
-            placeholder="Cuéntanos cómo fue tu experiencia..."
-          ></textarea>
-          <p v-if="errores.comentario" id="error-comentario" class="campo-error">
-            {{ errores.comentario }}
-          </p>
-
           <p role="alert" v-if="error" class="valorar__error">{{ error }}</p>
 
           <button
@@ -196,12 +171,6 @@ async function enviarValoracion() {
 .valorar h1 {
   font-size: 1.8rem;
   margin: 0 0 6px;
-}
-
-.valorar__aviso-comentario {
-  color: var(--color-text-muted);
-  font-size: 0.85rem;
-  margin: 0 0 8px;
 }
 
 .valorar__subtitle {
