@@ -7,7 +7,9 @@ async function cerrarSesion(page) {
   await page.getByRole("button", { name: "Cerrar sesión" }).click();
 }
 
-test("la familia solicita, el cuidador acepta y completa, y la familia paga", async ({
+// En la beta gratuita no hay tarifa ni pagos: la familia solicita, la persona cuidadora
+// acepta y completa el servicio, y la familia ve la solicitud completada sin opción de pagar
+test("la familia solicita y la persona cuidadora acepta y completa, sin pagos", async ({
   page,
 }) => {
   // Datos de los dos usuarios (el nombre del cuidador es único en cada ejecución)
@@ -22,7 +24,6 @@ test("la familia solicita, el cuidador acepta y completa, y la familia paga", as
   await page.getByRole("button", { name: "Editar mi perfil" }).click();
   await page.fill("#especialidad", "Geriatría");
   await page.fill("#anos", "4");
-  await page.fill("#tarifa", "18");
   await page.fill("#bio", "Cuido a personas mayores en casa y en el hospital.");
   await page.getByRole("button", { name: "Guardar perfil" }).click();
   await expect(page.getByText("Perfil guardado correctamente.")).toBeVisible();
@@ -36,7 +37,9 @@ test("la familia solicita, el cuidador acepta y completa, y la familia paga", as
   await page
     .getByPlaceholder("Buscar por nombre o especialidad...")
     .fill(nombreCuidador);
-  await expect(page.getByText("18 €/hora")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Ver perfil" })).toBeVisible();
+  // En la beta no se enseña ningún precio
+  await expect(page.getByText("€/hora")).toHaveCount(0);
   await page.screenshot({ path: "docs/screenshots/e2e-05-buscar.png" });
 
   // 3. La familia entra en su perfil y le envía una solicitud
@@ -86,33 +89,15 @@ test("la familia solicita, el cuidador acepta y completa, y la familia paga", as
   await expect(page.getByText("Completada", { exact: true })).toBeVisible();
   await cerrarSesion(page);
 
-  // 7. La familia entra, ve su pago pendiente en la pestaña Pagos y paga
-  // (el pago se creó solo al completar la solicitud)
+  // 7. La familia entra y ve la solicitud completada, sin opción de pagar
   await iniciarSesion(page, familia.email, familia.password);
-  await page.getByRole("link", { name: "Pagos" }).click();
-  await expect(page.getByText("Pendiente de pagar")).toBeVisible();
-  await expect(page.getByRole("heading", { name: nombreCuidador })).toBeVisible();
-  await page.getByRole("link", { name: "Pagar" }).click();
-  // 3 horas (de 09:00 a 12:00) a 18 € la hora
-  await expect(page.getByText("Importe: 54")).toBeVisible();
-  await page.fill("#numero", "4242424242424242");
-  await page.fill("#nombre", "Ana Flujo");
-  await page.fill("#caducidad", "12/30");
-  await page.fill("#cvv", "123");
-  await page.screenshot({ path: "docs/screenshots/e2e-07-checkout.png" });
-  await page.getByRole("button", { name: "Pagar" }).click();
-
-  // 8. Aparece la confirmación del pago
-  await expect(page.getByText("¡Pago realizado!")).toBeVisible();
-
-  // 9. En la lista de solicitudes ya figura como pagado
-  await page.getByRole("button", { name: "Ver mis solicitudes" }).click();
-  await expect(page.getByText("Pagado ✓")).toBeVisible();
-
-  // 10. En la pestaña Pagos el pago figura como pagado y se suma al total pagado
-  await page.getByRole("link", { name: "Pagos" }).click();
-  await expect(page.getByText("Total pagado")).toBeVisible();
-  await expect(page.getByText("Pagado", { exact: true })).toBeVisible();
+  await page.getByRole("link", { name: "Solicitudes" }).click();
+  await expect(page.getByText("Completada", { exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Pagar" })).toHaveCount(0);
-  await page.screenshot({ path: "docs/screenshots/e2e-12-pagos-familia.png" });
+  await expect(page.getByRole("link", { name: "Pagos" })).toHaveCount(0);
+  await page.screenshot({ path: "docs/screenshots/e2e-12-solicitud-completada.png" });
+
+  // 8. Aunque escriba la dirección de los pagos, la web la manda al inicio
+  await page.goto("/pagos");
+  await expect(page).toHaveURL("/");
 });
