@@ -111,8 +111,8 @@ const botones = computed(() => {
         </h1>
         <p class="landing__hero-text">
           Encuentra profesionales para acompañar en el hospital o en casa a
-          quien lo necesite por enfermedad o dependencia, sea cual sea su edad.
-          Sin llamadas interminables ni papeleo.
+          personas adultas que lo necesiten por edad, enfermedad o
+          dependencia. Sin llamadas interminables ni papeleo.
         </p>
         <div class="landing__hero-actions">
           <RouterLink
@@ -245,7 +245,7 @@ const botones = computed(() => {
           <li>Tú eliges tus horarios</li>
           <li>Familias cerca de ti</li>
         </ul>
-        <RouterLink to="/registro?rol=cuidador" class="btn btn--primary landing__cta-boton">
+        <RouterLink to="/registro?rol=cuidador" class="btn btn--secondary landing__cta-boton">
           Crear mi perfil profesional
           <span class="landing__cta-flecha" aria-hidden="true">→</span>
         </RouterLink>

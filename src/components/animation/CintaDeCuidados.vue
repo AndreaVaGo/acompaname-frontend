@@ -15,7 +15,7 @@ for (const grupo of gruposActivos()) {
 </script>
 
 <template>
-  <section class="cinta" aria-label="Cuidado en el hospital o en casa, para cualquier edad">
+  <section class="cinta" aria-label="Cuidado en el hospital o en casa, para personas adultas">
     <div class="cinta__pista">
       <!-- Seis copias iguales: así la cinta llena también las pantallas muy anchas.
            Solo la primera la leen los lectores de pantalla -->
