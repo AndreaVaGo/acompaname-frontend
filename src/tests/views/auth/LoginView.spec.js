@@ -110,6 +110,21 @@ describe('LoginView', () => {
     expect(wrapper.find('.login__error').attributes('role')).toBe('alert')
   })
 
+  test('si la cuenta está bloqueada por fallos, enseña cuánto hay que esperar', async () => {
+    const errorBloqueo = new Error('fallo')
+    errorBloqueo.status = 429
+    errorBloqueo.detalle =
+      'Demasiados intentos fallidos con esta cuenta. Espera 15 minutos y vuelve a intentarlo.'
+    vi.spyOn(AuthRepository.prototype, 'login').mockRejectedValue(errorBloqueo)
+    vi.spyOn(router, 'push').mockResolvedValue()
+    const { wrapper } = montarVista()
+
+    await rellenarYEnviar(wrapper, 'ana@test.com', '12345678')
+
+    expect(wrapper.text()).toContain('Espera 15 minutos y vuelve a intentarlo.')
+    expect(wrapper.text()).not.toContain('Espera un minuto')
+  })
+
   test('si hay demasiados intentos, avisa de que se espere un minuto', async () => {
     const errorDemasiados = new Error('fallo')
     errorDemasiados.status = 429
