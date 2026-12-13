@@ -4,7 +4,7 @@
 const numero = Date.now();
 
 // Cumple la regla de contraseña segura: mayúscula, minúscula, número y carácter especial
-export const PASSWORD = "Password123!";
+export const PASSWORD = "Zorro-Azul472!";
 
 export function datosUsuario(nombre, rol) {
   const nombreSinEspacios = nombre.toLowerCase().replaceAll(" ", ".");
