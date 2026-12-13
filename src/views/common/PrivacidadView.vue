@@ -52,7 +52,7 @@ const titular = "Andrea Vallina González";
           dirección del domicilio u hospital.
         </li>
         <li>
-          <strong>Valoraciones:</strong> puntuación, comentario y fecha.
+          <strong>Valoraciones:</strong> puntuación y fecha.
         </li>
         <li>
           <strong>Mensajes:</strong> los mensajes que escribes en el chat de
@@ -129,7 +129,7 @@ const titular = "Andrea Vallina González";
         </li>
         <li>
           Las <strong>valoraciones</strong> son públicas en el perfil de la
-          persona cuidadora y muestran solo la puntuación, el comentario y la fecha, sin
+          persona cuidadora y muestran solo la puntuación y la fecha, sin
           datos de la familia.
         </li>
         <li>
@@ -164,11 +164,11 @@ const titular = "Andrea Vallina González";
           privacidad.
         </li>
         <li>
-          Los <strong>mensajes del chat</strong> y los <strong>comentarios de las
-          valoraciones</strong> son texto libre. Te pedimos que no escribas en
-          ellos datos de salud (diagnósticos, informes, medicación) ni datos
-          bancarios: para organizar el servicio basta con lo necesario. Los
-          comentarios de las valoraciones son públicos.
+          Los <strong>mensajes del chat</strong> son texto libre. Te pedimos que
+          no escribas en ellos datos de salud (diagnósticos, informes,
+          medicación) ni datos bancarios: para organizar el servicio basta con
+          lo necesario. Las valoraciones no tienen comentarios: solo llevan
+          estrellas.
         </li>
         <li>
           Fuera de eso, no cedemos datos a terceros ni los usamos para
