@@ -231,3 +231,19 @@ describe('guard del router', () => {
     expect(router.currentRoute.value.name).toBe('landing')
   })
 })
+
+describe('carga de las pantallas', () => {
+  test('solo la portada se carga de entrada; el resto, bajo demanda', () => {
+    // Se mira la lista de rutas tal como se escribió, porque el router cambia
+    // la función por la pantalla ya cargada cuando se entra en ella
+    const rutas = router.options.routes
+    const portada = rutas.find((ruta) => ruta.name === 'landing')
+    const bajoDemanda = rutas.filter((ruta) => ruta.name !== 'landing')
+
+    expect(typeof portada.component).toBe('object')
+    expect(bajoDemanda.length).toBeGreaterThan(20)
+    bajoDemanda.forEach((ruta) => {
+      expect(typeof ruta.component).toBe('function')
+    })
+  })
+})
