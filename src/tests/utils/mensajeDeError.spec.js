@@ -67,6 +67,15 @@ describe("mensajeDeError", () => {
     );
   });
 
+  test("429 con texto del servidor enseña cuánto hay que esperar", () => {
+    const detalle =
+      "Demasiados intentos fallidos con esta cuenta. Espera 15 minutos y vuelve a intentarlo.";
+
+    expect(mensajeDeError(errorHttp(429, detalle), CONTEXTO)).toBe(
+      "No se pudo enviar la solicitud. " + detalle,
+    );
+  });
+
   test("500 y otros errores del servidor dicen que falló el servidor", () => {
     const esperado =
       "No se pudo enviar la solicitud. Ha ocurrido un error en el servidor. Inténtalo más tarde.";
