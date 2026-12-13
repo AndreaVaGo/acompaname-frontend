@@ -168,6 +168,12 @@ async function handleSubmit() {
             />
             <p v-if="errores.telefono" id="error-telefono" class="campo-error">{{ errores.telefono }}</p>
 
+            <p class="formulario__nota" data-testid="aviso-privacidad">
+              Usamos estos datos solo para gestionar tu cuenta. Más información
+              en la
+              <RouterLink to="/privacidad">política de privacidad</RouterLink>.
+            </p>
+
             <p role="alert" v-if="error" class="editar-datos__error">{{ error }}</p>
             <p v-if="exito" class="editar-datos__exito">{{ exito }}</p>
 
