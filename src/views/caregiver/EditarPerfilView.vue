@@ -263,7 +263,7 @@ async function guardar() {
                   maxlength="100"
                   placeholder="Oviedo, Gijón, Madrid..."
                 />
-                <SugerenciasMunicipios />
+                <SugerenciasMunicipios :texto="ciudad" />
               </div>
             </div>
 
