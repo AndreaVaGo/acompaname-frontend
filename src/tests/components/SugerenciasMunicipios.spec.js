@@ -28,6 +28,18 @@ describe("SugerenciasMunicipios", () => {
     expect(valores.length).toBeLessThan(MUNICIPIOS.length);
   });
 
+  test("empieza a ofrecer sugerencias cuando se escribe después de abrir la pantalla", async () => {
+    const wrapper = mount(SugerenciasMunicipios);
+    await flushPromises();
+    expect(wrapper.findAll("option")).toHaveLength(0);
+
+    await wrapper.setProps({ texto: "gijón" });
+    await flushPromises();
+
+    const valores = wrapper.findAll("option").map((o) => o.attributes("value"));
+    expect(valores).toContain("Gijón");
+  });
+
   test("ofrece como máximo 30 sugerencias", async () => {
     const wrapper = mount(SugerenciasMunicipios, { props: { texto: "san" } });
     await flushPromises();
