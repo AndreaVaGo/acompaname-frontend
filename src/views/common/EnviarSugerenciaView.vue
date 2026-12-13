@@ -65,6 +65,11 @@ async function enviarSugerencia() {
             placeholder="Escribe aquí tu idea o el cambio que propones..."
           ></textarea>
           <p class="sugerencia__contador">{{ texto.length }}/{{ MAXIMO }}</p>
+          <p class="formulario__nota" data-testid="aviso-privacidad">
+            No escribas datos de salud ni datos de otras personas. Puedes ver
+            cómo tratamos tus datos en nuestra
+            <RouterLink to="/privacidad">política de privacidad</RouterLink>.
+          </p>
 
           <p v-if="enviada" class="sugerencia__ok" role="status">
             ¡Gracias! Hemos recibido tu sugerencia.

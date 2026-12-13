@@ -59,6 +59,18 @@ describe("EditarDatosView", () => {
     expect(wrapper.find("#telefono").element.value).toBe("600111222");
   });
 
+  test("informa del uso de los datos y enlaza la política de privacidad", async () => {
+    vi.spyOn(UsuarioRepository.prototype, "getById").mockResolvedValue(
+      usuarioInicial
+    );
+
+    const { wrapper } = await montarVista();
+    const aviso = wrapper.find("[data-testid='aviso-privacidad']");
+
+    expect(aviso.text()).toContain("Usamos estos datos solo para gestionar tu cuenta");
+    expect(aviso.find("router-link-stub").attributes("to")).toBe("/privacidad");
+  });
+
   test("muestra error si no se pueden cargar los datos", async () => {
     vi.spyOn(UsuarioRepository.prototype, "getById").mockRejectedValue(
       new Error("fallo")
