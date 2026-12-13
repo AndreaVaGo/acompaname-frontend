@@ -42,15 +42,16 @@ describe("ValorarView", () => {
     expect(wrapper.text()).toContain("Pepe");
   });
 
-  test("avisa de que el comentario es público y de que no se escriban datos de salud", async () => {
+  test("no pide ningún comentario: solo las estrellas", async () => {
     vi.spyOn(SolicitudRepository.prototype, "getById").mockResolvedValue({
       cuidadorNombre: "Pepe",
     });
 
     const { wrapper } = await montarVista();
 
-    expect(wrapper.find(".valorar__aviso-comentario").text()).toContain("será público");
-    expect(wrapper.find(".valorar__aviso-comentario").text()).toContain("sin datos de salud");
+    expect(wrapper.find("textarea").exists()).toBe(false);
+    expect(wrapper.find("#comentario").exists()).toBe(false);
+    expect(wrapper.findAll(".valorar__estrella").length).toBe(5);
   });
 
   test("muestra error si falla la carga de la solicitud", async () => {
@@ -104,25 +105,6 @@ describe("ValorarView", () => {
     expect(wrapper.find("#error-puntuacion").exists()).toBe(false);
   });
 
-  test("un comentario de más de 500 caracteres se marca en su campo", async () => {
-    vi.spyOn(SolicitudRepository.prototype, "getById").mockResolvedValue({
-      cuidadorNombre: "Pepe",
-    });
-    const crear = vi
-      .spyOn(ValoracionRepository.prototype, "create")
-      .mockResolvedValue({});
-    crear.mockClear();
-
-    const { wrapper } = await montarVista();
-    await wrapper.findAll(".valorar__estrella")[3].trigger("click");
-    await wrapper.find("#comentario").setValue("a".repeat(501));
-    await wrapper.find("form").trigger("submit");
-
-    expect(wrapper.find("#error-comentario").text()).toContain("500");
-    expect(wrapper.find("#comentario").attributes("aria-invalid")).toBe("true");
-    expect(crear).not.toHaveBeenCalled();
-  });
-
   test("al hacer click en una estrella se habilita el botón de enviar", async () => {
     vi.spyOn(SolicitudRepository.prototype, "getById").mockResolvedValue({
       cuidadorNombre: "Pepe",
@@ -148,18 +130,17 @@ describe("ValorarView", () => {
 
     const estrellas = wrapper.findAll(".valorar__estrella");
     await estrellas[3].trigger("click");
-    await wrapper.find("#comentario").setValue("Muy buena atención");
 
     await wrapper.find("form").trigger("submit.prevent");
     await new Promise((resolve) => setTimeout(resolve, 0));
 
     expect(createSpy).toHaveBeenCalledWith(
       expect.objectContaining({
-        comentario: "Muy buena atención",
         puntuacion: 4,
         solicitudId: 7,
       })
     );
+    expect(createSpy.mock.calls[0][0]).not.toHaveProperty("comentario");
     expect(router.currentRoute.value.name).toBe("historial");
   });
 
