@@ -1,20 +1,6 @@
 <script setup>
-import { EMAIL_CONTACTO } from "@/utils/contacto";
 import { RouterLink } from "vue-router";
-import {
-  PORCENTAJE_TARIFA_SERVICIO,
-  TARIFA_EJEMPLO,
-} from "@/utils/tarifaDeServicio";
-import { formatearEuros } from "@/utils/formatearEuros";
-
-// Mismo contacto que en el aviso legal (de demostración)
-const emailContacto = EMAIL_CONTACTO;
-
-// Ejemplo del desglose: tarifa de la persona cuidadora + tarifa de servicio = total que paga la familia
-const porcentaje = PORCENTAJE_TARIFA_SERVICIO;
-const ejemploTarifa = formatearEuros(TARIFA_EJEMPLO);
-const ejemploServicio = formatearEuros((TARIFA_EJEMPLO * porcentaje) / 100);
-const ejemploTotal = formatearEuros(TARIFA_EJEMPLO + (TARIFA_EJEMPLO * porcentaje) / 100);
+import EnlaceContacto from "@/components/EnlaceContacto.vue";
 </script>
 
 <template>
@@ -28,8 +14,9 @@ const ejemploTotal = formatearEuros(TARIFA_EJEMPLO + (TARIFA_EJEMPLO * porcentaj
       <p>
         Acompáñame es una aplicación web que pone en contacto a familias con
         personas cuidadoras, tanto en el hospital como en casa. Es un proyecto
-        formativo y de demostración, desarrollado como proyecto final de un
-        bootcamp de desarrollo web: no presta un servicio comercial real.
+        personal en fase beta pública, gratuito y sin publicidad, desarrollado
+        por Andrea Vallina González a partir de un proyecto final de bootcamp
+        de desarrollo web.
       </p>
       <p>
         Acompáñame actúa únicamente como <strong>intermediaria</strong>: no
@@ -44,6 +31,12 @@ const ejemploTotal = formatearEuros(TARIFA_EJEMPLO + (TARIFA_EJEMPLO * porcentaj
         <strong>familia</strong> o como <strong>persona cuidadora</strong>. Te
         comprometes a dar datos verdaderos, a mantener tu contraseña en secreto
         y a avisarnos si crees que alguien más ha entrado en tu cuenta.
+      </p>
+      <p>
+        Solo pueden crear una cuenta las personas mayores de 18 años: al
+        registrarte confirmas que lo eres. Al crear tu cuenta marcas que
+        aceptas estos términos y la política de privacidad, y guardamos la
+        fecha y la versión de lo que aceptaste.
       </p>
     </section>
 
@@ -62,9 +55,9 @@ const ejemploTotal = formatearEuros(TARIFA_EJEMPLO + (TARIFA_EJEMPLO * porcentaj
         </li>
         <li>
           Las personas cuidadoras son <strong>profesionales independientes</strong>:
-          fijan su tarifa y su disponibilidad, y son responsables de su
-          situación laboral y fiscal, de sus seguros y de cumplir la normativa
-          que les corresponda.
+          deciden su disponibilidad y las tareas en las que ayudan, y son
+          responsables de su situación laboral y fiscal, de sus seguros y de
+          cumplir la normativa que les corresponda.
         </li>
         <li>
           Acompáñame <strong>no presta atención sanitaria</strong> ni es un
@@ -81,82 +74,41 @@ const ejemploTotal = formatearEuros(TARIFA_EJEMPLO + (TARIFA_EJEMPLO * porcentaj
     </section>
 
     <section>
-      <h2>4. Solicitudes y pagos</h2>
+      <h2>4. Solicitudes</h2>
       <p>
         Las familias pueden enviar solicitudes y las personas cuidadoras
         aceptarlas o rechazarlas. Una vez completado el cuidado, la familia
-        realiza el pago desde la aplicación. En esta versión de demostración
-        los pagos son <strong>simulados</strong>: no se cobra ningún dinero
-        real.
+        puede valorarlo.
       </p>
       <p>
-        La tarifa por hora que fija cada persona cuidadora
-        <strong>incluye su desplazamiento</strong>: no se cobra ningún
-        importe aparte por ir al domicilio o al hospital.
-      </p>
-    </section>
-
-    <section>
-      <h2>5. Precio y tarifa de servicio</h2>
-      <p>
-        El precio de un cuidado se calcula con la tarifa por hora que fija la
-        persona cuidadora, las horas del servicio y, si hay más de una persona
-        a cuidar, el recargo por persona extra que esa persona cuidadora haya
-        indicado.
-      </p>
-      <p>
-        En esta versión de demostración
-        <strong>no se cobra ninguna tarifa de servicio</strong>, porque los pagos
-        son simulados. Cuando Acompáñame funcione con pagos reales, lo hará así:
-      </p>
-      <ul>
-        <li>
-          Acompáñame cobra a la familia una
-          <strong>tarifa de servicio del {{ porcentaje }} %</strong> sobre la
-          tarifa de la persona cuidadora. Es lo único que gana Acompáñame por
-          cada servicio.
-        </li>
-        <li>
-          La persona cuidadora recibe <strong>íntegra</strong> la tarifa que
-          fijó.
-        </li>
-        <li>
-          Antes de confirmar una solicitud se muestra el
-          <strong>desglose</strong>: tarifa de la persona cuidadora, tarifa de
-          servicio, impuestos que correspondan y total.
-        </li>
-        <li>
-          La tarifa de servicio cubre el funcionamiento de la plataforma y los
-          costes de procesar el pago.
-        </li>
-      </ul>
-      <p>
-        Ejemplo: si la persona cuidadora fija {{ ejemploTarifa }}, la familia
-        paga {{ ejemploTotal }}, la persona cuidadora recibe
-        {{ ejemploTarifa }} y Acompáñame recibe {{ ejemploServicio }}.
-      </p>
-      <p>
-        Los pagos reales los procesará un proveedor de pagos autorizado:
-        Acompáñame no guarda datos de tarjetas ni de cuentas bancarias.
+        Durante la beta, Acompáñame es <strong>gratuita</strong>: no hay pagos
+        dentro de la aplicación y no se cobra ninguna cantidad. Acompáñame no
+        gestiona dinero entre la familia y la persona cuidadora; cualquier
+        acuerdo económico entre ellas se hace fuera de la aplicación, y
+        Acompáñame no interviene en él ni responde de su cumplimiento.
       </p>
     </section>
 
     <section>
-      <h2>6. Cancelaciones, reembolsos y facturas</h2>
+      <h2>5. Gratuidad de la beta</h2>
       <p>
-        En la versión de demostración no hay cobros, así que tampoco hay
-        reembolsos.
+        Acompáñame no cobra ninguna tarifa ni comisión por su uso durante la
+        beta, y no incluye publicidad.
       </p>
       <p>
-        Con pagos reales, las condiciones de cancelación y de reembolso se
-        mostrarán antes de confirmar una solicitud y, en cualquier caso, se
-        respetarán los derechos que la ley reconoce a las personas
-        consumidoras, como el derecho de desistimiento en los contratos a
-        distancia.
+        Si en el futuro se incorporan pagos o tarifas, se avisará con
+        antelación, se actualizarán estos términos y la política de privacidad
+        y se pedirá de nuevo tu aceptación antes de aplicarlos.
       </p>
+    </section>
+
+    <section>
+      <h2>6. Reembolsos y facturas</h2>
       <p>
-        La persona cuidadora es quien factura su servicio a la familia.
-        Acompáñame factura únicamente su tarifa de servicio.
+        Como no hay cobros en la beta, Acompáñame no hace reembolsos ni emite
+        facturas. Si una familia y una persona cuidadora acuerdan una
+        compensación fuera de la aplicación, la facturación y las obligaciones
+        fiscales que correspondan son cosa de ellas.
       </p>
     </section>
 
@@ -187,7 +139,7 @@ const ejemploTotal = formatearEuros(TARIFA_EJEMPLO + (TARIFA_EJEMPLO * porcentaj
     <section>
       <h2>9. Disponibilidad y responsabilidad</h2>
       <p>
-        Al ser un proyecto de demostración, no garantizamos que el servicio esté
+        Al ser una beta gratuita, no garantizamos que el servicio esté
         siempre disponible ni que los datos mostrados sean exactos, y no nos
         hacemos responsables de los daños que pudieran derivarse de su uso.
       </p>
@@ -203,9 +155,9 @@ const ejemploTotal = formatearEuros(TARIFA_EJEMPLO + (TARIFA_EJEMPLO * porcentaj
       <p>
         Cómo tratamos tus datos se explica en la
         <RouterLink to="/privacidad">política de privacidad</RouterLink>. Si
-        quieres dejar de usar Acompáñame o que borremos tus datos, escríbenos a
-        <a :href="`mailto:${emailContacto}`">{{ emailContacto }}</a
-        >.
+        tienes una duda, queja o reclamación, o quieres dejar de usar
+        Acompáñame o que borremos tus datos, escríbenos a
+        <EnlaceContacto />.
       </p>
     </section>
 
