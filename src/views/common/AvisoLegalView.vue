@@ -1,8 +1,7 @@
 <script setup>
-import { EMAIL_CONTACTO } from "@/utils/contacto";
-// Datos del titular (de demostración)
-const titular = "Andrea V.G.";
-const emailContacto = EMAIL_CONTACTO;
+import EnlaceContacto from "@/components/EnlaceContacto.vue";
+// Datos de la titular: proyecto personal, sin actividad económica
+const titular = "Andrea Vallina González";
 </script>
 
 <template>
@@ -14,14 +13,17 @@ const emailContacto = EMAIL_CONTACTO;
     <section>
       <h2>1. Datos identificativos</h2>
       <p>
-        En cumplimiento del artículo 10 de la Ley 34/2002, de Servicios de la
-        Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se
-        informa de que este sitio web, <strong>Acompáñame</strong>, es
-        titularidad de {{ titular }}, y se ha desarrollado como proyecto final
-        del bootcamp de desarrollo web full stack de Factoría F5 Asturias.
+        Por transparencia, y en línea con el artículo 10 de la Ley 34/2002, de
+        Servicios de la Sociedad de la Información y de Comercio Electrónico
+        (LSSI-CE), se informa de que este sitio web,
+        <strong>Acompáñame</strong>, es un proyecto personal de {{ titular }}.
+        No desarrolla ninguna actividad económica: es gratuito, no incluye
+        publicidad y no se cobra por su uso. Nació como proyecto final del
+        bootcamp de desarrollo web full stack de Factoría F5 Asturias y se
+        ofrece ahora como beta pública.
       </p>
       <p>
-        Contacto: <a :href="`mailto:${emailContacto}`">{{ emailContacto }}</a>
+        Contacto, dudas, quejas o reclamaciones: <EnlaceContacto />
       </p>
     </section>
 
@@ -29,10 +31,10 @@ const emailContacto = EMAIL_CONTACTO;
       <h2>2. Finalidad del sitio</h2>
       <p>
         Acompáñame es una aplicación web que conecta a familias con personas
-        cuidadoras para el cuidado y el acompañamiento de personas enfermas o
-        dependientes, de cualquier edad. Se trata de un proyecto formativo y de demostración:
-        no presta un servicio comercial real, y los pagos que se muestran son
-        simulados.
+        cuidadoras para el cuidado y el acompañamiento de personas adultas,
+        mayores, enfermas o dependientes. Se ofrece como beta pública y
+        gratuita: no se cobra por su uso, no hay pagos dentro de la aplicación
+        y puede cambiar o tener errores mientras se mejora.
       </p>
       <p>
         Acompáñame actúa solo como intermediaria entre familias y personas
@@ -49,6 +51,9 @@ const emailContacto = EMAIL_CONTACTO;
         uso adecuado del sitio y a no emplearlo para fines ilícitos o que
         puedan dañar a terceros o al funcionamiento de la aplicación.
       </p>
+      <p>
+        El uso de Acompáñame está reservado a personas mayores de 18 años.
+      </p>
     </section>
 
     <section>
@@ -64,11 +69,12 @@ const emailContacto = EMAIL_CONTACTO;
     <section>
       <h2>5. Responsabilidad</h2>
       <p>
-        Al ser un proyecto de demostración, el titular no garantiza la
-        disponibilidad continua del sitio ni la exactitud de los datos que
-        contiene, y no se hace responsable de los daños que pudieran derivarse
-        de su uso. Los perfiles de personas cuidadoras y las valoraciones mostrados
-        pueden ser datos de prueba.
+        Al ser una beta gratuita, la titular no garantiza la disponibilidad
+        continua del sitio ni la exactitud de los datos que contiene, y no se
+        hace responsable de los daños que pudieran derivarse de su uso, salvo
+        en lo que la ley no permita excluir. Los perfiles y las valoraciones
+        los publican las propias personas usuarias, que son responsables de su
+        contenido.
       </p>
     </section>
 

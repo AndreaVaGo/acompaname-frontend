@@ -1,8 +1,7 @@
 <script setup>
-import { EMAIL_CONTACTO } from "@/utils/contacto";
-// Datos del responsable (de demostración)
-const titular = "Andrea V.G.";
-const emailContacto = EMAIL_CONTACTO;
+import EnlaceContacto from "@/components/EnlaceContacto.vue";
+// Datos de la responsable: proyecto personal, sin actividad económica
+const titular = "Andrea Vallina González";
 </script>
 
 <template>
@@ -12,17 +11,17 @@ const emailContacto = EMAIL_CONTACTO;
     <p class="legal__fecha">Última actualización: diciembre de 2026</p>
 
     <p class="legal__aviso">
-      Acompáñame es un proyecto formativo y de demostración. Este texto es una
-      plantilla adaptada al Reglamento General de Protección de Datos (RGPD) y a
-      la Ley Orgánica 3/2018 (LOPDGDD), y debería revisarlo un profesional antes
-      de un uso real.
+      Acompáñame es un proyecto personal en fase beta pública y gratuita, sin
+      publicidad. Esta política explica cómo tratamos tus datos, conforme al
+      Reglamento General de Protección de Datos (RGPD) y a la Ley Orgánica
+      3/2018 (LOPDGDD).
     </p>
 
     <section>
       <h2>1. Responsable del tratamiento</h2>
       <p>
         {{ titular }}, como autora del proyecto. Contacto:
-        <a :href="`mailto:${emailContacto}`">{{ emailContacto }}</a>
+        <EnlaceContacto />
       </p>
       <p>
         Acompáñame actúa como intermediaria. La persona cuidadora que recibe una
@@ -38,11 +37,12 @@ const emailContacto = EMAIL_CONTACTO;
         <li>
           <strong>Datos de la cuenta:</strong> nombre, correo electrónico,
           teléfono, contraseña (almacenada cifrada) y rol (familia o persona
-          cuidadora).
+          cuidadora). Al registrarte guardamos también la fecha y la versión de
+          los términos y de la política que aceptaste.
         </li>
         <li>
           <strong>Datos del perfil de persona cuidadora:</strong> especialidad, años de
-          experiencia, tarifa, disponibilidad, servicios, descripción y, si la
+          experiencia, disponibilidad, servicios, descripción y, si la
           aporta, su foto.
         </li>
         <li>
@@ -73,9 +73,6 @@ const emailContacto = EMAIL_CONTACTO;
           para marcar esas horas como ocupadas.
         </li>
         <li>
-          <strong>Pagos:</strong> importe, estado y fecha de cada servicio.
-        </li>
-        <li>
           <strong>Fichajes del servicio:</strong> la hora a la que la persona
           cuidadora indica que empieza y que termina el servicio y, solo si está
           activada la comprobación del lugar, si en ese momento estaba cerca de
@@ -87,6 +84,10 @@ const emailContacto = EMAIL_CONTACTO;
           que se intenta iniciar sesión sin éxito, para detectar abusos.
         </li>
       </ul>
+      <p>
+        Acompáñame es solo para personas mayores de 18 años: no recogemos datos
+        de menores como usuarios.
+      </p>
       <p>
         El tipo de cuidado, la ayuda que necesita, la edad y el lugar (por
         ejemplo, un hospital) pueden revelar información sobre la salud de la persona cuidada, que el RGPD
@@ -103,7 +104,7 @@ const emailContacto = EMAIL_CONTACTO;
       <p>
         Para gestionar tu cuenta, permitir que las familias encuentren
         personas cuidadoras y soliciten servicios, que las personas cuidadoras
-        gestionen esas solicitudes, simular el pago, publicar las valoraciones de los
+        gestionen esas solicitudes, publicar las valoraciones de los
         servicios, dejar constancia de la hora de inicio y de fin de cada servicio,
         permitir el chat entre las dos partes de una solicitud, revisar las
         verificaciones de las personas cuidadoras y recoger tus sugerencias.
@@ -171,9 +172,12 @@ const emailContacto = EMAIL_CONTACTO;
         </li>
         <li>
           Fuera de eso, no cedemos datos a terceros ni los usamos para
-          publicidad, salvo obligación legal. Cuando la app se publique con un
-          servidor, un servicio de correo o un proveedor de pagos, los nombraremos
-          aquí, junto con el contrato que nos obliga a proteger tus datos.
+          publicidad, salvo obligación legal. Para funcionar, la aplicación usa
+          un proveedor de alojamiento y un servicio de envío de correo (para los
+          códigos de acceso y la recuperación de la contraseña). Tratan tus
+          datos solo por encargo nuestro y con un contrato que les obliga a
+          protegerlos. Su nombre se indicará aquí cuando se publique la
+          aplicación.
         </li>
       </ul>
     </section>
@@ -196,28 +200,22 @@ const emailContacto = EMAIL_CONTACTO;
     <section>
       <h2>6. Pagos</h2>
       <p>
-        Los pagos son simulados: no se procesan pagos reales ni se recogen
-        datos bancarios.
+        En la beta no hay pagos: Acompáñame es gratuita y no recoge datos
+        bancarios ni de tarjetas.
       </p>
       <p>
-        Cuando Acompáñame funcione con pagos reales, los procesará un proveedor
-        de pagos autorizado, que recibirá los datos necesarios para cobrar a la
-        familia y pagar a la persona cuidadora (como el nombre, el correo, el
-        importe y, para la persona cuidadora, los datos que exige la ley para
-        identificarla y abonarle el dinero). Acompáñame no guardará datos de
-        tarjetas ni de cuentas bancarias. Además, la normativa fiscal puede
-        obligar a comunicar a la Agencia Tributaria datos de las personas
-        cuidadoras y de los importes de los servicios. Esta política se
-        actualizará antes de activar los pagos reales.
+        Si en el futuro se incorporan pagos, esta política se actualizará antes
+        de activarlos, con el proveedor de pagos y los datos que reciba, y se
+        pedirá de nuevo tu aceptación.
       </p>
     </section>
 
     <section>
       <h2>7. Cuánto tiempo los conservamos</h2>
       <p>
-        Mientras la cuenta exista y, al ser un proyecto de demostración, hasta
-        que se eliminen los datos de prueba. Puedes pedir su supresión en
-        cualquier momento.
+        Mientras tengas la cuenta. Cuando la eliminas, se borran o se anonimizan
+        tus datos como se explica a continuación, y puedes pedir su supresión
+        en cualquier momento.
       </p>
       <p>
         Si eliminas tu cuenta, se borran tus datos personales: nombre, correo,
@@ -244,14 +242,19 @@ const emailContacto = EMAIL_CONTACTO;
       <p>
         Puedes ejercer los derechos de acceso, rectificación, supresión,
         oposición, limitación del tratamiento y portabilidad escribiendo a
-        <a :href="`mailto:${emailContacto}`">{{ emailContacto }}</a
-        >. También puedes presentar una reclamación ante la Agencia Española de
+        <EnlaceContacto />. También puedes presentar una reclamación ante la Agencia Española de
         Protección de Datos (<a
           href="https://www.aepd.es"
           target="_blank"
           rel="noopener noreferrer"
           >www.aepd.es</a
         >).
+      </p>
+      <p>
+        Puedes retirar tu consentimiento en cualquier momento, eliminando tu
+        cuenta o escribiéndonos, sin que afecte a lo que se hizo antes de
+        retirarlo. Para cualquier duda o queja sobre tus datos, escríbenos al
+        mismo contacto.
       </p>
       <p>
         Además, no hace falta que nos escribas para acceder a tus datos: desde

@@ -40,8 +40,8 @@ describe("PrivacidadView", () => {
   test("indica quién es el responsable y cómo contactar", () => {
     const wrapper = montarVista();
 
-    expect(wrapper.text()).toContain("Andrea V.G.");
-    expect(wrapper.find("a[href^='mailto:']").exists()).toBe(true);
+    expect(wrapper.text()).toContain("Andrea Vallina González");
+    expect(wrapper.text()).toContain(EMAIL_CONTACTO);
   });
 
   test("explica que no se usan cookies", () => {
@@ -69,12 +69,38 @@ describe("PrivacidadView", () => {
     expect(wrapper.find("a[href='/aviso-legal']").exists()).toBe(true);
   });
 
-  test("el enlace de contacto usa el correo común", () => {
+  test("aclara que es una beta pública y gratuita, sin textos de demostración", () => {
     const wrapper = montarVista();
 
-    expect(wrapper.find("a[href^='mailto:']").attributes("href")).toBe(
-      "mailto:" + EMAIL_CONTACTO,
-    );
+    expect(wrapper.text()).toContain("proyecto personal en fase beta pública y gratuita");
+    expect(wrapper.text()).not.toContain("demostración");
+    expect(wrapper.text()).not.toContain("simulado");
+    expect(wrapper.text()).not.toContain("datos de prueba");
+  });
+
+  test("dice que es solo para mayores de 18 años", () => {
+    const wrapper = montarVista();
+
+    expect(wrapper.text()).toContain("solo para personas mayores de 18 años");
+  });
+
+  test("dice que se guardan la fecha y la versión de lo aceptado al registrarse", () => {
+    const wrapper = montarVista();
+
+    expect(wrapper.text()).toContain("la fecha y la versión de los términos y de la política que aceptaste");
+  });
+
+  test("explica cuánto tiempo se conservan los datos sin hablar de datos de prueba", () => {
+    const wrapper = montarVista();
+
+    expect(wrapper.text()).toContain("Mientras tengas la cuenta");
+  });
+
+  test("permite retirar el consentimiento y dice dónde enviar dudas o quejas", () => {
+    const wrapper = montarVista();
+
+    expect(wrapper.text()).toContain("retirar tu consentimiento en cualquier momento");
+    expect(wrapper.text()).toContain("Para cualquier duda o queja sobre tus datos");
   });
 
   test("explica los fichajes y que no se guardan coordenadas", () => {
@@ -136,14 +162,14 @@ describe("PrivacidadView", () => {
     expect(wrapper.text()).toContain("a usarlos solo para eso");
   });
 
-  test("incluye los datos de mensajes, sugerencias, verificaciones, calendario y pagos", () => {
+  test("incluye los datos de mensajes, sugerencias, verificaciones y calendario", () => {
     const wrapper = montarVista();
 
     expect(wrapper.text()).toContain("Mensajes:");
     expect(wrapper.text()).toContain("Sugerencias:");
     expect(wrapper.text()).toContain("Verificaciones de la persona cuidadora:");
     expect(wrapper.text()).toContain("se guarda cifrada");
-    expect(wrapper.text()).toContain("Pagos:");
+    expect(wrapper.text()).not.toContain("Pagos:");
   });
 
   test("dice quién ve los mensajes y qué ve el equipo administrador", () => {
@@ -153,12 +179,12 @@ describe("PrivacidadView", () => {
     expect(wrapper.text()).toContain("El equipo administrador de Acompáñame puede revisar");
   });
 
-  test("avisa de cómo funcionarán los pagos reales y la comunicación a la Agencia Tributaria", () => {
+  test("dice que en la beta no hay pagos ni datos bancarios", () => {
     const wrapper = montarVista();
 
-    expect(wrapper.text()).toContain("proveedor de pagos autorizado");
-    expect(wrapper.text()).toContain("no guardará datos de tarjetas");
-    expect(wrapper.text()).toContain("Agencia Tributaria");
+    expect(wrapper.text()).toContain("En la beta no hay pagos");
+    expect(wrapper.text()).toContain("no recoge datos bancarios ni de tarjetas");
+    expect(wrapper.text()).toContain("se pedirá de nuevo tu aceptación");
   });
 
   test("explica el consentimiento explícito de la solicitud y que no hay texto libre de salud", () => {
@@ -170,13 +196,14 @@ describe("PrivacidadView", () => {
     expect(wrapper.text()).toContain("no hay ningún campo de texto libre");
   });
 
-  test("pide no escribir datos de salud en el chat ni en las valoraciones y avisa de los futuros proveedores", () => {
+  test("pide no escribir datos de salud en el chat ni en las valoraciones y avisa de los proveedores de alojamiento y de correo", () => {
     const wrapper = montarVista();
 
     expect(wrapper.text()).toContain("mensajes del chat");
     expect(wrapper.text()).toContain("no escribas en ellos datos de salud");
     expect(wrapper.text()).toContain("Los comentarios de las valoraciones son públicos");
-    expect(wrapper.text()).toContain("los nombraremos aquí");
+    expect(wrapper.text()).toContain("proveedor de alojamiento y un servicio de envío de correo");
+    expect(wrapper.text()).toContain("Su nombre se indicará aquí");
   });
 
   test("nombra Google Maps como tercero del enlace «Ver en el mapa»", () => {
