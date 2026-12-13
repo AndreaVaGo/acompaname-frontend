@@ -1,10 +1,23 @@
 <script setup>
-import { ref, onMounted } from "vue";
+import { ref, computed, onMounted } from "vue";
 
 // Lista de sugerencias de municipios de España para un campo de ciudad.
 // Se usa así: el campo lleva list="lista-municipios" y en algún sitio de la pantalla
-// se pone <SugerenciasMunicipios />
+// se pone <SugerenciasMunicipios :texto="ciudad" />
+// Solo se muestran las que coinciden con lo escrito (como máximo 30), para no llenar la pantalla de opciones
+const props = defineProps({
+  texto: { type: String, default: "" },
+});
+
 const municipios = ref([]);
+
+const coincidencias = computed(() => {
+  const buscado = props.texto.trim().toLowerCase();
+  if (buscado.length < 2) return [];
+  return municipios.value
+    .filter((municipio) => municipio[0].toLowerCase().includes(buscado))
+    .slice(0, 30);
+});
 
 // La lista es grande: se carga cuando aparece el campo, no al abrir la web
 onMounted(async () => {
@@ -16,7 +29,7 @@ onMounted(async () => {
 <template>
   <datalist id="lista-municipios">
     <option
-      v-for="municipio in municipios"
+      v-for="municipio in coincidencias"
       :key="municipio[0] + municipio[1]"
       :value="municipio[0]"
       :label="'(' + municipio[1] + ')'"
