@@ -9,6 +9,7 @@ const router = createRouter({
   routes: [
     { path: "/login", component: { template: "<div />" } },
     { path: "/olvide-password", component: { template: "<div />" } },
+    { path: "/privacidad", component: { template: "<div />" } },
   ],
 });
 
@@ -107,6 +108,14 @@ describe("OlvidePasswordView", () => {
     await escribirYEnviar(wrapper, "ana@test.com");
 
     expect(wrapper.find("[role='alert']").text()).toContain("No se pudo conectar con el servidor");
+  });
+
+  test("informa del uso del email y enlaza la política de privacidad", () => {
+    const wrapper = montarVista();
+    const aviso = wrapper.find("[data-testid='aviso-privacidad']");
+
+    expect(aviso.text()).toContain("Usamos tu email solo para enviarte este enlace");
+    expect(aviso.find("a").attributes("href")).toBe("/privacidad");
   });
 
   test("tiene un enlace para volver al login", () => {
