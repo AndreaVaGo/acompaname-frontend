@@ -118,7 +118,7 @@ import { RouterLink } from "vue-router";
 
 @media (hover: hover) {
   .footer__enlace:hover {
-    color: var(--color-accent);
+    color: var(--color-accent-dark);
   }
 }
 
