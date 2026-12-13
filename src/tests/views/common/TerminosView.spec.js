@@ -3,11 +3,6 @@ import { EMAIL_CONTACTO } from "../../../utils/contacto";
 import { mount } from "@vue/test-utils";
 import { createRouter, createWebHistory } from "vue-router";
 import TerminosView from "../../../views/common/TerminosView.vue";
-import {
-  PORCENTAJE_TARIFA_SERVICIO,
-  TARIFA_EJEMPLO,
-} from "../../../utils/tarifaDeServicio";
-import { formatearEuros } from "../../../utils/formatearEuros";
 
 function montarVista() {
   const router = createRouter({
@@ -32,17 +27,27 @@ describe("TerminosView", () => {
     expect(wrapper.find("h1").text()).toBe("Términos y condiciones de uso");
   });
 
-  test("aclara que es un proyecto de demostración con pagos simulados", () => {
+  test("aclara que es un proyecto personal en beta pública, gratuito y sin publicidad", () => {
     const wrapper = montarVista();
 
-    expect(wrapper.text()).toContain("proyecto formativo y de demostración");
-    expect(wrapper.text()).toContain("simulados");
+    expect(wrapper.text()).toContain("proyecto personal en fase beta pública, gratuito y sin publicidad");
+    expect(wrapper.text()).toContain("Andrea Vallina González");
+    expect(wrapper.text()).not.toContain("demostración");
+    expect(wrapper.text()).not.toContain("simulados");
   });
 
-  test("tiene un correo de contacto para la baja", () => {
+  test("tiene un contacto para la baja, las dudas y las reclamaciones", () => {
     const wrapper = montarVista();
 
-    expect(wrapper.find("a[href^='mailto:']").exists()).toBe(true);
+    expect(wrapper.text()).toContain("duda, queja o reclamación");
+    expect(wrapper.text()).toContain(EMAIL_CONTACTO);
+  });
+
+  test("pide ser mayor de 18 años y dice que se guarda lo que se aceptó", () => {
+    const wrapper = montarVista();
+
+    expect(wrapper.text()).toContain("mayores de 18 años");
+    expect(wrapper.text()).toContain("guardamos la fecha y la versión de lo que aceptaste");
   });
 
   test("enlaza con la política de privacidad y con el aviso legal", () => {
@@ -52,19 +57,13 @@ describe("TerminosView", () => {
     expect(wrapper.find("a[href='/aviso-legal']").exists()).toBe(true);
   });
 
-  test("el enlace de contacto usa el correo común", () => {
+  test("durante la beta no hay pagos y los acuerdos económicos quedan fuera de la aplicación", () => {
     const wrapper = montarVista();
 
-    expect(wrapper.find("a[href^='mailto:']").attributes("href")).toBe(
-      "mailto:" + EMAIL_CONTACTO,
-    );
-  });
-
-  test("aclara que la tarifa incluye el desplazamiento", () => {
-    const wrapper = montarVista();
-
-    expect(wrapper.text()).toContain("incluye su desplazamiento");
-    expect(wrapper.text()).toContain("ningún importe aparte");
+    expect(wrapper.text()).toContain("no hay pagos");
+    expect(wrapper.text()).toContain("dentro de la aplicación");
+    expect(wrapper.text()).toContain("se hace fuera de la aplicación");
+    expect(wrapper.text()).not.toContain("incluye su desplazamiento");
   });
 
   // ACOM-269: Acompáñame es intermediaria y lo dice sin dudas
@@ -98,34 +97,20 @@ describe("TerminosView", () => {
     expect(wrapper.text()).toContain("No es una garantía");
   });
 
-  test("explica lo que gana Acompáñame con el porcentaje y que ahora no se cobra", () => {
+  test("explica la gratuidad de la beta y que se avisará si algún día hay pagos", () => {
     const wrapper = montarVista();
 
-    expect(wrapper.text()).toContain("no se cobra ninguna tarifa de servicio");
-    expect(wrapper.text()).toContain(`tarifa de servicio del ${PORCENTAJE_TARIFA_SERVICIO} %`);
-    expect(wrapper.text()).toContain("Es lo único que gana Acompáñame por cada servicio");
-    expect(wrapper.text()).toContain("recibe íntegra la tarifa que fijó");
+    expect(wrapper.text()).toContain("Gratuidad de la beta");
+    expect(wrapper.text()).toContain("no cobra ninguna tarifa ni comisión");
+    expect(wrapper.text()).toContain("se pedirá de nuevo tu aceptación");
+    expect(wrapper.text()).not.toContain("tarifa de servicio del");
   });
 
-  test("el ejemplo del desglose suma la tarifa y la tarifa de servicio", () => {
-    const wrapper = montarVista();
-    const servicio = (TARIFA_EJEMPLO * PORCENTAJE_TARIFA_SERVICIO) / 100;
-
-    expect(wrapper.text()).toContain(
-      `la familia paga ${formatearEuros(TARIFA_EJEMPLO + servicio)}`,
-    );
-    expect(wrapper.text()).toContain(
-      `Acompáñame recibe ${formatearEuros(servicio)}`,
-    );
-  });
-
-  test("explica cancelaciones, reembolsos y quién factura qué", () => {
+  test("explica que no hay reembolsos ni facturas", () => {
     const wrapper = montarVista();
 
-    expect(wrapper.text()).toContain("Cancelaciones, reembolsos y facturas");
-    expect(wrapper.text()).toContain("derecho de desistimiento");
-    expect(wrapper.text()).toContain("La persona cuidadora es quien factura su servicio");
-    expect(wrapper.text()).toContain("Acompáñame factura únicamente su tarifa de servicio");
+    expect(wrapper.text()).toContain("Reembolsos y facturas");
+    expect(wrapper.text()).toContain("no hace reembolsos ni emite facturas");
   });
 
   test("las personas cuidadoras se comprometen a usar los datos de una solicitud solo para el servicio", () => {
