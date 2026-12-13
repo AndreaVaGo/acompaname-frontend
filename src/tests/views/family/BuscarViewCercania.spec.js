@@ -39,7 +39,7 @@ async function montarVista() {
 }
 
 function nombresEnPantalla(wrapper) {
-  return wrapper.findAll(".buscar__card h3").map((titulo) => titulo.text());
+  return wrapper.findAll(".buscar__card h2").map((titulo) => titulo.text());
 }
 
 async function pedirCercania(wrapper, lugar) {
