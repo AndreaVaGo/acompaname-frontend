@@ -6,7 +6,10 @@ import SugerenciaRepository from "../../../repositories/SugerenciaRepository";
 
 const router = createRouter({
   history: createWebHistory(),
-  routes: [{ path: "/", name: "landing", component: { template: "<div>inicio</div>" } }],
+  routes: [
+    { path: "/", name: "landing", component: { template: "<div>inicio</div>" } },
+    { path: "/privacidad", component: { template: "<div />" } },
+  ],
 });
 
 function montarVista() {
@@ -126,6 +129,14 @@ describe("EnviarSugerenciaView", () => {
     expect(crear).toHaveBeenCalledTimes(2);
     expect(wrapper.find(".sugerencia__error").exists()).toBe(false);
     expect(wrapper.find(".sugerencia__ok").exists()).toBe(true);
+  });
+
+  test("avisa de no escribir datos de salud y enlaza la política de privacidad", () => {
+    const wrapper = montarVista();
+    const aviso = wrapper.find("[data-testid='aviso-privacidad']");
+
+    expect(aviso.text()).toContain("No escribas datos de salud ni datos de otras personas");
+    expect(aviso.find("a").attributes("href")).toBe("/privacidad");
   });
 
   test("tiene un enlace para volver al inicio", () => {
