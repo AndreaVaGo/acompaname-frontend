@@ -27,14 +27,15 @@ describe("AvisoLegalView", () => {
   test("identifica al titular y su contacto", () => {
     const wrapper = montarVista();
 
-    expect(wrapper.text()).toContain("Andrea V.G.");
-    expect(wrapper.find("a[href^='mailto:']").exists()).toBe(true);
+    expect(wrapper.text()).toContain("Andrea Vallina González");
+    expect(wrapper.text()).toContain(EMAIL_CONTACTO);
   });
 
-  test("describe el servicio para personas de cualquier edad con lenguaje inclusivo", () => {
+  test("describe el servicio para personas adultas con lenguaje inclusivo", () => {
     const wrapper = montarVista();
 
-    expect(wrapper.text()).toContain("personas enfermas o dependientes, de cualquier edad");
+    expect(wrapper.text()).toContain("personas adultas, mayores, enfermas o dependientes");
+    expect(wrapper.text()).not.toContain("de cualquier edad");
     expect(wrapper.text()).not.toContain("cuidadores de personas mayores");
   });
 
@@ -44,10 +45,28 @@ describe("AvisoLegalView", () => {
     expect(wrapper.text()).not.toMatch(/\bcuidadores?\b/i);
   });
 
-  test("aclara que es un proyecto de demostración", () => {
+  test("aclara que es un proyecto personal gratuito, sin publicidad ni actividad económica", () => {
     const wrapper = montarVista();
 
-    expect(wrapper.text()).toContain("proyecto formativo y de demostración");
+    expect(wrapper.text()).toContain("proyecto personal");
+    expect(wrapper.text()).toContain("No desarrolla ninguna actividad económica");
+    expect(wrapper.text()).toContain("no incluye publicidad");
+    expect(wrapper.text()).toContain("beta pública y gratuita");
+    expect(wrapper.text()).not.toContain("demostración");
+    expect(wrapper.text()).not.toContain("simulados");
+    expect(wrapper.text()).not.toContain("datos de prueba");
+  });
+
+  test("reserva el uso a personas mayores de 18 años", () => {
+    const wrapper = montarVista();
+
+    expect(wrapper.text()).toContain("reservado a personas mayores de 18 años");
+  });
+
+  test("indica dónde enviar dudas, quejas o reclamaciones", () => {
+    const wrapper = montarVista();
+
+    expect(wrapper.text()).toContain("dudas, quejas o reclamaciones");
   });
 
   test("enlaza con la política de privacidad", () => {
@@ -56,12 +75,10 @@ describe("AvisoLegalView", () => {
     expect(wrapper.find("a[href='/privacidad']").exists()).toBe(true);
   });
 
-  test("el enlace de contacto usa el correo común", () => {
+  test("el contacto usa el correo común", () => {
     const wrapper = montarVista();
 
-    expect(wrapper.find("a[href^='mailto:']").attributes("href")).toBe(
-      "mailto:" + EMAIL_CONTACTO,
-    );
+    expect(wrapper.text()).toContain(EMAIL_CONTACTO);
   });
 
   // ACOM-269
