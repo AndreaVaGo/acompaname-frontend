@@ -34,6 +34,10 @@ function motivoDe(error) {
   }
   // 429: demasiados intentos seguidos (el servidor limita el login y el registro)
   if (status === 429) {
+    // El servidor dice cuánto hay que esperar (un minuto por IP, o más si se bloquea una cuenta)
+    if (error.detalle) {
+      return conPunto(error.detalle);
+    }
     return "Demasiados intentos. Espera un minuto y vuelve a intentarlo.";
   }
   if (status >= 500) {
