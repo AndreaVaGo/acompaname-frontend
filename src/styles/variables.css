@@ -6,7 +6,7 @@
   --color-accent-bg: #fbe0d6;
   --color-accent-dark: #a8441f;
   --color-accent-hover: #8a3718;
-  --color-secondary: #2e7d5b;
+  --color-secondary: #276d50;
   --color-secondary-bg: #d6f0e0;
   --color-neutral-bg: #f0f0f0;
   --color-info: #2d5fa8;
@@ -15,7 +15,7 @@
   --color-border: #ddd;
 
   /* Errores y fondo oscuro de las ventanas emergentes */
-  --color-error: #c0392b;
+  --color-error: #b0301f;
   --color-error-bg: #fdecea;
   --color-error-border: #f5c6c0;
   --color-overlay: rgba(0, 0, 0, 0.45);

@@ -911,7 +911,7 @@ onMounted(() => {
   border-radius: 50%;
   border: 1px solid var(--color-accent);
   background-color: var(--color-white);
-  color: var(--color-accent);
+  color: var(--color-accent-dark);
   font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;

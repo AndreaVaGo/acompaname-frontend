@@ -236,7 +236,7 @@ function descripcionDe(celda) {
   border-radius: 50%;
   border: 1px solid var(--color-accent);
   background-color: var(--color-white);
-  color: var(--color-accent);
+  color: var(--color-accent-dark);
   font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
@@ -440,7 +440,7 @@ function descripcionDe(celda) {
 .calendario-mensual__hoy {
   border: 1px solid var(--color-accent);
   background-color: var(--color-white);
-  color: var(--color-accent);
+  color: var(--color-accent-dark);
   border-radius: var(--radius-input);
   padding: 6px 16px;
   font-family: inherit;
