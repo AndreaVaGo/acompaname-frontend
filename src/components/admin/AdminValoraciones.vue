@@ -41,9 +41,6 @@ function confirmar(id) {
         class="admin-valoraciones__fila"
       >
         <div class="admin-valoraciones__datos">
-          <div class="admin-valoraciones__comentario">
-            {{ valoracion.comentario || "Sin comentario" }}
-          </div>
           <div class="admin-valoraciones__detalle">
             {{ valoracion.puntuacion }} / 5 · {{ valoracion.nombreFamilia }} sobre
             {{ valoracion.nombreCuidador }} · {{ formatearFecha(valoracion.fecha) }}
@@ -118,10 +115,6 @@ function confirmar(id) {
 .admin-valoraciones__datos {
   flex: 1 1 220px;
   min-width: 0;
-}
-
-.admin-valoraciones__comentario {
-  font-size: 0.9rem;
 }
 
 .admin-valoraciones__detalle {

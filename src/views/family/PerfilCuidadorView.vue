@@ -303,12 +303,6 @@ function estrellas(puntuacion) {
                 formatearFecha(valoracion.fecha)
               }}</span>
             </div>
-            <p
-              class="perfil__resena-comentario"
-              v-if="valoracion.comentario"
-            >
-              {{ valoracion.comentario }}
-            </p>
           </article>
         </div>
 
@@ -615,10 +609,6 @@ function estrellas(puntuacion) {
 
 .perfil__resena-estrellas {
   margin: 0;
-}
-
-.perfil__resena-comentario {
-  margin: 6px 0 0;
 }
 
 @media (max-width: 768px) {

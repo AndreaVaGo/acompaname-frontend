@@ -28,21 +28,21 @@ function montar(valoraciones) {
 }
 
 describe('AdminValoraciones', () => {
-  test('muestra el comentario, la nota, quién valora a quién y la fecha', () => {
+  test('muestra la nota, quién valora a quién y la fecha', () => {
     const wrapper = montar(VALORACIONES)
 
     expect(wrapper.text()).toContain('Últimas valoraciones')
-    expect(wrapper.text()).toContain('Muy atenta con mi madre.')
     expect(wrapper.text()).toContain('5 / 5')
     expect(wrapper.text()).toContain('Ana sobre')
     expect(wrapper.text()).toContain('Pepe')
     expect(wrapper.text()).toContain('10-11-2026')
   })
 
-  test('una valoración sin comentario dice Sin comentario', () => {
+  test('no muestra comentarios, aunque lleguen del servidor', () => {
     const wrapper = montar(VALORACIONES)
 
-    expect(wrapper.text()).toContain('Sin comentario')
+    expect(wrapper.text()).not.toContain('Muy atenta con mi madre.')
+    expect(wrapper.text()).not.toContain('Sin comentario')
   })
 
   test('sin valoraciones lo dice', () => {

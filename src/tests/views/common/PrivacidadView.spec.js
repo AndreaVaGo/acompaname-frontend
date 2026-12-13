@@ -196,12 +196,12 @@ describe("PrivacidadView", () => {
     expect(wrapper.text()).toContain("no hay ningún campo de texto libre");
   });
 
-  test("pide no escribir datos de salud en el chat ni en las valoraciones y avisa de los proveedores de alojamiento y de correo", () => {
+  test("pide no escribir datos de salud en el chat, aclara que las valoraciones no llevan comentarios y avisa de los proveedores de alojamiento y de correo", () => {
     const wrapper = montarVista();
 
     expect(wrapper.text()).toContain("mensajes del chat");
     expect(wrapper.text()).toContain("no escribas en ellos datos de salud");
-    expect(wrapper.text()).toContain("Los comentarios de las valoraciones son públicos");
+    expect(wrapper.text()).toContain("Las valoraciones no tienen comentarios");
     expect(wrapper.text()).toContain("proveedor de alojamiento y un servicio de envío de correo");
     expect(wrapper.text()).toContain("Su nombre se indicará aquí");
   });
