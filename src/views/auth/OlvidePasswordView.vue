@@ -76,6 +76,12 @@ async function handleSubmit() {
             v-model="email"
           />
 
+          <p class="formulario__nota" data-testid="aviso-privacidad">
+            Usamos tu email solo para enviarte este enlace. Más información en
+            la
+            <RouterLink to="/privacidad">política de privacidad</RouterLink>.
+          </p>
+
           <p role="alert" v-if="error" class="olvide__error">{{ error }}</p>
 
           <button type="submit" class="btn btn--primary">Enviar enlace</button>
