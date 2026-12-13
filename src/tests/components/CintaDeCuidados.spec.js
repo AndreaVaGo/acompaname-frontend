@@ -47,6 +47,7 @@ describe("CintaDeCuidados", () => {
     const seccion = mount(CintaDeCuidados).find("section");
 
     expect(seccion.attributes("aria-label")).toContain("hospital");
+    expect(seccion.attributes("aria-label")).not.toContain("cualquier edad");
   });
 
   test("se para al pasar el ratón", () => {

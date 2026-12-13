@@ -28,6 +28,15 @@ describe("LandingView según la sesión", () => {
     expect(enlacesDelPrincipio(wrapper)).toEqual(["/registro", "/login"]);
   });
 
+  test("una visita ve una sola llamada principal: Registrarme", () => {
+    const wrapper = montarVista();
+    const principales = wrapper.findAll("a.btn--primary");
+
+    expect(principales).toHaveLength(1);
+    expect(principales[0].attributes("href")).toBe("/registro");
+    expect(wrapper.find(".landing__cta-boton").classes()).toContain("btn--secondary");
+  });
+
   test("una visita ve también 'solo mirar' y la invitación a profesionales", () => {
     const wrapper = montarVista();
 

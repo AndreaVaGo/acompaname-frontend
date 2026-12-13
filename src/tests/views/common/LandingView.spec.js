@@ -26,13 +26,13 @@ describe("LandingView", () => {
     );
   });
 
-  test("explica que sirve para cualquier edad", () => {
+  test("explica que es para personas adultas, sin hablar de cualquier edad", () => {
     const wrapper = montarVista();
+    const texto = wrapper.find(".landing__hero-text").text();
 
-    // El subtítulo deja claro que no es solo para personas mayores
-    expect(wrapper.find(".landing__hero-text").text()).toContain(
-      "sea cual sea su edad",
-    );
+    // En la beta solo hay servicio para personas adultas
+    expect(texto).toContain("personas adultas");
+    expect(texto).not.toContain("sea cual sea su edad");
   });
 
   test("tiene los botones de registro y de inicio de sesión", () => {
