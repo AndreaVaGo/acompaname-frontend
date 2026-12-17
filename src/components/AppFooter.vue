@@ -49,6 +49,9 @@ import { RouterLink } from "vue-router";
         </p>
       </div>
     </div>
+    <p class="footer__aviso" data-testid="footer-demostracion">
+      Proyecto de demostración: no introduzcas datos reales.
+    </p>
   </footer>
 </template>
 
@@ -99,6 +102,15 @@ import { RouterLink } from "vue-router";
   color: var(--color-text-muted);
   font-size: 0.85rem;
   text-decoration: none;
+}
+
+/* Aviso de proyecto de demostración, centrado bajo las tres columnas */
+.footer__aviso {
+  margin: -4px 0 0;
+  padding: 0 20px 12px;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
 }
 
 /* A la derecha: el texto de copyright */
