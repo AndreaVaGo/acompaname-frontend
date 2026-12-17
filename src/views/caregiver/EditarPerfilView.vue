@@ -423,12 +423,16 @@ async function guardar() {
               id="bio"
               aria-required="true"
               :aria-invalid="ariaInvalido('bio')"
-            :aria-describedby="ariaDescrito('bio')"
+              :aria-describedby="errores.bio ? 'error-bio ayuda-bio' : 'ayuda-bio'"
               v-model="bio"
               maxlength="1000"
               placeholder="Cuéntales tu experiencia y cómo trabajas..."
             ></textarea>
             <p v-if="errores.bio" id="error-bio" class="campo-error">{{ errores.bio }}</p>
+            <p id="ayuda-bio" class="editar__ayuda" data-testid="aviso-bio">
+              Lo que escribas aquí es público: lo verá cualquier persona que visite tu perfil. No
+              pongas tu teléfono, tu correo, datos de salud ni datos de otras personas.
+            </p>
 
             <h2 class="editar__seccion">Disponibilidad</h2>
             <div class="editar__opciones">
