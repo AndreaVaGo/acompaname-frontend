@@ -151,6 +151,11 @@ async function handleSubmit() {
             <span class="register__aviso"> Crea tu cuenta en un minuto. </span>
           </div>
 
+          <p class="register__demo" role="note" data-testid="aviso-demostracion">
+            <strong>Proyecto de demostración.</strong> No introduzcas datos reales: usa datos
+            inventados.
+          </p>
+
           <form class="formulario register__form" @submit.prevent="handleSubmit">
           <p class="formulario__nota">Los campos marcados con <span aria-hidden="true">*</span> son obligatorios.</p>
             <h2 class="titulo-seccion" data-icono="👤">Tus datos</h2>
@@ -394,6 +399,16 @@ async function handleSubmit() {
   font-weight: bold;
 }
 
+/* Aviso de que la web es una demostración, justo antes de pedir ningún dato */
+.register__demo {
+  margin: 0;
+  padding: 12px 32px;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: 0.9rem;
+}
+
 /* Etiquetas, campos y títulos de sección vienen de base.css (clases "formulario" y "titulo-seccion") */
 .register__form {
   padding: 28px 32px 32px;
@@ -524,6 +539,10 @@ async function handleSubmit() {
 
   .register__cabecera {
     padding: 20px;
+  }
+
+  .register__demo {
+    padding: 12px 20px;
   }
 
   .register__form {
