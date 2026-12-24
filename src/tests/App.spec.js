@@ -15,7 +15,7 @@ function montarApp() {
   return mount(App, {
     global: {
       plugins: [crearRouter()],
-      stubs: { NavBar: true, AppFooter: true, RouterView: true },
+      stubs: { NavBar: true, AppFooter: true, AvisoDemostracion: true, RouterView: true },
     },
   });
 }
@@ -59,7 +59,7 @@ describe("App", () => {
     const wrapper = mount(App, {
       global: {
         plugins: [crearRouter()],
-        stubs: { NavBar: true, AppFooter: true, RouterView: RouterViewFalso },
+        stubs: { NavBar: true, AppFooter: true, AvisoDemostracion: true, RouterView: RouterViewFalso },
       },
     });
 
