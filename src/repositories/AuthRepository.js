@@ -35,6 +35,22 @@ export default class AuthRepository extends Repository {
     return await response.json();
   }
 
+  // Entra a la demostración con un clic: el servidor da la sesión de una cuenta de demostración
+  // (tipo: "FAMILIA" o "CUIDADOR") y la contraseña no sale nunca del servidor.
+  // Devuelve lo mismo que un login normal. Si la demostración está apagada en el servidor, contesta 404
+  async iniciarSesionDemo(tipo) {
+    const response = await fetch(`${this.uri}/demo/sesion`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ tipo }),
+    });
+    // true: es una ruta pública, un 401 aquí nunca es una sesión caducada
+    if (!response.ok) {
+      await lanzarError(response, "No se pudo entrar a la demostración", true);
+    }
+    return await response.json();
+  }
+
   async register(usuarioData) {
     return this.post("/usuarios", usuarioData);
   }
