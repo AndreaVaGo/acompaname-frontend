@@ -34,6 +34,8 @@ test("la familia solicita y la persona cuidadora acepta y completa, sin pagos", 
   await registrar(page, familia);
   await iniciarSesion(page, familia.email, familia.password);
   await page.getByRole("link", { name: "Buscar" }).click();
+  // El buscador por nombre está dentro de «Más filtros»
+  await page.getByText("Más filtros").click();
   await page
     .getByPlaceholder("Buscar por nombre o especialidad...")
     .fill(nombreCuidador);
