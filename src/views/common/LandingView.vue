@@ -124,6 +124,19 @@ const botones = computed(() => {
             >{{ boton.texto }}</RouterLink
           >
         </div>
+        <!-- Dos entradas directas a la búsqueda, con el tipo de cuidado ya elegido -->
+        <nav class="landing__opciones" aria-label="Qué tipo de acompañamiento necesitas">
+          <RouterLink to="/buscar?tipo=hospitalario" class="landing__opcion">
+            <span class="landing__opcion-icono" aria-hidden="true">🏥</span>
+            <span class="landing__opcion-titulo">En el hospital</span>
+            <span class="landing__opcion-texto">Compañía en la planta</span>
+          </RouterLink>
+          <RouterLink to="/buscar?tipo=domicilio" class="landing__opcion">
+            <span class="landing__opcion-icono" aria-hidden="true">🏠</span>
+            <span class="landing__opcion-titulo">En casa</span>
+            <span class="landing__opcion-texto">Ayuda cerca, a tu ritmo</span>
+          </RouterLink>
+        </nav>
         <!-- "Solo mirar" es para quien todavía no tiene cuenta: una tarjeta con enlace a la búsqueda -->
         <div v-if="!authStore.estaAutenticado" class="landing__hint">
           <RouterLink to="/buscar" class="landing__link">
@@ -493,6 +506,73 @@ const botones = computed(() => {
 
 .landing__hero-content > :nth-child(5) {
   animation-delay: 360ms;
+}
+
+.landing__hero-content > :nth-child(6) {
+  animation-delay: 450ms;
+}
+
+/* Las dos tarjetas "En el hospital" y "En casa" */
+.landing__opciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap-sm);
+  margin-bottom: 24px;
+}
+
+.landing__opcion {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  background-color: var(--color-white);
+  border: 2px solid var(--color-border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+  color: var(--color-text);
+  text-decoration: none;
+  transition:
+    transform var(--dur-med) var(--ease-out),
+    box-shadow var(--dur-med) var(--ease-out),
+    border-color var(--dur-med) var(--ease-out);
+}
+
+.landing__opcion:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-accent-dark);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.landing__opcion-icono {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.landing__opcion-titulo {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--color-accent-dark);
+}
+
+.landing__opcion-texto {
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 480px) {
+  .landing__opciones {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing__opcion {
+    transition: none;
+  }
+
+  .landing__opcion:hover {
+    transform: none;
+  }
 }
 
 /* La animación de la derecha entra desde el lado */
