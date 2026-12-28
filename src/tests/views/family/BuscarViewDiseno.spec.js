@@ -1,48 +1,27 @@
 import { describe, test, expect } from "vitest";
 import { readFileSync } from "node:fs";
 
-// Diseño de las tarjetas de búsqueda: entrada escalonada, foco del ratón y reducir movimiento
+// Diseño de la búsqueda: tarjetas sencillas como en el prototipo, fondo liso y filtros en un desplegable
 const archivo = readFileSync("src/views/family/BuscarView.vue", "utf-8");
 
 describe("BuscarView · diseño de tarjetas", () => {
-  test("las tarjetas entran una tras otra usando la variable --i", () => {
-    expect(archivo).toContain("animation: buscar-entra");
-    expect(archivo).toContain("calc(var(--i, 0) * 60ms)");
-    expect(archivo).toContain(":style=\"{ '--i': Math.min(indice, 8) }\"");
-  });
-
-  test("cada tarjeta guarda la posición del ratón para el foco", () => {
-    expect(archivo).toContain('@mousemove="moverFoco"');
-    expect(archivo).toContain(".buscar__card::after");
-    expect(archivo).toContain("var(--x, 50%) var(--y, 50%)");
-  });
-
-  test("con reducir movimiento se apaga la animación de las tarjetas", () => {
-    const bloque = archivo.slice(archivo.indexOf("@media (prefers-reduced-motion: reduce)"));
-
-    expect(bloque).toContain(".buscar__card");
-    expect(bloque).toContain("animation: none");
-  });
-
-  test("las tarjetas van de una en una, alargadas en pantallas anchas", () => {
+  test("las tarjetas van de dos en dos y pasan a una sola columna en pantallas pequeñas", () => {
     const rejilla = archivo.slice(archivo.indexOf(".buscar__grid {"));
 
-    expect(rejilla.slice(0, 120)).toContain("grid-template-columns: 1fr");
-    expect(archivo).toContain("@media (min-width: 901px)");
-    expect(archivo).toContain("grid-template-columns: 300px 1fr 200px");
+    expect(rejilla.slice(0, 160)).toContain("grid-template-columns: repeat(2, minmax(0, 1fr))");
+    expect(archivo).toContain("@media (max-width: 900px)");
   });
 
-  test("la valoración y las etiquetas van agrupadas en el centro de la tarjeta", () => {
-    expect(archivo).toContain('class="buscar__card-centro"');
+  test("la tarjeta es blanca y lisa, sin cristal, sin foco del ratón y sin entrada animada", () => {
+    expect(archivo).not.toContain("backdrop-filter");
+    expect(archivo).not.toContain("moverFoco");
+    expect(archivo).not.toContain(".buscar__card::after");
+    expect(archivo).not.toContain("buscar-entra");
   });
 
-  test("las tarjetas son de cristal para no ser un bloque blanco", () => {
-    expect(archivo).toContain("background-color: rgba(255, 255, 255, 0.8)");
-    expect(archivo).toContain("backdrop-filter: blur(10px)");
-  });
-
-  test("las tarjetas pares alternan el color de la franja", () => {
-    expect(archivo).toContain(".buscar__card:nth-child(even) .buscar__card-cabecera");
+  test("el botón de la tarjeta es un enlace con borde azul", () => {
+    expect(archivo).toContain('class="buscar__card-boton"');
+    expect(archivo).toContain(".buscar__card-boton {");
   });
 
   test("el fondo es liso, como en el prototipo, sin manchas ni degradado animado", () => {
