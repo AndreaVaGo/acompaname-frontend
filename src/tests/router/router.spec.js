@@ -140,19 +140,19 @@ describe('guard del router', () => {
   test('cada página pone su título en la pestaña del navegador', async () => {
     await router.push('/terminos')
 
-    expect(document.title).toBe('Términos y condiciones · Acompáñame')
+    expect(document.title).toBe('Términos y condiciones · Xuntinos')
   })
 
   test('la portada solo lleva el nombre de la web como título', async () => {
     await router.push('/')
 
-    expect(document.title).toBe('Acompáñame')
+    expect(document.title).toBe('Xuntinos')
   })
 
   test('la página 404 tiene su propio título', async () => {
     await router.push('/esta-pagina-no-existe')
 
-    expect(document.title).toBe('Página no encontrada · Acompáñame')
+    expect(document.title).toBe('Página no encontrada · Xuntinos')
   })
 
   test('todas las rutas, menos la portada, tienen título', () => {
