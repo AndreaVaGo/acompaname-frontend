@@ -127,9 +127,11 @@ describe("Filtros de la búsqueda con icono", () => {
     expect(wrapper.find("#filtro-vehiculo").attributes("data-icono")).toBe("🚗");
   });
 
-  test("el texto de los botones sigue siendo solo el nombre", async () => {
+  test("el panel de casa lleva su título y su frase, sin el icono dentro del texto", async () => {
     const wrapper = await montarBuscar();
 
-    expect(wrapper.find("#filtro-tipo-domicilio").text()).toBe("A domicilio");
+    const texto = wrapper.find("#filtro-tipo-domicilio").text();
+    expect(texto).toContain("En casa");
+    expect(texto).not.toContain("🏠");
   });
 });
