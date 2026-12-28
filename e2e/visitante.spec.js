@@ -4,28 +4,14 @@ test.describe("Visitante sin sesión", () => {
   test("puede ver los cuidadores desde la portada", async ({ page }) => {
     await page.goto("/");
 
-    await page.getByRole("link", { name: "Ver personas cuidadoras disponibles" }).click();
+    await page.getByRole("link", { name: /En el hospital/ }).click();
 
-    await expect(page).toHaveURL("/buscar");
+    await expect(page).toHaveURL(/\/buscar\?tipo=hospitalario/);
     await expect(page.getByText("Personas cuidadoras disponibles")).toBeVisible();
     await expect(
       page.getByText("No se pudieron cargar las personas cuidadoras."),
     ).toHaveCount(0);
     await page.screenshot({ path: "docs/screenshots/e2e-08-visitante-buscar.png" });
-  });
-
-  test("la portada muestra la animación y se puede pausar", async ({ page }) => {
-    await page.goto("/");
-
-    await expect(
-      page.getByRole("img", { name: /Animación de 15 segundos/ }),
-    ).toBeVisible();
-
-    await page.getByRole("button", { name: "Pausar animación" }).click();
-
-    await expect(
-      page.getByRole("button", { name: "Reproducir animación" }),
-    ).toBeVisible();
   });
 
   test("las tarjetas de la portada aparecen al llegar a ellas", async ({ page }) => {

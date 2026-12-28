@@ -4,7 +4,7 @@ import { createRouter, createWebHistory } from "vue-router";
 import { readFileSync } from "node:fs";
 import LandingView from "../../../views/common/LandingView.vue";
 
-// ACOM-312: la cabecera de la portada con iconos propios, tarjetas en 3D y burbujas
+// ACOM-312: la cabecera de la portada, igual que en el prototipo
 const archivo = readFileSync("src/views/common/LandingView.vue", "utf-8");
 
 function montarPortada() {
@@ -13,37 +13,50 @@ function montarPortada() {
 }
 
 describe("LandingView cabecera", () => {
-  test("las tarjetas llevan iconos propios en vez de emojis", () => {
-    const wrapper = montarPortada();
-    const tarjetas = wrapper.findAll(".landing__opcion");
+  test("lleva la etiqueta de la beta gratuita en Asturias", () => {
+    expect(montarPortada().find(".landing__badge").text()).toBe("Beta gratuita · Asturias");
+  });
 
-    expect(tarjetas[0].find(".landing__opcion-icono svg").exists()).toBe(true);
-    expect(tarjetas[1].find(".landing__opcion-icono svg").exists()).toBe(true);
+  test("las tarjetas de la cabecera no llevan iconos ni emojis", () => {
+    const wrapper = montarPortada();
+
+    expect(wrapper.find(".landing__opciones svg").exists()).toBe(false);
     expect(wrapper.find(".landing__opciones").text()).not.toContain("🏥");
     expect(wrapper.find(".landing__opciones").text()).not.toContain("🏠");
   });
 
-  test("los iconos son decorativos", () => {
-    const iconos = montarPortada().findAll(".landing__opcion-icono svg");
+  test("la escena de la derecha es decorativa y lleva el logotipo grande", () => {
+    const escena = montarPortada().find(".landing__hero-image");
 
-    expect(iconos).toHaveLength(2);
-    expect(iconos.every((i) => i.attributes("aria-hidden") === "true")).toBe(true);
+    expect(escena.attributes("aria-hidden")).toBe("true");
+    expect(escena.find(".landing__escena-logo svg").exists()).toBe(true);
+    expect(escena.findAll("circle")).toHaveLength(2);
   });
 
-  test("las burbujas de fondo son solo adorno", () => {
-    const burbujas = montarPortada().find(".landing__burbujas");
+  test("las tres etiquetas flotantes no enseñan datos de personas reales", () => {
+    const etiquetas = montarPortada().findAll(".landing__flota");
 
-    expect(burbujas.attributes("aria-hidden")).toBe("true");
-    expect(burbujas.findAll(".landing__burbuja")).toHaveLength(3);
-    expect(burbujas.text()).toBe("");
+    expect(etiquetas).toHaveLength(3);
+    expect(etiquetas[0].text()).toBe("★ Valoraciones con estrellas");
+    expect(etiquetas[1].text()).toBe("Disponible hoy");
+    expect(etiquetas[2].text()).toBe("✓ Perfil verificado");
   });
 
-  test("la inclinación en 3D solo se activa con ratón o teclado", () => {
-    expect(archivo).toMatch(/@media \(hover: hover\) \{\s*\.landing__opcion:hover/);
-    expect(archivo).toContain("rotateX(7deg)");
+  test("ya no están las burbujas, la animación de pasos ni la tarjeta de solo mirar", () => {
+    const wrapper = montarPortada();
+
+    expect(wrapper.find(".landing__burbujas").exists()).toBe(false);
+    expect(wrapper.find(".landing__link").exists()).toBe(false);
+    expect(wrapper.find('[role="img"]').exists()).toBe(false);
   });
 
-  test("con reducir movimiento las burbujas y las tarjetas se quedan quietas", () => {
-    expect(archivo).toMatch(/prefers-reduced-motion: reduce\) \{[\s\S]*\.landing__burbuja \{\s*animation: none/);
+  test("en móviles pequeños la escena se esconde", () => {
+    expect(archivo).toMatch(/@media \(max-width: 640px\) \{\s*\.landing__hero-image \{\s*display: none/);
+  });
+
+  test("con reducir movimiento las etiquetas no flotan", () => {
+    const bloque = archivo.slice(archivo.indexOf("@media (prefers-reduced-motion: reduce)"));
+
+    expect(bloque).toContain(".landing__flota");
   });
 });
