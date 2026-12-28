@@ -41,7 +41,7 @@ async function enviarSugerencia() {
     <div class="sugerencia__wrapper">
       <h1>Enviar una sugerencia</h1>
       <p class="sugerencia__subtitle">
-        Cuéntanos qué cambiarías o qué te gustaría encontrar en Acompáñame.
+        Cuéntanos qué cambiarías o qué te gustaría encontrar en Xuntinos.
       </p>
 
       <div class="sugerencia__box tarjeta-cristal">

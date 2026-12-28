@@ -108,7 +108,7 @@ onBeforeUnmount(() => {
       ref="raiz"
       class="animacion"
       role="img"
-      aria-label="Animación de 15 segundos. Una familia busca a una persona cuidadora, rellena una solicitud con las tareas que necesita y la persona cuidadora la acepta. Termina con el nombre Acompáñame."
+      aria-label="Animación de 15 segundos. Una familia busca a una persona cuidadora, rellena una solicitud con las tareas que necesita y la persona cuidadora la acepta. Termina con el nombre Xuntinos."
     >
       <!-- Escena A: siluetas de personas adultas y mayores -->
       <span class="animacion__suelo" :style="{ opacity: e.suelo }"></span>
@@ -151,7 +151,7 @@ onBeforeUnmount(() => {
           <span class="animacion__muesca"></span>
           <div class="animacion__cabeza-app">
             <span class="animacion__logo"><LogoX /></span>
-            Acompáñame
+            Xuntinos
           </div>
 
           <!-- Pantalla 1: buscador con filtro por grupo -->
@@ -253,7 +253,7 @@ onBeforeUnmount(() => {
         <div class="animacion__marca" :style="{ transform: `scale(${e.marcaEscala})` }">
           <LogoX />
         </div>
-        <p class="animacion__nombre" :style="{ transform: `translateY(${e.nombreY}cqw)` }">Acompáñame</p>
+        <p class="animacion__nombre" :style="{ transform: `translateY(${e.nombreY}cqw)` }">Xuntinos</p>
         <p class="animacion__lema" :style="{ opacity: e.lema }">Cuidado y acompañamiento, cerca de ti.</p>
       </div>
     </div>

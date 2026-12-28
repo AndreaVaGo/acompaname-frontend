@@ -10,7 +10,7 @@ import LogoX from "./LogoX.vue";
         <span class="footer__logo-icon">
           <LogoX />
         </span>
-        <span class="footer__logo-text">Acompáñame</span>
+        <span class="footer__logo-text">Xuntinos</span>
       </div>
 
       <nav class="footer__enlaces">
@@ -27,7 +27,7 @@ import LogoX from "./LogoX.vue";
 
       <div class="footer__derecha">
         <p class="footer__text">
-          © 2026 Acompáñame ·
+          © 2026 Xuntinos ·
           <span data-testid="footer-autoria">Diseñada y desarrollada por Andrea Vallina González</span>
         </p>
       </div>

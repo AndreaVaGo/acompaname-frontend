@@ -504,7 +504,7 @@ describe("SolicitarServicioView", () => {
     expect(wrapper.text().toLowerCase()).not.toContain("paciente");
     expect(wrapper.text()).toContain("Nombre de pila de la persona cuidada");
     expect(wrapper.text()).toContain("Edad de la persona cuidada");
-    expect(wrapper.text()).toContain("Acepto que Acompáñame trate los datos de la persona cuidada");
+    expect(wrapper.text()).toContain("Acepto que Xuntinos trate los datos de la persona cuidada");
   });
 
   test("pide solo datos mínimos: nombre de pila, ayuda imprescindible y sin diagnósticos", async () => {

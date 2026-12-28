@@ -11,7 +11,7 @@ const titular = "Andrea Vallina González";
     <p class="legal__fecha">Última actualización: diciembre de 2026</p>
 
     <p class="legal__aviso">
-      Acompáñame es un proyecto personal en fase beta pública y gratuita, sin
+      Xuntinos es un proyecto personal en fase beta pública y gratuita, sin
       publicidad. Esta política explica cómo tratamos tus datos, conforme al
       Reglamento General de Protección de Datos (RGPD) y a la Ley Orgánica
       3/2018 (LOPDGDD).
@@ -24,7 +24,7 @@ const titular = "Andrea Vallina González";
         <EnlaceContacto />
       </p>
       <p>
-        Acompáñame actúa como intermediaria. La persona cuidadora que recibe una
+        Xuntinos actúa como intermediaria. La persona cuidadora que recibe una
         solicitud usa sus datos para prestar ese servicio y se compromete, en
         los términos de uso, a usarlos solo para eso, a mantenerlos en secreto
         y a no conservarlos cuando el servicio termine.
@@ -85,7 +85,7 @@ const titular = "Andrea Vallina González";
         </li>
       </ul>
       <p>
-        Acompáñame es solo para personas mayores de 18 años: no recogemos datos
+        Xuntinos es solo para personas mayores de 18 años: no recogemos datos
         de menores como usuarios.
       </p>
       <p>
@@ -124,7 +124,7 @@ const titular = "Andrea Vallina González";
           y la persona cuidadora de esa solicitud.
         </li>
         <li>
-          El equipo administrador de Acompáñame puede revisar las
+          El equipo administrador de Xuntinos puede revisar las
           <strong>verificaciones</strong> y leer las <strong>sugerencias</strong>.
         </li>
         <li>
@@ -200,7 +200,7 @@ const titular = "Andrea Vallina González";
     <section>
       <h2>6. Pagos</h2>
       <p>
-        En la beta no hay pagos: Acompáñame es gratuita y no recoge datos
+        En la beta no hay pagos: Xuntinos es gratuita y no recoge datos
         bancarios ni de tarjetas.
       </p>
       <p>

@@ -66,8 +66,8 @@ describe("TerminosView", () => {
     expect(wrapper.text()).not.toContain("incluye su desplazamiento");
   });
 
-  // ACOM-269: Acompáñame es intermediaria y lo dice sin dudas
-  test("dice que Acompáñame es intermediaria y no la empleadora ni quien presta el cuidado", () => {
+  // ACOM-269: Xuntinos es intermediaria y lo dice sin dudas
+  test("dice que Xuntinos es intermediaria y no la empleadora ni quien presta el cuidado", () => {
     const wrapper = montarVista();
 
     expect(wrapper.text()).toContain("actúa únicamente como intermediaria");
