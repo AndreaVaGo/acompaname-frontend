@@ -11,7 +11,7 @@ describe("PWA", () => {
   const manifiesto = JSON.parse(leer("public/manifest.webmanifest"));
 
   test("el manifiesto tiene nombre, inicio y modo de app", () => {
-    expect(manifiesto.name).toBe("Acompáñame");
+    expect(manifiesto.name).toBe("Xuntinos");
     expect(manifiesto.start_url).toBe("/");
     expect(manifiesto.display).toBe("standalone");
     expect(manifiesto.lang).toBe("es");
