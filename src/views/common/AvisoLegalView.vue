@@ -16,7 +16,7 @@ const titular = "Andrea Vallina González";
         Por transparencia, y en línea con el artículo 10 de la Ley 34/2002, de
         Servicios de la Sociedad de la Información y de Comercio Electrónico
         (LSSI-CE), se informa de que este sitio web,
-        <strong>Acompáñame</strong>, es un proyecto personal de {{ titular }}.
+        <strong>Xuntinos</strong>, es un proyecto personal de {{ titular }}.
         No desarrolla ninguna actividad económica: es gratuito, no incluye
         publicidad y no se cobra por su uso. Nació como proyecto final del
         bootcamp de desarrollo web full stack de Factoría F5 Asturias y se
@@ -30,14 +30,14 @@ const titular = "Andrea Vallina González";
     <section>
       <h2>2. Finalidad del sitio</h2>
       <p>
-        Acompáñame es una aplicación web que conecta a familias con personas
+        Xuntinos es una aplicación web que conecta a familias con personas
         cuidadoras para el cuidado y el acompañamiento de personas adultas,
         mayores, enfermas o dependientes. Se ofrece como beta pública y
         gratuita: no se cobra por su uso, no hay pagos dentro de la aplicación
         y puede cambiar o tener errores mientras se mejora.
       </p>
       <p>
-        Acompáñame actúa solo como intermediaria entre familias y personas
+        Xuntinos actúa solo como intermediaria entre familias y personas
         cuidadoras, que son profesionales independientes: no es la empleadora
         de ninguna de ellas ni presta los cuidados.
       </p>
@@ -52,7 +52,7 @@ const titular = "Andrea Vallina González";
         puedan dañar a terceros o al funcionamiento de la aplicación.
       </p>
       <p>
-        El uso de Acompáñame está reservado a personas mayores de 18 años.
+        El uso de Xuntinos está reservado a personas mayores de 18 años.
       </p>
     </section>
 
