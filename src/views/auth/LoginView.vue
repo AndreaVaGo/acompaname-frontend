@@ -119,7 +119,7 @@ async function handleSubmit() {
 </script>
 
 <template>
-  <PantallaConFoto>
+  <PantallaConFoto modo="login">
     <div class="login">
       <div class="login__wrapper">
         <h1>Iniciar sesión</h1>
