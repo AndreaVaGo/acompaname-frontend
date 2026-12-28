@@ -261,10 +261,10 @@ onBeforeUnmount(() => {
 
 .chat__mensaje--mio {
   align-self: flex-end;
-  background: linear-gradient(135deg, var(--color-accent-bg), rgba(242, 137, 107, 0.28));
+  background: linear-gradient(135deg, var(--color-accent-bg), rgba(227, 169, 47, 0.28));
   border-color: var(--color-accent);
   border-radius: 16px 16px 4px 16px;
-  box-shadow: 0 2px 6px rgba(242, 137, 107, 0.2);
+  box-shadow: 0 2px 6px rgba(227, 169, 47, 0.2);
 }
 
 .chat__autor {
