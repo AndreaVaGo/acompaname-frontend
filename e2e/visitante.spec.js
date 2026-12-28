@@ -62,7 +62,7 @@ test.describe("Visitante sin sesión", () => {
   test("cada página tiene su título en la pestaña", async ({ page }) => {
     await page.goto("/privacidad");
 
-    await expect(page).toHaveTitle("Política de privacidad · Acompáñame");
+    await expect(page).toHaveTitle("Política de privacidad · Xuntinos");
   });
 
   test("robots.txt y sitemap.xml se pueden consultar", async ({ request }) => {
