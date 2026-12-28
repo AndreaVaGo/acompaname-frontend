@@ -34,6 +34,11 @@ const serviciosBuscados = ref([]);
 // Código del grupo de edad elegido ("" = cualquier edad)
 const grupoBuscado = ref("");
 const soloDisponibles = ref(false);
+
+// Los dos paneles grandes de arriba: pulsar el que ya está elegido vuelve a "todos"
+function elegirTipo(tipo) {
+  tipoBuscado.value = tipoBuscado.value === tipo ? "todos" : tipo;
+}
 const soloVehiculo = ref(false);
 const valoracionMinima = ref(0);
 const fechaDesde = ref("");
@@ -290,6 +295,52 @@ const cuidadoresMostrados = computed(() => {
       </p>
     </header>
 
+    <div class="buscar__paneles" role="group" aria-labelledby="buscar-paneles-titulo">
+      <p id="buscar-paneles-titulo" class="buscar__paneles-titulo">
+        ¿Dónde necesitas el acompañamiento?
+      </p>
+      <div class="buscar__paneles-fila">
+        <button
+          id="filtro-tipo-hospitalario"
+          type="button"
+          :data-icono="buscarModalidad('hospitalario').icono"
+          class="buscar__panel"
+          :class="{ 'buscar__panel--activo': tipoBuscado === 'hospitalario' }"
+          :aria-pressed="tipoBuscado === 'hospitalario'"
+          @click="elegirTipo('hospitalario')"
+        >
+          <span class="buscar__panel-titulo">En el hospital</span>
+          <span class="buscar__panel-texto">
+            Alguien que haga compañía en la planta, mientras la familia descansa o trabaja.
+          </span>
+        </button>
+        <button
+          id="filtro-tipo-domicilio"
+          type="button"
+          :data-icono="buscarModalidad('domicilio').icono"
+          class="buscar__panel"
+          :class="{ 'buscar__panel--activo': tipoBuscado === 'domicilio' }"
+          :aria-pressed="tipoBuscado === 'domicilio'"
+          @click="elegirTipo('domicilio')"
+        >
+          <span class="buscar__panel-titulo">En casa</span>
+          <span class="buscar__panel-texto">
+            Ratos en el domicilio: compañía, paseos y ayuda cerca, por horas o por días.
+          </span>
+        </button>
+      </div>
+      <button
+        id="filtro-tipo-todos"
+        type="button"
+        class="buscar__filter-btn buscar__paneles-todos"
+        :class="{ 'buscar__filter-btn--active': tipoBuscado === 'todos' }"
+        :aria-pressed="tipoBuscado === 'todos'"
+        @click="tipoBuscado = 'todos'"
+      >
+        Ver todos los tipos
+      </button>
+    </div>
+
     <div class="buscar__search">
       <input
         type="text"
@@ -395,42 +446,6 @@ const cuidadoresMostrados = computed(() => {
           </div>
         </div>
         <p role="alert" v-if="errorFechas" class="buscar__error">{{ errorFechas }}</p>
-      </div>
-
-      <div class="buscar__filter-group">
-        <label>Tipo de cuidado</label>
-        <div class="buscar__filter-options">
-          <button
-            id="filtro-tipo-todos"
-            class="buscar__filter-btn"
-            :class="{ 'buscar__filter-btn--active': tipoBuscado === 'todos' }"
-            @click="tipoBuscado = 'todos'"
-          >
-            Todos
-          </button>
-          <button
-            id="filtro-tipo-hospitalario"
-            :data-icono="buscarModalidad('hospitalario').icono"
-            class="buscar__filter-btn"
-            :class="{
-              'buscar__filter-btn--active': tipoBuscado === 'hospitalario',
-            }"
-            @click="tipoBuscado = 'hospitalario'"
-          >
-            Hospitalario
-          </button>
-          <button
-            id="filtro-tipo-domicilio"
-            :data-icono="buscarModalidad('domicilio').icono"
-            class="buscar__filter-btn"
-            :class="{
-              'buscar__filter-btn--active': tipoBuscado === 'domicilio',
-            }"
-            @click="tipoBuscado = 'domicilio'"
-          >
-            A domicilio
-          </button>
-        </div>
       </div>
 
       <div class="buscar__filter-group">
@@ -774,6 +789,105 @@ const cuidadoresMostrados = computed(() => {
   & p {
     color: var(--color-text-muted);
     margin-bottom: 24px;
+  }
+}
+
+/* Los dos paneles grandes: dónde se necesita el acompañamiento */
+.buscar__paneles {
+  margin-bottom: 20px;
+}
+
+.buscar__paneles-titulo {
+  margin: 0 0 10px;
+  font-weight: bold;
+}
+
+.buscar__paneles-fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.buscar__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 120px;
+  padding: 18px 20px;
+  text-align: left;
+  font-family: inherit;
+  color: var(--color-text);
+  background-color: var(--color-white);
+  border: 2px solid var(--color-border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition:
+    transform var(--dur-med) var(--ease-out),
+    box-shadow var(--dur-med) var(--ease-out),
+    border-color var(--dur-med) var(--ease-out);
+}
+
+/* El icono va encima del título; el texto del panel sigue siendo solo título y frase */
+.buscar__panel[data-icono]::before {
+  content: attr(data-icono);
+  content: attr(data-icono) / "";
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.buscar__panel-titulo {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.buscar__panel-texto {
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+@media (hover: hover) {
+  .buscar__panel:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-accent-dark);
+    box-shadow: var(--shadow-card-hover);
+  }
+}
+
+/* El panel elegido se llena de azul y el texto pasa a blanco */
+.buscar__panel--activo {
+  background-color: var(--color-accent-dark);
+  border-color: var(--color-accent-dark);
+  color: var(--color-white);
+}
+
+.buscar__panel--activo .buscar__panel-texto {
+  color: var(--color-white);
+}
+
+.buscar__paneles-todos {
+  margin-top: 10px;
+}
+
+@media (max-width: 640px) {
+  .buscar__paneles-fila {
+    grid-template-columns: 1fr;
+  }
+
+  .buscar__panel {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buscar__panel {
+    transition: none;
+  }
+
+  .buscar__panel:hover {
+    transform: none;
   }
 }
 
