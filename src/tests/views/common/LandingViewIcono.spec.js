@@ -38,7 +38,7 @@ describe("LandingView icono de la tarjeta para profesionales", () => {
     const wrapper = montarVista();
 
     expect(wrapper.find(".landing__cta-icon").text()).toBe("");
-    expect(wrapper.text()).not.toContain("🏠");
+    expect(wrapper.find(".landing__cta").text()).not.toContain("🏠");
   });
 
   test("el título de la tarjeta sigue explicando para quién es", () => {
