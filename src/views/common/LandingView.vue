@@ -144,6 +144,16 @@ const botones = computed(() => {
 
     <CintaDeCuidados />
 
+    <!-- El nombre explicado: las dos figuras del logo entran desde los lados y se juntan al verlo -->
+    <AparecerAlVer class="landing__juntos">
+      <div class="landing__juntos-logo" aria-hidden="true">
+        <LogoX completo />
+      </div>
+      <p class="landing__juntos-texto">
+        <strong>Xuntinos</strong> significa «juntitos» en asturiano. Porque cuidar no se hace solo.
+      </p>
+    </AparecerAlVer>
+
     <!-- En pantallas grandes este bloque es más alto que la ventana: dentro, la sección se queda fija -->
     <div
       ref="bloquePasos"
@@ -547,6 +557,84 @@ const botones = computed(() => {
   width: 500px;
 }
 
+/* Franja azul con el nombre y el logo que se junta */
+.landing__juntos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 24px 40px;
+  padding: 36px 60px;
+  background-color: var(--color-accent-dark);
+  color: var(--color-white);
+}
+
+.landing__juntos-logo {
+  --logo-hueco: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background-color: var(--color-white);
+}
+
+.landing__juntos-logo :deep(svg) {
+  width: 104px;
+  height: 104px;
+}
+
+.landing__juntos-texto {
+  margin: 0;
+  max-width: 560px;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1.3;
+}
+
+.landing__juntos-texto strong {
+  font-weight: bold;
+}
+
+/* Las figuras azules llegan por la izquierda y las ocres por la derecha. Solo se anima transform y opacity */
+.landing__juntos.aparecer--visible .landing__juntos-logo :deep(circle:nth-of-type(1)),
+.landing__juntos.aparecer--visible .landing__juntos-logo :deep(path:nth-of-type(2)),
+.landing__juntos.aparecer--visible .landing__juntos-logo :deep(path:nth-of-type(3)) {
+  transform-box: fill-box;
+  animation: juntarse-desde-la-izquierda 1.1s cubic-bezier(0.22, 0.8, 0.3, 1) 0.4s both;
+}
+
+.landing__juntos.aparecer--visible .landing__juntos-logo :deep(circle:nth-of-type(2)),
+.landing__juntos.aparecer--visible .landing__juntos-logo :deep(path:nth-of-type(1)),
+.landing__juntos.aparecer--visible .landing__juntos-logo :deep(path:nth-of-type(4)) {
+  transform-box: fill-box;
+  animation: juntarse-desde-la-derecha 1.1s cubic-bezier(0.22, 0.8, 0.3, 1) 0.4s both;
+}
+
+@keyframes juntarse-desde-la-izquierda {
+  from {
+    transform: translateX(-110px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes juntarse-desde-la-derecha {
+  from {
+    transform: translateX(110px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
 .landing__divider {
   border: none;
   border-top: 1px solid var(--color-secondary-bg);
@@ -893,6 +981,8 @@ const botones = computed(() => {
 
 /* Quien prefiere menos movimiento no ve ni el latido ni los efectos al pasar el ratón */
 @media (prefers-reduced-motion: reduce) {
+  .landing__juntos.aparecer--visible .landing__juntos-logo :deep(circle),
+  .landing__juntos.aparecer--visible .landing__juntos-logo :deep(path),
   .landing__hero-content > *,
   .landing__hero-image,
   .landing__palabra,
@@ -922,7 +1012,33 @@ const botones = computed(() => {
   }
 }
 
+/* En ventanas medianas la animación pasa debajo del texto, para que la tarjeta "¿Solo quieres mirar?" no se aplaste */
+@media (min-width: 769px) and (max-width: 1100px) {
+  .landing__hero {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .landing__hero-content {
+    flex: 1 1 100%;
+    max-width: 700px;
+  }
+
+  .landing__hero-image {
+    max-width: 100%;
+  }
+}
+
 @media (max-width: 768px) {
+  .landing__juntos {
+    padding: 28px 20px;
+  }
+
+  .landing__juntos-texto {
+    font-size: 1.5rem;
+    text-align: center;
+  }
+
   .landing__hero {
     flex-direction: column;
     align-items: stretch;
