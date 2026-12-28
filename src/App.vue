@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { RouterView, useRouter } from 'vue-router'
 import NavBar from './components/NavBar.vue'
 import AppFooter from './components/AppFooter.vue'
+import AvisoDemostracion from './components/AvisoDemostracion.vue'
 
 // El pie no se pinta hasta que la primera pantalla está lista (las pantallas se cargan bajo demanda).
 // Si se pintara antes, aparecería en mitad de la ventana y saltaría hacia abajo al llegar el contenido
@@ -26,5 +27,7 @@ router.isReady().then(() => {
     </RouterView>
   </main>
   <AppFooter v-if="primeraPantallaLista" />
+  <!-- Solo se ve en las cuentas de demostración -->
+  <AvisoDemostracion />
 </template>
 

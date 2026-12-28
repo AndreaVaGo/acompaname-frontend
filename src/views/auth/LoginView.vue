@@ -9,6 +9,7 @@ import PantallaConFoto from "@/components/PantallaConFoto.vue";
 import CaptchaTurnstile from "@/components/CaptchaTurnstile.vue";
 import CodigoDosPasos from "@/components/CodigoDosPasos.vue";
 import { captchaActivo } from "@/utils/captcha";
+import { demoActiva, TIPOS_DEMO } from "@/utils/demo";
 
 const email = ref("");
 const password = ref("");
@@ -20,14 +21,17 @@ const captchaRef = ref(null);
 // Si la cuenta tiene el segundo paso activado, aquí se guarda el desafío que da el servidor
 // y se enseña la pantalla del código en vez del formulario
 const desafio = ref("");
+// Demostración: los botones solo se enseñan si la web está configurada con la demo activa
+const conDemo = demoActiva();
+const entrandoEnDemo = ref(false);
 
 const authRepository = new AuthRepository();
 const authStore = useAuthStore();
 const router = useRouter();
 
 // Guarda la sesión y lleva a la persona a su pantalla
-function terminarLogin(data) {
-  authStore.login(data.id, data.username, data.token, data.roles);
+function terminarLogin(data, cuentaDemo = false) {
+  authStore.login(data.id, data.username, data.token, data.roles, cuentaDemo);
   // El administrador entra directamente en su panel
   if (data.roles === "ADMIN") {
     router.push("/admin");
@@ -50,6 +54,25 @@ async function verificarCodigo(codigo) {
     } else {
       error.value = mensajeDeError(err, "No se pudo comprobar el código.");
     }
+  }
+}
+
+// Entra a la demostración como familia o como persona cuidadora, sin escribir ninguna contraseña
+async function entrarEnDemo(tipo) {
+  error.value = "";
+  entrandoEnDemo.value = true;
+  try {
+    const data = await authRepository.iniciarSesionDemo(tipo);
+    terminarLogin(data, true);
+  } catch (err) {
+    // 404: la demostración está apagada en el servidor
+    if (err.status === 404) {
+      error.value = "La demostración no está disponible ahora mismo.";
+    } else {
+      error.value = mensajeDeError(err, "No se pudo entrar a la demostración.");
+    }
+  } finally {
+    entrandoEnDemo.value = false;
   }
 }
 
@@ -168,6 +191,39 @@ async function handleSubmit() {
           </form>
           </Transition>
         </div>
+
+        <section
+          v-if="conDemo && !desafio"
+          class="login__demo tarjeta-cristal"
+          aria-labelledby="login-demo-titulo"
+          data-testid="login-demo"
+        >
+          <h2 id="login-demo-titulo" class="login__demo-titulo">¿Solo quieres echar un vistazo?</h2>
+          <p class="login__demo-texto">
+            Entra con una cuenta de demostración, sin registrarte. Es una cuenta compartida que se
+            reinicia cada noche: no escribas datos personales reales.
+          </p>
+          <div class="login__demo-botones">
+            <button
+              type="button"
+              class="btn btn--secondary"
+              data-testid="demo-familia"
+              :disabled="entrandoEnDemo"
+              @click="entrarEnDemo(TIPOS_DEMO.FAMILIA)"
+            >
+              Probar como familia
+            </button>
+            <button
+              type="button"
+              class="btn btn--secondary"
+              data-testid="demo-cuidador"
+              :disabled="entrandoEnDemo"
+              @click="entrarEnDemo(TIPOS_DEMO.CUIDADOR)"
+            >
+              Probar como persona cuidadora
+            </button>
+          </div>
+        </section>
 
         <p class="login__switch">
           ¿Todavía no tienes cuenta?
@@ -305,6 +361,42 @@ async function handleSubmit() {
   .login__olvide a:hover {
     text-decoration: underline;
   }
+}
+
+.login__demo {
+  margin-top: 20px;
+  padding: 20px 24px;
+  text-align: center;
+}
+
+.login__demo:hover {
+  transform: none;
+  box-shadow: var(--shadow-card);
+}
+
+.login__demo::after {
+  display: none;
+}
+
+.login__demo-titulo {
+  font-size: 1.1rem;
+  margin: 0 0 6px;
+}
+
+.login__demo-texto {
+  font-size: 0.9rem;
+  margin: 0 0 14px;
+}
+
+.login__demo-botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.login__demo-botones .btn {
+  flex: 1 1 200px;
 }
 
 .login__switch {
