@@ -32,6 +32,16 @@ describe("LandingView parte de abajo", () => {
     expect([...orden].sort((a, b) => a - b)).toEqual(orden);
   });
 
+  test("«Así de sencillo» y «Tú eliges con calma» aparecen con un fundido al bajar; el resto no se anima así", () => {
+    const wrapper = montar();
+
+    expect(wrapper.find(".landing__steps .aparecer").exists()).toBe(true);
+    expect(wrapper.find(".landing__calma .aparecer").exists()).toBe(true);
+    expect(wrapper.find(".landing__steps .aparecer h2").text()).toBe("Así de sencillo");
+    expect(wrapper.find(".landing__hero .aparecer").exists()).toBe(false);
+    expect(wrapper.find(".landing__juntos .aparecer").exists()).toBe(false);
+  });
+
   test("ya no hay cinta, divisor ni franja con el logo que se junta", () => {
     const wrapper = montar();
 
