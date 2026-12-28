@@ -118,12 +118,12 @@ describe("Filtros de la búsqueda con icono", () => {
     vi.restoreAllMocks();
   });
 
-  test("los botones de tipo, disponibilidad y vehículo llevan su icono delante", async () => {
+  test("el botón de vehículo lleva su icono delante y los paneles de tipo ya no llevan icono", async () => {
     const wrapper = await montarBuscar();
 
-    expect(wrapper.find("#filtro-tipo-hospitalario").attributes("data-icono")).toBe("🏥");
-    expect(wrapper.find("#filtro-tipo-domicilio").attributes("data-icono")).toBe("🏠");
-    expect(wrapper.find("#filtro-disponible").attributes("data-icono")).toBe("🟢");
+    expect(wrapper.find("#filtro-tipo-hospitalario").attributes("data-icono")).toBeUndefined();
+    expect(wrapper.find("#filtro-tipo-domicilio").attributes("data-icono")).toBeUndefined();
+    expect(wrapper.find("#filtro-disponible").attributes("data-icono")).toBeUndefined();
     expect(wrapper.find("#filtro-vehiculo").attributes("data-icono")).toBe("🚗");
   });
 

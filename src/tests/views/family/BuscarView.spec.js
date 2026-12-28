@@ -129,11 +129,11 @@ describe("BuscarView", () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
 
     await wrapper.find("#filtro-ciudad").setValue("Oviedo");
-    await wrapper.find(".buscar__input").setValue("Enfermería");
+    await wrapper.find("#filtro-nombre").setValue("Enfermería");
 
     expect(wrapper.text()).not.toContain("Pepe");
     expect(wrapper.text()).not.toContain("Ana");
-    expect(wrapper.text()).toContain("0 personas cuidadoras");
+    expect(wrapper.text()).toContain("0 personas disponibles");
   });
 
   test("el filtro Disponible ahora solo deja los cuidadores disponibles", async () => {
@@ -162,7 +162,7 @@ describe("BuscarView", () => {
     expect(wrapper.text()).not.toContain("Ana");
   });
 
-  test("volver a Cualquier disponibilidad vuelve a mostrar a todos", async () => {
+  test("pulsar otra vez Solo disponibles hoy vuelve a mostrar a todos", async () => {
     const wrapper = mount(BuscarView, {
       global: { plugins: [router] },
     });
@@ -170,7 +170,7 @@ describe("BuscarView", () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
 
     await wrapper.find("#filtro-disponible").trigger("click");
-    await wrapper.find("#filtro-cualquier-disponibilidad").trigger("click");
+    await wrapper.find("#filtro-disponible").trigger("click");
 
     expect(wrapper.text()).toContain("Pepe");
     expect(wrapper.text()).toContain("Ana");
@@ -326,7 +326,7 @@ describe("BuscarView", () => {
     expect(wrapper.text()).not.toContain("Pepe");
   });
 
-  test("volver a Todos en tipo de cuidado vuelve a mostrar a todos", async () => {
+  test("pulsar otra vez el mismo panel vuelve a mostrar todos los tipos", async () => {
     const wrapper = mount(BuscarView, {
       global: { plugins: [router] },
     });
@@ -334,14 +334,12 @@ describe("BuscarView", () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
 
     await wrapper.find("#filtro-tipo-domicilio").trigger("click");
-    await wrapper.find("#filtro-tipo-todos").trigger("click");
+    await wrapper.find("#filtro-tipo-domicilio").trigger("click");
 
     expect(wrapper.text()).toContain("Pepe");
     expect(wrapper.text()).toContain("Ana");
     expect(wrapper.text()).toContain("Luis");
-    expect(wrapper.find("#filtro-tipo-todos").classes()).toContain(
-      "buscar__filter-btn--active",
-    );
+    expect(wrapper.find("#filtro-tipo-domicilio").attributes("aria-pressed")).toBe("false");
   });
 
   test("muestra los servicios del cuidador en la tarjeta", async () => {
@@ -486,7 +484,7 @@ describe("BuscarView", () => {
     await wrapper.find("#filtro-servicio-movimiento").setValue(true);
 
     expect(wrapper.text()).not.toContain("Ana");
-    expect(wrapper.text()).toContain("0 personas cuidadoras");
+    expect(wrapper.text()).toContain("0 personas disponibles");
   });
 
   test("sin fechas no se consulta qué cuidadores están ocupados", async () => {
@@ -701,7 +699,7 @@ describe("BuscarView", () => {
 
     expect(wrapper.text()).toContain("Ana");
     expect(wrapper.text()).not.toContain("Pepe");
-    expect(wrapper.text()).toContain("1 persona cuidadora para ti");
+    expect(wrapper.text()).toContain("1 persona disponible");
   });
 
   test("filtrar por personas mayores deja solo a quien cuida mayores", async () => {
@@ -756,7 +754,7 @@ describe("BuscarView", () => {
       .find('input[name="filtro-grupo"][value="DISCAPACIDAD_DEPENDENCIA"]')
       .setValue(true);
 
-    expect(wrapper.text()).toContain("0 personas cuidadoras para ti");
+    expect(wrapper.text()).toContain("0 personas disponibles");
   });
 
   test("cada tarjeta enseña los grupos de edad a los que cuida la persona", async () => {
