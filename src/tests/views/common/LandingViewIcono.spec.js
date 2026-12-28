@@ -2,50 +2,29 @@ import { describe, test, expect } from "vitest";
 import { mount } from "@vue/test-utils";
 import { createRouter, createWebHistory } from "vue-router";
 import LandingView from "../../../views/common/LandingView.vue";
+import fuente from "../../../views/common/LandingView.vue?raw";
 
-// Monta la página de inicio con un router vacío, porque solo hace falta para los enlaces
-function montarVista() {
-  const router = createRouter({
-    history: createWebHistory(),
-    routes: [],
-  });
-
-  return mount(LandingView, {
-    global: {
-      plugins: [router],
-    },
-  });
+function montar() {
+  const router = createRouter({ history: createWebHistory(), routes: [] });
+  return mount(LandingView, { global: { plugins: [router] } });
 }
 
-describe("LandingView icono de la tarjeta para profesionales", () => {
-  test("la tarjeta lleva el icono de la marca, que es decorativo", () => {
-    const wrapper = montarVista();
+// El logotipo de las dos personas con el corazón aparece grande en la escena de la cabecera
+describe("LandingView · logotipo de la cabecera", () => {
+  test("el logotipo es decorativo y tiene las dos figuras y los cuatro trazos", () => {
+    const logo = montar().find(".landing__escena-logo svg");
 
-    const icono = wrapper.find(".landing__cta-icon svg");
-    expect(icono.exists()).toBe(true);
-    expect(icono.attributes("aria-hidden")).toBe("true");
+    expect(logo.exists()).toBe(true);
+    expect(logo.attributes("aria-hidden")).toBe("true");
+    expect(logo.findAll("circle")).toHaveLength(2);
+    expect(logo.findAll("path")).toHaveLength(4);
   });
 
-  test("el icono es el logo de las dos personas con el corazón que usa la animación", () => {
-    const wrapper = montarVista();
-
-    // El logo se dibuja con dos cabezas y dos cuerpos
-    expect(wrapper.findAll(".landing__cta-icon svg circle")).toHaveLength(2);
-    expect(wrapper.findAll(".landing__cta-icon svg path")).toHaveLength(2);
+  test("ya no se usa el emoji de la casa en ningún sitio de la portada", () => {
+    expect(montar().text()).not.toContain("🏠");
   });
 
-  test("ya no se usa el emoji de la casa", () => {
-    const wrapper = montarVista();
-
-    expect(wrapper.find(".landing__cta-icon").text()).toBe("");
-    expect(wrapper.find(".landing__cta").text()).not.toContain("🏠");
-  });
-
-  test("el título de la tarjeta sigue explicando para quién es", () => {
-    const wrapper = montarVista();
-
-    expect(wrapper.find(".landing__cta h2").text()).toBe(
-      "¿Eres persona cuidadora profesional?",
-    );
+  test("el título de la banda profesional sigue explicando para quién es", () => {
+    expect(montar().find(".landing__cta h2").text()).toBe("¿Eres persona cuidadora profesional?");
   });
 });
