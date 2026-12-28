@@ -214,7 +214,7 @@ function irAMiPerfil() {
       <span class="navbar__logo-icon">
         <LogoX />
       </span>
-      <span>Acompáñame</span>
+      <span>Xuntinos</span>
     </RouterLink>
 
     <div class="navbar__links" v-if="authStore.estaAutenticado">
