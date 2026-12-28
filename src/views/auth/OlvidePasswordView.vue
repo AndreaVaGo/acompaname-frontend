@@ -144,7 +144,7 @@ async function handleSubmit() {
   gap: 16px;
   padding: 24px 32px;
   background:
-    radial-gradient(circle at 10% 20%, rgba(242, 137, 107, 0.35), transparent 60%),
+    radial-gradient(circle at 10% 20%, rgba(227, 169, 47, 0.35), transparent 60%),
     radial-gradient(circle at 90% 80%, rgba(46, 125, 91, 0.25), transparent 60%),
     var(--color-accent-bg);
 }
