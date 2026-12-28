@@ -155,10 +155,10 @@ describe("PrivacidadView", () => {
   });
 
   // ACOM-269
-  test("dice que Acompáñame es intermediaria y que la persona cuidadora usa los datos solo para el servicio", () => {
+  test("dice que Xuntinos es intermediaria y que la persona cuidadora usa los datos solo para el servicio", () => {
     const wrapper = montarVista();
 
-    expect(wrapper.text()).toContain("Acompáñame actúa como intermediaria");
+    expect(wrapper.text()).toContain("Xuntinos actúa como intermediaria");
     expect(wrapper.text()).toContain("a usarlos solo para eso");
   });
 
@@ -176,7 +176,7 @@ describe("PrivacidadView", () => {
     const wrapper = montarVista();
 
     expect(wrapper.text()).toContain("los ven solo la familia y la persona cuidadora de esa solicitud");
-    expect(wrapper.text()).toContain("El equipo administrador de Acompáñame puede revisar");
+    expect(wrapper.text()).toContain("El equipo administrador de Xuntinos puede revisar");
   });
 
   test("dice que en la beta no hay pagos ni datos bancarios", () => {
