@@ -380,7 +380,81 @@ describe("PerfilCuidadorView", () => {
     expect(wrapper.find(".perfil__valoracion-boton").exists()).toBe(false);
   });
 
-  test("las valoraciones no se piden hasta pulsar el enlace", async () => {
+  test("la cabecera tiene el nombre, la ciudad con la valoración y las etiquetas", async () => {
+    vi.spyOn(CuidadorRepository.prototype, "getById").mockResolvedValue({
+      ...cuidadorConValoraciones(),
+      ciudad: "Gijón",
+    });
+    vi.spyOn(ValoracionRepository.prototype, "getPorCuidador").mockResolvedValue([]);
+
+    const wrapper = await montarVista("FAMILIA");
+
+    expect(wrapper.find(".perfil__cabecera h1").text()).toBe("Pepe");
+    expect(wrapper.find(".perfil__valoracion").text()).toContain("Gijón");
+    expect(wrapper.find(".perfil__valoracion").text()).toContain("4.5 (2 valoraciones)");
+    expect(wrapper.find(".perfil__chip--disponible").text()).toBe("Disponible ahora");
+    expect(wrapper.find(".perfil__back").text()).toBe("← Volver a la búsqueda");
+  });
+
+  test("las tarjetas se llaman Cómo me gusta acompañar y Experiencia y ayuda", async () => {
+    vi.spyOn(CuidadorRepository.prototype, "getById").mockResolvedValue(cuidadorConValoraciones());
+    vi.spyOn(ValoracionRepository.prototype, "getPorCuidador").mockResolvedValue([]);
+
+    const wrapper = await montarVista("FAMILIA");
+    const titulos = wrapper.findAll(".perfil__tarjeta h2").map((h) => h.text());
+
+    expect(titulos).toContain("Cómo me gusta acompañar");
+    expect(titulos).toContain("Experiencia y ayuda");
+    expect(wrapper.find(".perfil__frase").text()).toBe("Geriatría");
+    expect(wrapper.find(".perfil__experiencia").text()).toContain("4 años");
+  });
+
+  test("las barras de valoraciones cuentan cuántas hay de cada número de estrellas", async () => {
+    vi.spyOn(CuidadorRepository.prototype, "getById").mockResolvedValue(cuidadorConValoraciones());
+    vi.spyOn(ValoracionRepository.prototype, "getPorCuidador").mockResolvedValue([
+      { puntuacion: 5, fecha: "2026-10-12" },
+      { puntuacion: 5, fecha: "2026-10-10" },
+      { puntuacion: 4, fecha: "2026-10-01" },
+    ]);
+
+    const wrapper = await montarVista("FAMILIA");
+    const nombres = wrapper.findAll(".perfil__barras-nombre").map((e) => e.text());
+    const cantidades = wrapper.findAll(".perfil__barras-n").map((e) => e.text());
+
+    expect(nombres).toEqual(["5 estrellas", "4 estrellas", "3 estrellas", "2 estrellas", "1 estrella"]);
+    expect(cantidades).toEqual(["2", "1", "0", "0", "0"]);
+    expect(wrapper.find(".perfil__barras-relleno").attributes("style")).toContain("width: 67%");
+  });
+
+  test("sin valoraciones no sale la tarjeta de barras", async () => {
+    vi.spyOn(CuidadorRepository.prototype, "getById").mockResolvedValue({
+      ...cuidadorConValoraciones(),
+      valoracionMedia: null,
+      numValoraciones: 0,
+    });
+    const espia = vi.spyOn(ValoracionRepository.prototype, "getPorCuidador").mockResolvedValue([]);
+
+    const wrapper = await montarVista("FAMILIA");
+
+    expect(espia).not.toHaveBeenCalled();
+    expect(wrapper.find(".perfil__resumen").exists()).toBe(false);
+  });
+
+  test("la caja azul pregunta por el primer nombre y el botón dice Pedir a", async () => {
+    vi.spyOn(CuidadorRepository.prototype, "getById").mockResolvedValue({
+      ...cuidadorConValoraciones(),
+      usuarioNombre: "María González",
+    });
+    vi.spyOn(ValoracionRepository.prototype, "getPorCuidador").mockResolvedValue([]);
+
+    const wrapper = await montarVista("FAMILIA");
+
+    expect(wrapper.find(".perfil__sidebar h2").text()).toBe("¿Os viene bien con María?");
+    expect(wrapper.find(".perfil__solicitar").text()).toBe("Pedir a María");
+    expect(wrapper.find(".perfil__solicitar").attributes("href")).toBe("/solicitar/3");
+  });
+
+  test("las valoraciones se piden al cargar para las barras, pero la lista sigue cerrada hasta pulsar el enlace", async () => {
     vi.spyOn(CuidadorRepository.prototype, "getById").mockResolvedValue(
       cuidadorConValoraciones()
     );
@@ -390,7 +464,7 @@ describe("PerfilCuidadorView", () => {
 
     const wrapper = await montarVista("FAMILIA");
 
-    expect(espia).not.toHaveBeenCalled();
+    expect(espia).toHaveBeenCalledTimes(1);
     expect(wrapper.find(".perfil__modal").exists()).toBe(false);
   });
 
