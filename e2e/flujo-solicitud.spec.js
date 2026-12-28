@@ -46,7 +46,7 @@ test("la familia solicita y la persona cuidadora acepta y completa, sin pagos", 
 
   // 3. La familia entra en su perfil y le envía una solicitud
   await page.getByRole("link", { name: "Ver perfil" }).click();
-  await page.getByRole("link", { name: "Solicitar servicio" }).click();
+  await page.getByRole("link", { name: "Pedir a" }).click();
   // Lo primero es elegir el grupo de edad de la persona cuidada
   await page.check('input[name="grupo-solicitud"][value="MAYORES"]');
   await page.getByRole("button", { name: "Hospitalario" }).click();

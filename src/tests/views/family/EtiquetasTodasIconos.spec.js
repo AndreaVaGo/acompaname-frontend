@@ -94,7 +94,7 @@ describe("Todas las etiquetas con icono", () => {
     const wrapper = await montarPerfil();
     const grupos = wrapper.findAll(".perfil__atiende .etiqueta");
 
-    expect(wrapper.find(".perfil__atiende h2").text()).toBe("Atiende a");
+    expect(wrapper.find(".perfil__atiende h3").text()).toBe("Atiende a");
     expect(grupos.map((g) => g.text())).toEqual(["Bebés", "Personas mayores"]);
     expect(grupos.map((g) => g.attributes("data-icono"))).toEqual(["👶", "🧓"]);
   });
