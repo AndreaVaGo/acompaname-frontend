@@ -10,6 +10,17 @@ function conPunto(texto) {
   return texto + ".";
 }
 
+// ACOM-310: en la cuenta de demostración el servidor rechaza (403) algunas acciones y lo explica en su
+// respuesta. No es un fallo ni falta de permisos: es una limitación de la demostración, y así se cuenta
+export function esAccionDeDemo(error) {
+  return Boolean(
+    error && error.status === 403 && error.detalle && error.detalle.includes("cuenta de demostración"),
+  );
+}
+
+export const MENSAJE_ACCION_DE_DEMO =
+  "Esta acción no está disponible en la cuenta de demostración. Es solo para enseñar la web: crea tu propia cuenta para usarla.";
+
 function motivoDe(error) {
   const status = error.status;
 
@@ -51,6 +62,10 @@ function motivoDe(error) {
 }
 
 export function mensajeDeError(error, contexto) {
+  // Se da solo el aviso, sin el "No se pudo..." del contexto: no ha fallado nada
+  if (esAccionDeDemo(error)) {
+    return MENSAJE_ACCION_DE_DEMO;
+  }
   let motivo = "";
   if (error) {
     motivo = motivoDe(error);
