@@ -5,6 +5,7 @@ import pinia from "../../pinia/pinia";
 import { useAuthStore } from "../../stores/auth";
 import { PAGOS_ACTIVOS } from "../../utils/funcionesBeta";
 import LogoX from "../../components/LogoX.vue";
+import AparecerAlVer from "../../components/animation/AparecerAlVer.vue";
 
 const authStore = useAuthStore(pinia);
 
@@ -125,42 +126,47 @@ const botones = computed(() => {
     </section>
 
     <section id="como" class="landing__steps" aria-labelledby="como-titulo">
-      <h2 id="como-titulo">Así de sencillo</h2>
-      <ol class="landing__steps-grid">
-        <li v-for="paso in pasos" :key="paso.n" class="landing__step-card">
-          <span class="landing__step-numero" aria-hidden="true">{{ paso.n }}</span>
-          <h3>{{ paso.titulo }}</h3>
-          <p>{{ paso.texto }}</p>
-        </li>
-      </ol>
+      <!-- Al bajar, el bloque aparece con un fundido suave -->
+      <AparecerAlVer>
+        <h2 id="como-titulo">Así de sencillo</h2>
+        <ol class="landing__steps-grid">
+          <li v-for="paso in pasos" :key="paso.n" class="landing__step-card">
+            <span class="landing__step-numero" aria-hidden="true">{{ paso.n }}</span>
+            <h3>{{ paso.titulo }}</h3>
+            <p>{{ paso.texto }}</p>
+          </li>
+        </ol>
+      </AparecerAlVer>
     </section>
 
     <!-- Tú eliges con calma: tres razones para confiar, como en el prototipo -->
     <section class="landing__calma" aria-labelledby="calma-titulo">
-      <h2 id="calma-titulo">Tú eliges con calma</h2>
-      <ul class="landing__calma-lista">
-        <li class="landing__calma-item">
-          <span class="landing__calma-icono" aria-hidden="true">✓</span>
-          <div>
-            <h3>Perfiles verificados</h3>
-            <p>Las personas cuidadoras muestran una insignia cuando hemos revisado sus datos.</p>
-          </div>
-        </li>
-        <li class="landing__calma-item">
-          <span class="landing__calma-icono" aria-hidden="true">★</span>
-          <div>
-            <h3>Valoraciones con estrellas</h3>
-            <p>Solo estrellas, sin comentarios: sencillo de leer y justo para todas.</p>
-          </div>
-        </li>
-        <li class="landing__calma-item">
-          <span class="landing__calma-icono" aria-hidden="true">♥</span>
-          <div>
-            <h3>Tú decides</h3>
-            <p>{{ PAGOS_ACTIVOS ? "Hablas con quien quieres antes de decidir." : "Hablas con quien quieres y no pagas nada durante la beta." }}</p>
-          </div>
-        </li>
-      </ul>
+      <AparecerAlVer>
+        <h2 id="calma-titulo">Tú eliges con calma</h2>
+        <ul class="landing__calma-lista">
+          <li class="landing__calma-item">
+            <span class="landing__calma-icono" aria-hidden="true">✓</span>
+            <div>
+              <h3>Perfiles verificados</h3>
+              <p>Las personas cuidadoras muestran una insignia cuando hemos revisado sus datos.</p>
+            </div>
+          </li>
+          <li class="landing__calma-item">
+            <span class="landing__calma-icono" aria-hidden="true">★</span>
+            <div>
+              <h3>Valoraciones con estrellas</h3>
+              <p>Solo estrellas, sin comentarios: sencillo de leer y justo para todas.</p>
+            </div>
+          </li>
+          <li class="landing__calma-item">
+            <span class="landing__calma-icono" aria-hidden="true">♥</span>
+            <div>
+              <h3>Tú decides</h3>
+              <p>{{ PAGOS_ACTIVOS ? "Hablas con quien quieres antes de decidir." : "Hablas con quien quieres y no pagas nada durante la beta." }}</p>
+            </div>
+          </li>
+        </ul>
+      </AparecerAlVer>
     </section>
 
     <!-- Banda azul para las personas cuidadoras profesionales -->
