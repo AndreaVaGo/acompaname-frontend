@@ -47,16 +47,21 @@ test("la familia solicita y la persona cuidadora acepta y completa, sin pagos", 
   // 3. La familia entra en su perfil y le envía una solicitud
   await page.getByRole("link", { name: "Ver perfil" }).click();
   await page.getByRole("link", { name: "Pedir a" }).click();
-  // Lo primero es elegir el grupo de edad de la persona cuidada
-  await page.check('input[name="grupo-solicitud"][value="MAYORES"]');
-  await page.getByRole("button", { name: "Hospitalario" }).click();
-  // El cuidado hospitalario exige indicar el hospital y la ubicación
+  // Paso 1: para quién (grupo de edad, tipo de cuidado y edad)
+  await page.getByText("Personas mayores").click();
+  await page.getByRole("button", { name: "En el hospital" }).click();
+  await page.getByRole("button", { name: "Siguiente" }).click();
+  // Paso 2: el cuidado hospitalario exige indicar el hospital y la ubicación
   await page.fill("#hospital", "Hospital de Cabueñes");
   await page.fill("#ubicacion", "Planta 2, habitación 214");
   await page.fill("#fecha", "2030-01-15");
   await page.fill("#hora-inicio", "09:00");
   await page.fill("#hora-fin", "12:00");
+  await page.getByRole("button", { name: "Siguiente" }).click();
+  // Paso 3: la edad de la persona cuidada
   await page.fill("#edad", "81");
+  await page.getByRole("button", { name: "Siguiente" }).click();
+  // Paso 4: se acepta el consentimiento y se envía
   await page.check("#consentimiento");
   await page.getByRole("button", { name: "Enviar solicitud" }).click();
 
