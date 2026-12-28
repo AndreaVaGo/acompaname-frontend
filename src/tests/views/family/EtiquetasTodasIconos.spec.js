@@ -61,26 +61,19 @@ describe("Todas las etiquetas con icono", () => {
     vi.restoreAllMocks();
   });
 
-  test("en la búsqueda la modalidad, disponible y vehículo llevan icono", async () => {
+  test("en la búsqueda la modalidad, disponible y vehículo son etiquetas de texto, sin icono", async () => {
     const wrapper = await montarBuscar();
 
-    expect(wrapper.find(".buscar__tag--tipo").attributes("data-icono")).toBe("🏠");
-    expect(wrapper.find(".buscar__tag--disponible").attributes("data-icono")).toBe("🟢");
-    expect(wrapper.find(".buscar__tag--vehiculo").attributes("data-icono")).toBe("🚗");
+    expect(wrapper.find(".buscar__tag--tipo").text()).toBe("A domicilio");
+    expect(wrapper.find(".buscar__tag--disponible").text()).toBe("Disponible ahora");
+    expect(wrapper.find(".buscar__tag--vehiculo").text()).toBe("Vehículo propio");
+    expect(wrapper.find(".buscar__tag--tipo").attributes("data-icono")).toBeUndefined();
   });
 
-  test("en la búsqueda los grupos de edad llevan su icono", async () => {
-    const wrapper = await montarBuscar();
-    const iconos = wrapper.findAll(".buscar__tag--grupo").map((e) => e.attributes("data-icono"));
-
-    expect(iconos).toEqual(["👶", "🧓"]);
-  });
-
-  test("sin tipo indicado la tarjeta enseña hospital y domicilio con sus dos iconos", async () => {
+  test("sin tipo indicado la tarjeta enseña hospital y domicilio", async () => {
     const wrapper = await montarBuscar({ ...CUIDADOR, tipoCuidado: undefined });
 
     expect(wrapper.find(".buscar__tag--tipo").text()).toBe("Hospital y domicilio");
-    expect(wrapper.find(".buscar__tag--tipo").attributes("data-icono")).toBe("🏥🏠");
   });
 
   test("en el perfil salen la modalidad y el vehículo con sus iconos", async () => {
