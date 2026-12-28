@@ -1,9 +1,8 @@
 import { describe, test, expect } from "vitest";
 import { readFileSync } from "node:fs";
 
-// Diseño de cristal en Solicitar servicio, Pago y Mi perfil profesional
+// Diseño de cristal en Pago y Mi perfil profesional
 const pantallas = [
-  { nombre: "SolicitarServicioView", ruta: "src/views/family/SolicitarServicioView.vue", clase: "solicitar" },
   { nombre: "CheckoutView", ruta: "src/views/family/CheckoutView.vue", clase: "checkout" },
   { nombre: "EditarPerfilView", ruta: "src/views/caregiver/EditarPerfilView.vue", clase: "editar" },
 ];

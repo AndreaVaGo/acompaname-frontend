@@ -62,6 +62,43 @@ const errores = ref({});
 const hoy = fechaDeHoy();
 const MENSAJE_REVISAR = "Revisa los campos marcados en rojo.";
 
+// Los tres pasos del formulario, como en el prototipo
+const NOMBRES_PASOS = ["Para quién", "Dónde y cuándo", "Persona cuidada", "Revisar"];
+const paso = ref(1);
+
+// En qué paso está cada campo (para saber a cuál volver si algo falla)
+function pasoDelCampo(campo) {
+  if (campo === "grupoEdad" || campo === "tipoCuidado") {
+    return 1;
+  }
+  if (campo.startsWith("personas.")) {
+    return 3;
+  }
+  if (campo === "consentimiento") {
+    return 4;
+  }
+  return 2;
+}
+
+// El primer nombre de la persona cuidadora, para «Pedir a María»
+const primerNombre = computed(() => cuidadorNombre.value.trim().split(" ")[0]);
+
+// El resumen del último paso
+const resumenPara = computed(() => {
+  const nombreGrupo = grupo.value ? grupo.value.nombre : "";
+  return personas.value.length > 1 ? nombreGrupo + " y " + (personas.value.length - 1) + " más" : nombreGrupo;
+});
+const resumenDonde = computed(() => {
+  const tipo = tipoCuidado.value === "hospitalario" ? "Hospitalario" : tipoCuidado.value === "domicilio" ? "A domicilio" : "";
+  const lugar = direccionCompleta().replace(/^, /, "").replace(/, $/, "");
+  return [tipo, lugar].filter((trozo) => trozo !== "").join(" · ");
+});
+const resumenCuando = computed(() => {
+  const dias = fechaFin.value && fechaFin.value !== fechaInicio.value ? fechaInicio.value + " → " + fechaFin.value : fechaInicio.value;
+  const horas = horaInicio.value && horaFin.value ? horaInicio.value + " a " + horaFin.value : "";
+  return [dias, horas].filter((trozo) => trozo !== "").join(" · ");
+});
+
 // Precio estimado: horas x tarifa, con recargo por cada persona extra.
 // Es null mientras falten datos (fechas, horas o tarifa)
 const estimacion = computed(() => {
@@ -268,10 +305,51 @@ function personasParaEnviar() {
   return lista;
 }
 
+// Lleva a un paso y pone el foco en él, para que quien usa lector de pantalla sepa dónde está
+async function irAlPaso(numero) {
+  paso.value = numero;
+  await nextTick();
+  const elemento = document.getElementById("solicitar-paso-" + numero);
+  if (elemento) {
+    elemento.focus();
+  }
+}
+
+// Atrás: vuelve al paso anterior sin comprobar nada
+function pasoAnterior() {
+  error.value = "";
+  errores.value = {};
+  irAlPaso(Math.max(1, paso.value - 1));
+}
+
+// Siguiente: solo deja pasar si los campos de este paso están bien
+async function pasoSiguiente() {
+  const todos = validarSolicitud(datosDelFormulario());
+  const delPaso = {};
+  for (const campo of Object.keys(todos)) {
+    if (pasoDelCampo(campo) === paso.value) {
+      delPaso[campo] = todos[campo];
+    }
+  }
+  errores.value = delPaso;
+  if (hayErrores(delPaso)) {
+    error.value = MENSAJE_REVISAR;
+    await llevarElCursorAlPrimerError();
+    return;
+  }
+  error.value = "";
+  await irAlPaso(Math.min(4, paso.value + 1));
+}
+
 async function enviarSolicitud() {
   errores.value = validarSolicitud(datosDelFormulario());
   if (hayErrores(errores.value)) {
     error.value = MENSAJE_REVISAR;
+    // Si el primer fallo está en otro paso, se vuelve a ese paso
+    const primero = primerCampoConError(errores.value, ordenDeCampos(personas.value.length));
+    if (primero) {
+      paso.value = pasoDelCampo(primero);
+    }
     await llevarElCursorAlPrimerError();
     return;
   }
@@ -298,6 +376,10 @@ async function enviarSolicitud() {
     errores.value = erroresDelServidorParaLaPantalla(err);
     if (hayErrores(errores.value)) {
       error.value = MENSAJE_REVISAR;
+      const primero = primerCampoConError(errores.value, ordenDeCampos(personas.value.length));
+      if (primero) {
+        paso.value = pasoDelCampo(primero);
+      }
       await llevarElCursorAlPrimerError();
       return;
     }
@@ -307,367 +389,400 @@ async function enviarSolicitud() {
 </script>
 
 <template>
-  <div class="solicitar pantalla">
+  <div class="solicitar">
     <RouterLink :to="`/cuidador/${route.params.id}`" class="solicitar__back"
-      >← Volver al perfil</RouterLink
+      >← Volver al perfil de {{ primerNombre }}</RouterLink
     >
-
-    <h1>Solicitar a {{ cuidadorNombre }}</h1>
+    <h1>Pedir a {{ primerNombre }}</h1>
     <p class="solicitar__subtitle">
-      Cinco datos y listo. Puedes cambiarlos después hablando con la persona cuidadora.
+      Cuatro pasos cortos.{{ PEDIR_NOMBRE_PERSONA ? "" : " No hace falta el nombre de la persona cuidada." }}
     </p>
 
-    <div class="solicitar__box tarjeta-cristal">
-      <div class="solicitar__cabecera">
-        <span class="solicitar__icono">📝</span>
-        <span class="solicitar__aviso">
-          Cuanto más detalle des, mejor podrá prepararse la persona cuidadora.
-        </span>
-      </div>
+    <ol class="solicitar__progreso" aria-label="Progreso">
+      <li
+        v-for="(nombre, indice) in NOMBRES_PASOS"
+        :key="nombre"
+        :aria-current="paso === indice + 1 ? 'step' : undefined"
+        class="solicitar__progreso-paso"
+        :class="{ 'solicitar__progreso-paso--actual': paso === indice + 1 }"
+      >
+        <span class="solicitar__progreso-numero" aria-hidden="true">{{ paso > indice + 1 ? "✓" : indice + 1 }}</span>
+        <span>{{ nombre }}</span>
+      </li>
+    </ol>
 
+    <div class="solicitar__box">
       <form class="formulario solicitar__form" @submit.prevent="enviarSolicitud">
-          <p class="formulario__nota">Los campos marcados con <span aria-hidden="true">*</span> son obligatorios.</p>
-        <h2 class="titulo-seccion obligatorio" data-icono="👥">¿Quién necesita cuidados?</h2>
-        <div class="solicitar__grupos">
-          <SelectorGrupos
-            v-model="grupoEdad"
-            ocultar-legend
-            legend="Grupo de edad de la persona cuidada"
-            name="grupo-solicitud"
-          />
-        </div>
-        <p v-if="errores.grupoEdad" id="error-grupoEdad" class="campo-error">{{ errores.grupoEdad }}</p>
+        <p class="formulario__nota">Los campos marcados con <span aria-hidden="true">*</span> son obligatorios.</p>
 
-        <h2 class="titulo-seccion obligatorio" data-icono="🩺">Tipo de cuidado</h2>
-        <div class="solicitar__opciones">
-          <button
-            type="button"
-            class="solicitar__opcion"
-            :class="{
-              'solicitar__opcion--active': tipoCuidado === 'hospitalario',
-            }"
-            @click="tipoCuidado = 'hospitalario'"
-          >
-            🏥 Hospitalario
-          </button>
-          <button
-            type="button"
-            class="solicitar__opcion"
-            :class="{
-              'solicitar__opcion--active': tipoCuidado === 'domicilio',
-            }"
-            @click="tipoCuidado = 'domicilio'"
-          >
-            🏠 A domicilio
-          </button>
-        </div>
-        <p v-if="errores.tipoCuidado" id="error-tipoCuidado" class="campo-error">{{ errores.tipoCuidado }}</p>
+        <div v-show="paso === 1" id="solicitar-paso-1" tabindex="-1" class="solicitar__paso">
+            <h2 class="titulo-seccion obligatorio">¿Quién necesita compañía?</h2>
+            <div class="solicitar__grupos">
+              <SelectorGrupos
+                v-model="grupoEdad"
+                ocultar-legend
+                legend="Grupo de edad de la persona cuidada"
+                name="grupo-solicitud"
+              />
+            </div>
+            <p v-if="errores.grupoEdad" id="error-grupoEdad" class="campo-error">{{ errores.grupoEdad }}</p>
 
-        <h2 class="titulo-seccion" data-icono="📍">¿Dónde y cuándo?</h2>
+            <h2 class="titulo-seccion obligatorio">¿Dónde sería?</h2>
+            <div class="solicitar__opciones">
+              <button
+                type="button"
+                class="solicitar__opcion"
+                :class="{
+                  'solicitar__opcion--active': tipoCuidado === 'hospitalario',
+                }"
+                @click="tipoCuidado = 'hospitalario'"
+              >
+                En el hospital
+              </button>
+              <button
+                type="button"
+                class="solicitar__opcion"
+                :class="{
+                  'solicitar__opcion--active': tipoCuidado === 'domicilio',
+                }"
+                @click="tipoCuidado = 'domicilio'"
+              >
+                En casa
+              </button>
+            </div>
+            <p v-if="errores.tipoCuidado" id="error-tipoCuidado" class="campo-error">{{ errores.tipoCuidado }}</p>
 
-        <template v-if="tipoCuidado === 'hospitalario'">
-          <label class="obligatorio" for="hospital">Hospital</label>
-          <input
-            type="text"
-            id="hospital"
-            list="lista-hospitales"
-            autocomplete="off"
-              aria-required="true"
-            :aria-invalid="ariaInvalido('hospital')" :aria-describedby="ariaDescrito('hospital')"
-            v-model="hospital"
-            maxlength="100"
-            placeholder="Hospital de Cabueñes"
-          />
-          <!-- Sugerencias mientras se escribe; también se puede escribir un hospital que no salga -->
-          <datalist id="lista-hospitales">
-            <option
-              v-for="centro in HOSPITALES"
-              :key="centro.nombre + centro.municipio"
-              :value="centro.nombre"
-              :label="centro.municipio + ' (' + centro.provincia + ')'"
-            ></option>
-          </datalist>
-          <p v-if="errores.hospital" id="error-hospital" class="campo-error">{{ errores.hospital }}</p>
-
-          <label class="obligatorio" for="ubicacion">Planta y habitación</label>
-          <input
-            type="text"
-            id="ubicacion"
-              aria-required="true"
-            :aria-invalid="ariaInvalido('ubicacionHospital')" :aria-describedby="ariaDescrito('ubicacionHospital')"
-            v-model="ubicacionHospital"
-            maxlength="90"
-            placeholder="Planta 2, habitación 214"
-          />
-          <p v-if="errores.ubicacionHospital" id="error-ubicacionHospital" class="campo-error">{{ errores.ubicacionHospital }}</p>
-        </template>
-
-        <template v-if="tipoCuidado === 'domicilio'">
-          <label class="obligatorio" for="direccion">Dirección del domicilio</label>
-          <input
-            type="text"
-            id="direccion"
-              aria-required="true"
-            :aria-invalid="ariaInvalido('direccion')" :aria-describedby="ariaDescrito('direccion')"
-            v-model="direccion"
-            maxlength="200"
-            placeholder="Calle Uría 10, 3º B, Oviedo"
-          />
-          <p v-if="errores.direccion" id="error-direccion" class="campo-error">{{ errores.direccion }}</p>
-        </template>
-
-        <div class="solicitar__row">
-          <div>
-            <label class="obligatorio" for="fecha">Fecha de inicio</label>
-            <input
-              type="date"
-              id="fecha"
-              aria-required="true"
-              :min="hoy"
-              :aria-invalid="ariaInvalido('fechaInicio')" :aria-describedby="ariaDescrito('fechaInicio')"
-              v-model="fechaInicio"
-            />
-            <p v-if="errores.fechaInicio" id="error-fechaInicio" class="campo-error">{{ errores.fechaInicio }}</p>
-          </div>
-          <div>
-            <label for="fecha-fin">Fecha de fin (opcional)</label>
-            <input
-              type="date"
-              id="fecha-fin"
-              v-model="fechaFin"
-              :min="fechaInicio || hoy"
-              :aria-invalid="ariaInvalido('fechaFin')" :aria-describedby="ariaDescrito('fechaFin')"
-            />
-            <p v-if="errores.fechaFin" id="error-fechaFin" class="campo-error">{{ errores.fechaFin }}</p>
-          </div>
         </div>
 
-        <div class="solicitar__row">
-          <div>
-            <label class="obligatorio" for="hora-inicio">Hora de inicio</label>
-            <input
-              type="time"
-              id="hora-inicio"
-              aria-required="true"
-              :aria-invalid="ariaInvalido('horaInicio')" :aria-describedby="ariaDescrito('horaInicio')"
-              v-model="horaInicio"
-            />
-            <p v-if="errores.horaInicio" id="error-horaInicio" class="campo-error">{{ errores.horaInicio }}</p>
-          </div>
-          <div>
-            <label class="obligatorio" for="hora-fin">Hora de fin</label>
-            <input
-              type="time"
-              id="hora-fin"
-              aria-required="true"
-              :aria-invalid="ariaInvalido('horaFin')" :aria-describedby="ariaDescrito('horaFin')"
-              v-model="horaFin"
-            />
-            <p v-if="errores.horaFin" id="error-horaFin" class="campo-error">{{ errores.horaFin }}</p>
-          </div>
-        </div>
-        <p class="solicitar__ayuda">
-          Si el cuidado dura varios días, la hora de inicio es la del primer día
-          y la de fin la del último.
-        </p>
+        <div v-show="paso === 2" id="solicitar-paso-2" tabindex="-1" class="solicitar__paso">
+            <h2 class="titulo-seccion">Dónde y cuándo</h2>
 
-        <h2 class="titulo-seccion" data-icono="👤">
-          {{ personas.length > 1 ? "Las personas cuidadas" : "La persona cuidada" }}
-        </h2>
+            <template v-if="tipoCuidado === 'hospitalario'">
+              <label class="obligatorio" for="hospital">Hospital</label>
+              <input
+                type="text"
+                id="hospital"
+                list="lista-hospitales"
+                autocomplete="off"
+                  aria-required="true"
+                :aria-invalid="ariaInvalido('hospital')" :aria-describedby="ariaDescrito('hospital')"
+                v-model="hospital"
+                maxlength="100"
+                placeholder="Hospital de Cabueñes"
+              />
+              <!-- Sugerencias mientras se escribe; también se puede escribir un hospital que no salga -->
+              <datalist id="lista-hospitales">
+                <option
+                  v-for="centro in HOSPITALES"
+                  :key="centro.nombre + centro.municipio"
+                  :value="centro.nombre"
+                  :label="centro.municipio + ' (' + centro.provincia + ')'"
+                ></option>
+              </datalist>
+              <p v-if="errores.hospital" id="error-hospital" class="campo-error">{{ errores.hospital }}</p>
 
-        <p v-if="!grupo" class="solicitar__ayuda">
-          Elige arriba quién necesita cuidados y te pediremos los datos que hacen
-          falta.
-        </p>
+              <label class="obligatorio" for="ubicacion">Planta y habitación</label>
+              <input
+                type="text"
+                id="ubicacion"
+                  aria-required="true"
+                :aria-invalid="ariaInvalido('ubicacionHospital')" :aria-describedby="ariaDescrito('ubicacionHospital')"
+                v-model="ubicacionHospital"
+                maxlength="90"
+                placeholder="Planta 2, habitación 214"
+              />
+              <p v-if="errores.ubicacionHospital" id="error-ubicacionHospital" class="campo-error">{{ errores.ubicacionHospital }}</p>
+            </template>
 
-        <template v-else>
-          <div
-            v-for="(persona, indice) in personas"
-            :key="indice"
-            class="solicitar__persona"
-          >
-            <p v-if="personas.length > 1" class="solicitar__titulo-grupo">
-              Persona {{ indice + 1 }}
-            </p>
+            <template v-if="tipoCuidado === 'domicilio'">
+              <label class="obligatorio" for="direccion">Dirección del domicilio</label>
+              <input
+                type="text"
+                id="direccion"
+                  aria-required="true"
+                :aria-invalid="ariaInvalido('direccion')" :aria-describedby="ariaDescrito('direccion')"
+                v-model="direccion"
+                maxlength="200"
+                placeholder="Calle Uría 10, 3º B, Oviedo"
+              />
+              <p v-if="errores.direccion" id="error-direccion" class="campo-error">{{ errores.direccion }}</p>
+            </template>
+
             <div class="solicitar__row">
-              <div v-if="PEDIR_NOMBRE_PERSONA">
-                <label class="obligatorio" :for="indice === 0 ? 'paciente' : 'paciente-' + (indice + 1)"
-                  >Nombre de pila de la persona cuidada</label
-                >
+              <div>
+                <label class="obligatorio" for="fecha">Fecha de inicio</label>
                 <input
-                  type="text"
-                  :id="indice === 0 ? 'paciente' : 'paciente-' + (indice + 1)"
-                  :aria-invalid="ariaInvalido(clave(indice, 'nombre'))"
-                  :aria-describedby="ariaDescrito(clave(indice, 'nombre'))"
-                  v-model="persona.nombre"
-                  maxlength="100"
-                  :placeholder="grupoDePersona(indice).ejemploNombre"
+                  type="date"
+                  id="fecha"
+                  aria-required="true"
+                  :min="hoy"
+                  :aria-invalid="ariaInvalido('fechaInicio')" :aria-describedby="ariaDescrito('fechaInicio')"
+                  v-model="fechaInicio"
                 />
-                <p
-                  v-if="errores[clave(indice, 'nombre')]"
-                  :id="'error-' + clave(indice, 'nombre')"
-                  class="campo-error"
-                >
-                  {{ errores[clave(indice, 'nombre')] }}
-                </p>
+                <p v-if="errores.fechaInicio" id="error-fechaInicio" class="campo-error">{{ errores.fechaInicio }}</p>
               </div>
               <div>
-                <label class="obligatorio" :for="indice === 0 ? 'edad' : 'edad-' + (indice + 1)"
-                  >Edad de la persona cuidada</label
-                >
+                <label for="fecha-fin">Fecha de fin (opcional)</label>
                 <input
-                  type="number"
-                  :id="indice === 0 ? 'edad' : 'edad-' + (indice + 1)"
-                  v-model="persona.edad"
-                  :min="grupoDePersona(indice).edadMin"
-                  :max="grupoDePersona(indice).edadMax"
-                  step="1"
-                  :aria-invalid="ariaInvalido(clave(indice, 'edad'))"
-                  :aria-describedby="ariaDescrito(clave(indice, 'edad'))"
-                  :placeholder="grupoDePersona(indice).ejemploEdad"
+                  type="date"
+                  id="fecha-fin"
+                  v-model="fechaFin"
+                  :min="fechaInicio || hoy"
+                  :aria-invalid="ariaInvalido('fechaFin')" :aria-describedby="ariaDescrito('fechaFin')"
                 />
-                <p
-                  v-if="errores[clave(indice, 'edad')]"
-                  :id="'error-' + clave(indice, 'edad')"
-                  class="campo-error"
-                >
-                  {{ errores[clave(indice, 'edad')] }}
-                </p>
+                <p v-if="errores.fechaFin" id="error-fechaFin" class="campo-error">{{ errores.fechaFin }}</p>
               </div>
             </div>
 
-            <!-- Con varias personas, cada una enseña su grupo (el de la primera es el de arriba) -->
-            <div v-if="personas.length > 1" class="solicitar__grupo-persona">
-              <label class="obligatorio" :for="'grupo-' + (indice + 1)">Grupo de edad</label>
-              <select
-                :id="'grupo-' + (indice + 1)"
-                :value="codigoDeGrupo(indice)"
-                :aria-invalid="ariaInvalido(clave(indice, 'grupoEdad'))"
-                :aria-describedby="ariaDescrito(clave(indice, 'grupoEdad'))"
-                @change="cambiarGrupo(indice, $event.target.value)"
+            <div class="solicitar__row">
+              <div>
+                <label class="obligatorio" for="hora-inicio">Hora de inicio</label>
+                <input
+                  type="time"
+                  id="hora-inicio"
+                  aria-required="true"
+                  :aria-invalid="ariaInvalido('horaInicio')" :aria-describedby="ariaDescrito('horaInicio')"
+                  v-model="horaInicio"
+                />
+                <p v-if="errores.horaInicio" id="error-horaInicio" class="campo-error">{{ errores.horaInicio }}</p>
+              </div>
+              <div>
+                <label class="obligatorio" for="hora-fin">Hora de fin</label>
+                <input
+                  type="time"
+                  id="hora-fin"
+                  aria-required="true"
+                  :aria-invalid="ariaInvalido('horaFin')" :aria-describedby="ariaDescrito('horaFin')"
+                  v-model="horaFin"
+                />
+                <p v-if="errores.horaFin" id="error-horaFin" class="campo-error">{{ errores.horaFin }}</p>
+              </div>
+            </div>
+            <p class="solicitar__ayuda">
+              Si el cuidado dura varios días, la hora de inicio es la del primer día
+              y la de fin la del último.
+            </p>
+
+        </div>
+
+        <div v-show="paso === 3" id="solicitar-paso-3" tabindex="-1" class="solicitar__paso">
+            <h2 class="titulo-seccion">
+              {{ personas.length > 1 ? "Las personas cuidadas" : "La persona cuidada" }}
+            </h2>
+
+            <p v-if="!grupo" class="solicitar__ayuda">
+              Elige arriba quién necesita cuidados y te pediremos los datos que hacen
+              falta.
+            </p>
+
+            <template v-else>
+              <div
+                v-for="(persona, indice) in personas"
+                :key="indice"
+                class="solicitar__persona"
               >
-                <option value="">Elige un grupo</option>
-                <option
-                  v-for="opcion in gruposActivos()"
-                  :key="opcion.codigo"
-                  :value="opcion.codigo"
+                <p v-if="personas.length > 1" class="solicitar__titulo-grupo">
+                  Persona {{ indice + 1 }}
+                </p>
+                <div class="solicitar__row">
+                  <div v-if="PEDIR_NOMBRE_PERSONA">
+                    <label class="obligatorio" :for="indice === 0 ? 'paciente' : 'paciente-' + (indice + 1)"
+                      >Nombre de pila de la persona cuidada</label
+                    >
+                    <input
+                      type="text"
+                      :id="indice === 0 ? 'paciente' : 'paciente-' + (indice + 1)"
+                      :aria-invalid="ariaInvalido(clave(indice, 'nombre'))"
+                      :aria-describedby="ariaDescrito(clave(indice, 'nombre'))"
+                      v-model="persona.nombre"
+                      maxlength="100"
+                      :placeholder="grupoDePersona(indice).ejemploNombre"
+                    />
+                    <p
+                      v-if="errores[clave(indice, 'nombre')]"
+                      :id="'error-' + clave(indice, 'nombre')"
+                      class="campo-error"
+                    >
+                      {{ errores[clave(indice, 'nombre')] }}
+                    </p>
+                  </div>
+                  <div>
+                    <label class="obligatorio" :for="indice === 0 ? 'edad' : 'edad-' + (indice + 1)"
+                      >Edad de la persona cuidada</label
+                    >
+                    <input
+                      type="number"
+                      :id="indice === 0 ? 'edad' : 'edad-' + (indice + 1)"
+                      v-model="persona.edad"
+                      :min="grupoDePersona(indice).edadMin"
+                      :max="grupoDePersona(indice).edadMax"
+                      step="1"
+                      :aria-invalid="ariaInvalido(clave(indice, 'edad'))"
+                      :aria-describedby="ariaDescrito(clave(indice, 'edad'))"
+                      :placeholder="grupoDePersona(indice).ejemploEdad"
+                    />
+                    <p
+                      v-if="errores[clave(indice, 'edad')]"
+                      :id="'error-' + clave(indice, 'edad')"
+                      class="campo-error"
+                    >
+                      {{ errores[clave(indice, 'edad')] }}
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Con varias personas, cada una enseña su grupo (el de la primera es el de arriba) -->
+                <div v-if="personas.length > 1" class="solicitar__grupo-persona">
+                  <label class="obligatorio" :for="'grupo-' + (indice + 1)">Grupo de edad</label>
+                  <select
+                    :id="'grupo-' + (indice + 1)"
+                    :value="codigoDeGrupo(indice)"
+                    :aria-invalid="ariaInvalido(clave(indice, 'grupoEdad'))"
+                    :aria-describedby="ariaDescrito(clave(indice, 'grupoEdad'))"
+                    @change="cambiarGrupo(indice, $event.target.value)"
+                  >
+                    <option value="">Elige un grupo</option>
+                    <option
+                      v-for="opcion in gruposActivos()"
+                      :key="opcion.codigo"
+                      :value="opcion.codigo"
+                    >
+                      {{ opcion.nombre }} ({{ opcion.edades }})
+                    </option>
+                  </select>
+                  <p
+                    v-if="errores[clave(indice, 'grupoEdad')]"
+                    :id="'error-' + clave(indice, 'grupoEdad')"
+                    class="campo-error"
+                  >
+                    {{ errores[clave(indice, 'grupoEdad')] }}
+                  </p>
+                </div>
+
+                <button
+                  v-if="indice > 0"
+                  type="button"
+                  class="btn btn--secondary solicitar__quitar"
+                  @click="quitarPersona(indice)"
                 >
-                  {{ opcion.nombre }} ({{ opcion.edades }})
-                </option>
-              </select>
-              <p
-                v-if="errores[clave(indice, 'grupoEdad')]"
-                :id="'error-' + clave(indice, 'grupoEdad')"
-                class="campo-error"
+                  Quitar a la persona {{ indice + 1 }}
+                </button>
+              </div>
+
+              <p v-if="personas.length > 1" class="solicitar__ayuda">
+                Cada persona tiene su propio grupo de edad: así puedes pedir, por
+                ejemplo, ayuda para dos personas mayores en la misma solicitud.
+              </p>
+
+              <button
+                v-if="personas.length < 5"
+                type="button"
+                class="btn btn--secondary solicitar__anadir"
+                @click="anadirPersona"
               >
-                {{ errores[clave(indice, 'grupoEdad')] }}
+                + Añadir otra persona
+              </button>
+              <p v-else class="solicitar__ayuda">
+                Puedes indicar hasta 5 personas en una misma solicitud.
+              </p>
+
+            </template>
+
+          <template v-if="grupo">
+      <p class="solicitar__titulo-grupo">
+        Ayuda que necesita (opcional)
+      </p>
+      <p class="solicitar__ayuda">
+        Marca solo lo imprescindible para el servicio. No hace falta indicar
+        enfermedades ni diagnósticos.
+      </p>
+      <div class="solicitar__necesidades">
+        <label
+          v-for="tarea in TAREAS"
+          :key="tarea.codigo"
+          class="solicitar__check"
+          :class="{
+            'solicitar__check--marcado': necesidades.includes(tarea.codigo),
+          }"
+        >
+          <input
+            type="checkbox"
+            :id="'necesidad-' + tarea.codigo"
+            :value="tarea.codigo"
+            v-model="necesidades"
+          />
+          {{ tarea.nombre }}
+        </label>
+      </div>
+          </template>
+        </div>
+
+        <div v-show="paso === 4" id="solicitar-paso-4" tabindex="-1" class="solicitar__paso">
+          <h2 class="titulo-seccion">Revisa y envía</h2>
+          <dl class="solicitar__resumen">
+            <dt>Para</dt>
+            <dd>{{ resumenPara }}</dd>
+            <dt>Dónde</dt>
+            <dd>{{ resumenDonde }}</dd>
+            <dt>Cuándo</dt>
+            <dd>{{ resumenCuando }}</dd>
+          </dl>
+            <div class="solicitar__consentimiento">
+              <label class="solicitar__consentimiento-check" for="consentimiento">
+                <input
+                  type="checkbox"
+                  id="consentimiento"
+                  aria-required="true"
+                  :aria-invalid="ariaInvalido('consentimiento')"
+                  :aria-describedby="ariaDescrito('consentimiento')"
+                  v-model="consentimiento"
+                />
+                <span>
+                  Acepto que Xuntinos trate los datos de la persona cuidada ({{ DATOS_CONSENTIDOS }},
+                  que pueden referirse a su salud) y los
+                  comparta solo con la persona cuidadora elegida, para gestionar esta solicitud.
+                  Confirmo que soy quien la cuida o que tengo su permiso para darlos. Más
+                  información en la
+                  <RouterLink to="/privacidad" target="_blank">política de privacidad</RouterLink>.
+                </span>
+              </label>
+              <p v-if="errores.consentimiento" id="error-consentimiento" class="campo-error">{{ errores.consentimiento }}</p>
+            </div>
+
+            <div v-if="PAGOS_ACTIVOS && estimacion" class="solicitar__precio" data-testid="precio-estimado">
+              <p class="solicitar__titulo-grupo">Precio estimado</p>
+              <p class="solicitar__precio-linea">
+                {{ estimacion.horas }} {{ estimacion.horas === 1 ? "hora" : "horas" }}
+                × {{ formatearEuros(estimacion.tarifaHora) }}/hora =
+                {{ formatearEuros(estimacion.base) }}
+              </p>
+              <p v-if="estimacion.personasExtra > 0" class="solicitar__precio-linea">
+                + {{ estimacion.personasExtra }}
+                {{ estimacion.personasExtra === 1 ? "persona extra" : "personas extra" }}
+                ({{ estimacion.recargoPorcentaje }} % cada una) =
+                {{ formatearEuros(estimacion.recargo) }}
+              </p>
+              <p class="solicitar__precio-total">
+                Total estimado: {{ formatearEuros(estimacion.total) }}
+              </p>
+              <p class="solicitar__ayuda" data-testid="desplazamiento-incluido">
+                La tarifa incluye el desplazamiento de la persona cuidadora.
+              </p>
+              <p class="solicitar__ayuda">
+                Es una estimación. El importe final se calcula cuando la persona
+                cuidadora completa el servicio y lo pagas desde "Mis pagos".
               </p>
             </div>
 
-            <button
-              v-if="indice > 0"
-              type="button"
-              class="btn btn--secondary solicitar__quitar"
-              @click="quitarPersona(indice)"
-            >
-              Quitar a la persona {{ indice + 1 }}
-            </button>
-          </div>
-
-          <p v-if="personas.length > 1" class="solicitar__ayuda">
-            Cada persona tiene su propio grupo de edad: así puedes pedir, por
-            ejemplo, ayuda para dos personas mayores en la misma solicitud.
-          </p>
-
-          <button
-            v-if="personas.length < 5"
-            type="button"
-            class="btn btn--secondary solicitar__anadir"
-            @click="anadirPersona"
-          >
-            + Añadir otra persona
-          </button>
-          <p v-else class="solicitar__ayuda">
-            Puedes indicar hasta 5 personas en una misma solicitud.
-          </p>
-
-          <p class="solicitar__titulo-grupo">
-            Ayuda que necesita (opcional)
-          </p>
-          <p class="solicitar__ayuda">
-            Marca solo lo imprescindible para el servicio. No hace falta indicar
-            enfermedades ni diagnósticos.
-          </p>
-          <div class="solicitar__necesidades">
-            <label
-              v-for="tarea in TAREAS"
-              :key="tarea.codigo"
-              class="solicitar__check"
-              :class="{
-                'solicitar__check--marcado': necesidades.includes(tarea.codigo),
-              }"
-            >
-              <input
-                type="checkbox"
-                :id="'necesidad-' + tarea.codigo"
-                :value="tarea.codigo"
-                v-model="necesidades"
-              />
-              {{ tarea.nombre }}
-            </label>
-          </div>
-        </template>
-
-        <div class="solicitar__consentimiento">
-          <label class="solicitar__consentimiento-check" for="consentimiento">
-            <input
-              type="checkbox"
-              id="consentimiento"
-              aria-required="true"
-              :aria-invalid="ariaInvalido('consentimiento')"
-              :aria-describedby="ariaDescrito('consentimiento')"
-              v-model="consentimiento"
-            />
-            <span>
-              Acepto que Xuntinos trate los datos de la persona cuidada ({{ DATOS_CONSENTIDOS }},
-              que pueden referirse a su salud) y los
-              comparta solo con la persona cuidadora elegida, para gestionar esta solicitud.
-              Confirmo que soy quien la cuida o que tengo su permiso para darlos. Más
-              información en la
-              <RouterLink to="/privacidad" target="_blank">política de privacidad</RouterLink>.
-            </span>
-          </label>
-          <p v-if="errores.consentimiento" id="error-consentimiento" class="campo-error">{{ errores.consentimiento }}</p>
-        </div>
-
-        <div v-if="PAGOS_ACTIVOS && estimacion" class="solicitar__precio" data-testid="precio-estimado">
-          <p class="solicitar__titulo-grupo">Precio estimado</p>
-          <p class="solicitar__precio-linea">
-            {{ estimacion.horas }} {{ estimacion.horas === 1 ? "hora" : "horas" }}
-            × {{ formatearEuros(estimacion.tarifaHora) }}/hora =
-            {{ formatearEuros(estimacion.base) }}
-          </p>
-          <p v-if="estimacion.personasExtra > 0" class="solicitar__precio-linea">
-            + {{ estimacion.personasExtra }}
-            {{ estimacion.personasExtra === 1 ? "persona extra" : "personas extra" }}
-            ({{ estimacion.recargoPorcentaje }} % cada una) =
-            {{ formatearEuros(estimacion.recargo) }}
-          </p>
-          <p class="solicitar__precio-total">
-            Total estimado: {{ formatearEuros(estimacion.total) }}
-          </p>
-          <p class="solicitar__ayuda" data-testid="desplazamiento-incluido">
-            La tarifa incluye el desplazamiento de la persona cuidadora.
-          </p>
-          <p class="solicitar__ayuda">
-            Es una estimación. El importe final se calcula cuando la persona
-            cuidadora completa el servicio y lo pagas desde "Mis pagos".
-          </p>
         </div>
 
         <p role="alert" v-if="error" class="solicitar__error">{{ error }}</p>
 
-        <button type="submit" class="btn btn--primary">Enviar solicitud</button>
+        <div class="solicitar__botones">
+          <button v-if="paso > 1" type="button" class="solicitar__atras" @click="pasoAnterior">Atrás</button>
+          <button v-if="paso < 4" type="button" class="solicitar__siguiente" @click="pasoSiguiente">Siguiente</button>
+          <button v-show="paso === 4" type="submit" class="btn btn--primary solicitar__enviar">Enviar solicitud</button>
+        </div>
       </form>
     </div>
   </div>
@@ -681,77 +796,121 @@ async function enviarSolicitud() {
   padding: var(--gap-lg) 20px;
   /* width: 100% hace falta porque, con margin auto, la caja se encoge al contenido */
   width: 100%;
-  max-width: 720px;
+  max-width: 760px;
   margin: 0 auto;
 }
-
 .solicitar__back {
   display: inline-block;
   margin-bottom: 20px;
-  color: var(--color-text);
+  color: var(--color-accent-dark);
   text-decoration: none;
 }
-
 .solicitar h1 {
-  font-size: 1.8rem;
-  margin: 0 0 6px;
+  font-family: var(--font-display);
+  color: var(--color-accent-dark);
+  font-size: 2.6rem;
+  line-height: 1.1;
+  margin: 0 0 8px;
 }
-
 .solicitar__subtitle {
-  color: var(--color-text);
+  color: var(--color-text-muted);
   font-size: 1.05rem;
   margin: 0 0 24px;
 }
-
-/* El cristal, la sombra y la entrada vienen de la clase global tarjeta-cristal */
-.solicitar__box {
-  --borde-tarjeta: var(--color-accent);
+/* Progreso: tres pasos numerados */
+.solicitar__progreso {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  list-style: none;
   padding: 0;
+  margin: 0 0 20px;
 }
-
-/* Dentro hay un formulario: la tarjeta no se levanta ni brilla al pasar el ratón */
-.solicitar__box:hover {
-  transform: none;
-  box-shadow: var(--shadow-card);
-}
-
-.solicitar__box::after {
-  display: none;
-}
-
-/* Franja de color con un icono y un aviso corto */
-.solicitar__cabecera {
+.solicitar__progreso-paso {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 24px 32px;
-  background:
-    radial-gradient(circle at 10% 20%, rgba(227, 169, 47, 0.35), transparent 60%),
-    radial-gradient(circle at 90% 80%, rgba(46, 125, 91, 0.25), transparent 60%),
-    var(--color-accent-bg);
+  gap: 8px;
+  color: var(--color-text-muted);
 }
-
-.solicitar__icono {
+.solicitar__progreso-paso--actual {
+  color: var(--color-text);
+  font-weight: bold;
+}
+.solicitar__progreso-numero {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  width: 64px;
-  height: 64px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
+  border: 2px solid var(--color-border);
   background-color: var(--color-white);
-  font-size: 1.8rem;
 }
-
-.solicitar__aviso {
+.solicitar__progreso-paso--actual .solicitar__progreso-numero {
+  border-color: var(--color-accent-dark);
+  background-color: var(--color-accent-dark);
+  color: var(--color-white);
+}
+/* Tarjeta blanca y limpia, sin cristal */
+.solicitar__box {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  padding: 0;
+}
+.solicitar__paso:focus {
+  outline: none;
+}
+/* Resumen del último paso */
+.solicitar__resumen {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 16px;
+  background-color: var(--color-secondary-bg);
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin: 0 0 var(--gap-md);
+}
+.solicitar__resumen dt {
   font-weight: bold;
 }
-
+.solicitar__resumen dd {
+  margin: 0;
+}
+/* Botones Atrás / Siguiente / Enviar */
+.solicitar__botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+}
+.solicitar__atras,
+.solicitar__siguiente {
+  padding: 14px 28px;
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+.solicitar__atras {
+  border: 2px solid var(--color-accent-dark);
+  background-color: var(--color-white);
+  color: var(--color-accent-dark);
+}
+.solicitar__siguiente {
+  border: 2px solid var(--color-accent-dark);
+  background-color: var(--color-accent-dark);
+  color: var(--color-white);
+}
 /* Etiquetas, campos y títulos de sección vienen de base.css (clases "formulario" y "titulo-seccion") */
 .solicitar__form {
   padding: 28px 32px 32px;
 
   & .titulo-seccion:first-child {
+    margin-top: 0;
+  }
+  & .solicitar__paso > .titulo-seccion:first-child {
     margin-top: 0;
   }
 
@@ -810,7 +969,8 @@ async function enviarSolicitud() {
   }
 
   & .btn {
-    padding: 14px;
+    padding: 14px 28px;
+    border-radius: var(--radius-pill);
   }
 }
 
@@ -929,6 +1089,63 @@ async function enviarSolicitud() {
   font-weight: bold;
 }
 
+/* Los grupos de edad y el tipo de cuidado son botones grandes, como en el prototipo */
+.solicitar__paso .titulo-seccion {
+  font-family: var(--font-display);
+  color: var(--color-accent-dark);
+  font-size: 1.7rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.solicitar__grupos :deep(.grupos__lista) {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+.solicitar__grupos :deep(.grupos__opcion) {
+  justify-content: center;
+  text-align: center;
+  padding: 18px 12px;
+  border: 2px solid var(--color-accent-dark);
+  border-radius: 16px;
+  color: var(--color-accent-dark);
+}
+.solicitar__grupos :deep(.grupos__opcion input) {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.solicitar__grupos :deep(.grupos__opcion:focus-within) {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.solicitar__grupos :deep(.grupos__nombre) {
+  font-size: 1.05rem;
+  font-weight: bold;
+}
+.solicitar__grupos :deep(.grupos__edades) {
+  color: inherit;
+  opacity: 0.8;
+}
+.solicitar__grupos :deep(.grupos__opcion--marcada) {
+  background-color: var(--color-accent-dark);
+  border-color: var(--color-accent-dark);
+  color: var(--color-white);
+}
+.solicitar__opcion {
+  padding: 18px 10px;
+  border-radius: 16px;
+  border: 2px solid var(--color-accent-dark);
+  color: var(--color-accent-dark);
+  font-weight: bold;
+  font-size: 1.05rem;
+}
+.solicitar__opcion--active {
+  background-color: var(--color-accent-dark);
+  border-color: var(--color-accent-dark);
+  color: var(--color-white);
+}
+
 @media (hover: hover) {
   .solicitar__form .solicitar__check:hover,
   .solicitar__opcion:hover {
@@ -941,8 +1158,8 @@ async function enviarSolicitud() {
     padding: 24px 16px;
   }
 
-  .solicitar__cabecera {
-    padding: 20px;
+  .solicitar h1 {
+    font-size: 2rem;
   }
 
   .solicitar__form {

@@ -470,7 +470,7 @@ describe("SolicitarServicioView", () => {
 
     const { wrapper } = await montarVista();
 
-    expect(wrapper.text()).toContain("¿Quién necesita cuidados?");
+    expect(wrapper.text()).toContain("¿Quién necesita compañía?");
     expect(wrapper.findAll('input[name="grupo-solicitud"]')).toHaveLength(6);
     expect(wrapper.text()).toContain("Elige arriba quién necesita cuidados");
     expect(wrapper.find("#paciente").exists()).toBe(false);
