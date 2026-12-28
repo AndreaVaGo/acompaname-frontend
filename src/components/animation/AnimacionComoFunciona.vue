@@ -383,7 +383,7 @@ onBeforeUnmount(() => {
   padding: 0.8cqw;
   border-radius: 5cqw;
   background-color: var(--color-text);
-  box-shadow: 0 2cqw 5cqw rgba(26, 46, 42, 0.25);
+  box-shadow: 0 2cqw 5cqw rgba(18, 49, 63, 0.25);
 }
 
 .animacion__pantalla {
