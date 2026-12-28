@@ -137,7 +137,7 @@ async function handleSubmit() {
 </script>
 
 <template>
-  <PantallaConFoto>
+  <PantallaConFoto modo="registro">
     <div class="register">
       <div class="register__wrapper">
         <h1>Crear cuenta</h1>
