@@ -10,6 +10,8 @@ import CintaDeCuidados from "../../components/animation/CintaDeCuidados.vue";
 import { progresoDeScroll, pasoDeProgreso } from "../../utils/pasosScroll";
 import { PAGOS_ACTIVOS } from "../../utils/funcionesBeta";
 import LogoX from "../../components/LogoX.vue";
+import IconoHospital from "../../components/IconoHospital.vue";
+import IconoCasa from "../../components/IconoCasa.vue";
 
 const authStore = useAuthStore(pinia);
 
@@ -89,6 +91,12 @@ const botones = computed(() => {
 <template>
   <div class="landing">
     <section class="landing__hero">
+      <!-- Tres burbujas de color que flotan despacio detrás de la cabecera. Son solo adorno -->
+      <div class="landing__burbujas" aria-hidden="true">
+        <span class="landing__burbuja landing__burbuja--1"></span>
+        <span class="landing__burbuja landing__burbuja--2"></span>
+        <span class="landing__burbuja landing__burbuja--3"></span>
+      </div>
       <div class="landing__hero-content">
         <span class="landing__badge">
           <span class="landing__badge-icon">♥</span>
@@ -127,12 +135,12 @@ const botones = computed(() => {
         <!-- Dos entradas directas a la búsqueda, con el tipo de cuidado ya elegido -->
         <nav class="landing__opciones" aria-label="Qué tipo de acompañamiento necesitas">
           <RouterLink to="/buscar?tipo=hospitalario" class="landing__opcion">
-            <span class="landing__opcion-icono" aria-hidden="true">🏥</span>
+            <span class="landing__opcion-icono" aria-hidden="true"><IconoHospital /></span>
             <span class="landing__opcion-titulo">En el hospital</span>
             <span class="landing__opcion-texto">Compañía en la planta</span>
           </RouterLink>
           <RouterLink to="/buscar?tipo=domicilio" class="landing__opcion">
-            <span class="landing__opcion-icono" aria-hidden="true">🏠</span>
+            <span class="landing__opcion-icono" aria-hidden="true"><IconoCasa /></span>
             <span class="landing__opcion-titulo">En casa</span>
             <span class="landing__opcion-texto">Ayuda cerca, a tu ritmo</span>
           </RouterLink>
@@ -512,8 +520,65 @@ const botones = computed(() => {
   animation-delay: 450ms;
 }
 
+/* Burbujas de fondo: flotan muy despacio y quedan detrás del texto */
+.landing__hero {
+  position: relative;
+}
+
+.landing__burbujas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.landing__burbuja {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  animation: burbuja-flotar 9s ease-in-out infinite alternate;
+}
+
+.landing__burbuja--1 {
+  width: 150px;
+  height: 150px;
+  top: 6%;
+  right: 8%;
+  background: radial-gradient(circle at 30% 30%, rgba(227, 169, 47, 0.55), rgba(227, 169, 47, 0.08));
+}
+
+.landing__burbuja--2 {
+  width: 90px;
+  height: 90px;
+  top: 52%;
+  right: 30%;
+  background: radial-gradient(circle at 30% 30%, rgba(31, 78, 107, 0.4), rgba(31, 78, 107, 0.05));
+  animation-duration: 11s;
+  animation-delay: -3s;
+}
+
+.landing__burbuja--3 {
+  width: 60px;
+  height: 60px;
+  bottom: 8%;
+  left: 3%;
+  background: radial-gradient(circle at 30% 30%, rgba(227, 169, 47, 0.45), rgba(227, 169, 47, 0.05));
+  animation-duration: 8s;
+  animation-delay: -5s;
+}
+
+@keyframes burbuja-flotar {
+  from {
+    transform: translateY(0) scale(1);
+  }
+  to {
+    transform: translateY(-26px) scale(1.08);
+  }
+}
+
 /* Las dos tarjetas "En el hospital" y "En casa" */
 .landing__opciones {
+  perspective: 900px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--gap-sm);
@@ -521,6 +586,8 @@ const botones = computed(() => {
 }
 
 .landing__opcion {
+  position: relative;
+  transform-style: preserve-3d;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -537,15 +604,54 @@ const botones = computed(() => {
     border-color var(--dur-med) var(--ease-out);
 }
 
-.landing__opcion:hover {
-  transform: translateY(-3px);
-  border-color: var(--color-accent-dark);
-  box-shadow: var(--shadow-card-hover);
+/* Un brillo ocre se enciende por dentro cuando la tarjeta se inclina */
+.landing__opcion::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 20% 0%, rgba(227, 169, 47, 0.28), transparent 60%);
+  transition: opacity var(--dur-med) var(--ease-out);
+}
+
+/* Solo con ratón o teclado: la tarjeta se inclina en 3D y el icono se adelanta */
+@media (hover: hover) {
+  .landing__opcion:hover,
+  .landing__opcion:focus-visible {
+    transform: translateY(-6px) rotateX(7deg) rotateY(-5deg);
+    border-color: var(--color-accent-dark);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .landing__opcion:nth-child(2):hover,
+  .landing__opcion:nth-child(2):focus-visible {
+    transform: translateY(-6px) rotateX(7deg) rotateY(5deg);
+  }
+
+  .landing__opcion:hover::after,
+  .landing__opcion:focus-visible::after {
+    opacity: 1;
+  }
+
+  .landing__opcion:hover .landing__opcion-icono,
+  .landing__opcion:focus-visible .landing__opcion-icono {
+    transform: translateZ(34px) scale(1.08);
+  }
 }
 
 .landing__opcion-icono {
-  font-size: 1.5rem;
-  line-height: 1;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  padding: 9px;
+  margin-bottom: 6px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--color-accent-bg), var(--color-white));
+  box-shadow: 0 4px 10px rgba(31, 78, 107, 0.12);
+  transition: transform var(--dur-med) var(--ease-out);
 }
 
 .landing__opcion-titulo {
@@ -570,8 +676,21 @@ const botones = computed(() => {
     transition: none;
   }
 
-  .landing__opcion:hover {
+  .landing__opcion:hover,
+  .landing__opcion:focus-visible,
+  .landing__opcion:nth-child(2):hover,
+  .landing__opcion:nth-child(2):focus-visible {
     transform: none;
+  }
+
+  .landing__opcion-icono,
+  .landing__opcion:hover .landing__opcion-icono {
+    transition: none;
+    transform: none;
+  }
+
+  .landing__burbuja {
+    animation: none;
   }
 }
 
