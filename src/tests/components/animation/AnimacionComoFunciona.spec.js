@@ -32,7 +32,7 @@ describe("AnimacionComoFunciona", () => {
     const wrapper = mount(AnimacionComoFunciona);
     const escenario = wrapper.find('[role="img"]');
     expect(escenario.attributes("aria-label")).toContain("Animación de 15 segundos");
-    expect(escenario.attributes("aria-label")).toContain("Acompáñame");
+    expect(escenario.attributes("aria-label")).toContain("Xuntinos");
   });
 
   test("dibuja las tres siluetas de la escena de apertura", () => {
