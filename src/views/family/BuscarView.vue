@@ -735,7 +735,7 @@ const cuidadoresMostrados = computed(() => {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(circle at 12% 18%, rgba(242, 137, 107, 0.28), transparent 45%),
+    radial-gradient(circle at 12% 18%, rgba(227, 169, 47, 0.28), transparent 45%),
     radial-gradient(circle at 88% 62%, rgba(46, 125, 91, 0.24), transparent 50%);
   background-size: 130% 130%;
   animation: buscar-degradado 20s ease-in-out infinite alternate;
