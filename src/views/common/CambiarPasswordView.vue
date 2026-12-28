@@ -71,7 +71,7 @@ async function descargarMisDatos() {
     const url = URL.createObjectURL(archivo);
     const enlace = document.createElement("a");
     enlace.href = url;
-    enlace.download = "mis-datos-acompaname.json";
+    enlace.download = "mis-datos-xuntinos.json";
     enlace.click();
     URL.revokeObjectURL(url);
     descargaHecha.value = true;
@@ -195,7 +195,7 @@ async function handleSubmit() {
       <div class="cambiar-password__sesiones tarjeta-cristal">
         <h2 class="titulo-seccion" data-icono="📦">Tus datos</h2>
         <p class="cambiar-password__ayuda cambiar-password__ayuda--sesiones">
-          Descarga en un archivo todo lo que Acompáñame guarda de ti: tu
+          Descarga en un archivo todo lo que Xuntinos guarda de ti: tu
           cuenta, tu perfil, tus solicitudes, pagos, valoraciones y los
           mensajes que has escrito. No incluye tu contraseña.
         </p>
