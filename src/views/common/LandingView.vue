@@ -410,7 +410,7 @@ const botones = computed(() => {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(circle at 12% 18%, rgba(242, 137, 107, 0.2), transparent 45%),
+    radial-gradient(circle at 12% 18%, rgba(227, 169, 47, 0.2), transparent 45%),
     radial-gradient(circle at 88% 62%, rgba(46, 125, 91, 0.18), transparent 50%);
 }
 
@@ -754,7 +754,7 @@ const botones = computed(() => {
   border-radius: 50%;
   margin-bottom: 12px;
   transition: transform var(--dur-med) var(--ease-out);
-  --halo: rgba(242, 137, 107, 0.45);
+  --halo: rgba(227, 169, 47, 0.45);
   animation: latido 3s ease-out infinite;
 }
 
