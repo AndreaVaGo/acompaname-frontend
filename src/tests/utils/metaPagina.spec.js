@@ -8,7 +8,7 @@ import {
 
 describe("tituloDePagina", () => {
   test("une el título de la página con el nombre de la web", () => {
-    expect(tituloDePagina("Aviso legal")).toBe("Aviso legal · Acompáñame");
+    expect(tituloDePagina("Aviso legal")).toBe("Aviso legal · Xuntinos");
   });
 
   test("sin título deja solo el nombre de la web", () => {
@@ -25,7 +25,7 @@ describe("aplicarMeta", () => {
   test("pone el título y la descripción de la página", () => {
     aplicarMeta({ titulo: "Términos y condiciones", descripcion: "Texto nuevo" });
 
-    expect(document.title).toBe("Términos y condiciones · Acompáñame");
+    expect(document.title).toBe("Términos y condiciones · Xuntinos");
     expect(
       document.querySelector('meta[name="description"]').getAttribute("content"),
     ).toBe("Texto nuevo");
@@ -44,6 +44,6 @@ describe("aplicarMeta", () => {
 
     aplicarMeta({ titulo: "Mis pagos" });
 
-    expect(document.title).toBe("Mis pagos · Acompáñame");
+    expect(document.title).toBe("Mis pagos · Xuntinos");
   });
 });

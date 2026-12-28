@@ -629,7 +629,7 @@ async function enviarSolicitud() {
               v-model="consentimiento"
             />
             <span>
-              Acepto que Acompáñame trate los datos de la persona cuidada ({{ DATOS_CONSENTIDOS }},
+              Acepto que Xuntinos trate los datos de la persona cuidada ({{ DATOS_CONSENTIDOS }},
               que pueden referirse a su salud) y los
               comparta solo con la persona cuidadora elegida, para gestionar esta solicitud.
               Confirmo que soy quien la cuida o que tengo su permiso para darlos. Más

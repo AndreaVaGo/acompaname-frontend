@@ -25,13 +25,13 @@ describe("AppFooter", () => {
   test("muestra el nombre de la aplicación", () => {
     const wrapper = montarFooter();
 
-    expect(wrapper.find(".footer__logo-text").text()).toBe("Acompáñame");
+    expect(wrapper.find(".footer__logo-text").text()).toBe("Xuntinos");
   });
 
   test("muestra el texto de copyright", () => {
     const wrapper = montarFooter();
 
-    expect(wrapper.find(".footer__text").text()).toContain("© 2026 Acompáñame");
+    expect(wrapper.find(".footer__text").text()).toContain("© 2026 Xuntinos");
   });
 
   test("muestra quién ha diseñado y desarrollado la web", () => {

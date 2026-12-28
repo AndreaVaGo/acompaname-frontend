@@ -340,7 +340,7 @@ async function eliminarValoracion(id) {
   <div class="admin pantalla">
     <header>
       <h1>Panel de administración</h1>
-      <p class="admin__subtitulo">Resumen de la actividad de Acompáñame.</p>
+      <p class="admin__subtitulo">Resumen de la actividad de Xuntinos.</p>
     </header>
 
     <p v-if="cargando" class="admin__estado">Cargando el panel...</p>

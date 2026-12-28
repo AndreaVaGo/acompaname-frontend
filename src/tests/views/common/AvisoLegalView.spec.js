@@ -82,7 +82,7 @@ describe("AvisoLegalView", () => {
   });
 
   // ACOM-269
-  test("dice que Acompáñame es intermediaria y no la empleadora", () => {
+  test("dice que Xuntinos es intermediaria y no la empleadora", () => {
     const wrapper = montarVista();
 
     expect(wrapper.text()).toContain("actúa solo como intermediaria");

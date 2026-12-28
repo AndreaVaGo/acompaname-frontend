@@ -115,7 +115,7 @@ function colorRol(rol) {
           Sugerencias
         </h2>
         <p class="admin-sugerencias__subtitulo">
-          Lo que las familias y las personas cuidadoras cambiarían de Acompáñame.
+          Lo que las familias y las personas cuidadoras cambiarían de Xuntinos.
         </p>
       </div>
 
