@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, watch } from "vue";
-import { RouterLink } from "vue-router";
+import { RouterLink, useRoute } from "vue-router";
 import CuidadorRepository from "@/repositories/CuidadorRepository";
 import SolicitudRepository from "@/repositories/SolicitudRepository";
 import VerificacionRepository from "@/repositories/VerificacionRepository";
@@ -28,7 +28,12 @@ const cuidadores = ref([]);
 const verificados = ref({});
 const busqueda = ref("");
 const ciudadBuscada = ref("");
-const tipoBuscado = ref("todos");
+// Desde la portada se puede llegar con el tipo ya elegido: /buscar?tipo=hospitalario
+const route = useRoute();
+const tipoDeLaUrl = route?.query?.tipo;
+const tipoBuscado = ref(
+  tipoDeLaUrl === "hospitalario" || tipoDeLaUrl === "domicilio" ? tipoDeLaUrl : "todos",
+);
 const sexoBuscado = ref("todos");
 const serviciosBuscados = ref([]);
 // Código del grupo de edad elegido ("" = cualquier edad)
