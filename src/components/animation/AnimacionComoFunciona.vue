@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from "vue";
-import IconoManoCorazon from "./IconoManoCorazon.vue";
+import LogoX from "../LogoX.vue";
 import { DURACION, calcular } from "../../utils/lineaDeTiempoHero";
 
 // Segundo en el que va la animación
@@ -150,7 +150,7 @@ onBeforeUnmount(() => {
         <div class="animacion__pantalla">
           <span class="animacion__muesca"></span>
           <div class="animacion__cabeza-app">
-            <span class="animacion__logo"><IconoManoCorazon /></span>
+            <span class="animacion__logo"><LogoX /></span>
             Acompáñame
           </div>
 
@@ -251,7 +251,7 @@ onBeforeUnmount(() => {
       <!-- Cierre -->
       <div class="animacion__cierre" :style="{ opacity: e.cierre }">
         <div class="animacion__marca" :style="{ transform: `scale(${e.marcaEscala})` }">
-          <IconoManoCorazon />
+          <LogoX />
         </div>
         <p class="animacion__nombre" :style="{ transform: `translateY(${e.nombreY}cqw)` }">Acompáñame</p>
         <p class="animacion__lema" :style="{ opacity: e.lema }">Cuidado y acompañamiento, cerca de ti.</p>
@@ -383,7 +383,7 @@ onBeforeUnmount(() => {
   padding: 0.8cqw;
   border-radius: 5cqw;
   background-color: var(--color-text);
-  box-shadow: 0 2cqw 5cqw rgba(26, 46, 42, 0.25);
+  box-shadow: 0 2cqw 5cqw rgba(18, 49, 63, 0.25);
 }
 
 .animacion__pantalla {

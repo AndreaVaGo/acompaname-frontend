@@ -112,7 +112,7 @@ function cerrarSesion() {
   padding: 36px 24px;
   /* Franja con las manchas coral y verde de la marca */
   background:
-    radial-gradient(circle at 15% 20%, rgba(242, 137, 107, 0.35), transparent 55%),
+    radial-gradient(circle at 15% 20%, rgba(227, 169, 47, 0.35), transparent 55%),
     radial-gradient(circle at 85% 80%, rgba(46, 125, 91, 0.28), transparent 55%),
     var(--color-accent-bg);
 

@@ -12,7 +12,7 @@ function bloqueDesde(texto) {
 describe("base.css · pantalla y tarjeta de cristal", () => {
   test("el fondo usa el degradado de la portada y se desplaza despacio", () => {
     expect(base).toContain(".pantalla::before");
-    expect(base).toContain("radial-gradient(circle at 12% 18%, rgba(242, 137, 107");
+    expect(base).toContain("radial-gradient(circle at 12% 18%, rgba(227, 169, 47");
     expect(base).toContain("radial-gradient(circle at 88% 62%, rgba(46, 125, 91");
     expect(base).toContain("animation: pantalla-degradado");
   });
