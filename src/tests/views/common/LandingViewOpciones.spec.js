@@ -87,7 +87,9 @@ describe("BuscarView con el tipo en la dirección", () => {
     const sinTipo = await montarBuscar();
     const raro = await montarBuscar("otra-cosa");
 
-    expect(sinTipo.find("#filtro-tipo-todos").attributes("aria-pressed")).toBe("true");
-    expect(raro.find("#filtro-tipo-todos").attributes("aria-pressed")).toBe("true");
+    for (const wrapper of [sinTipo, raro]) {
+      expect(wrapper.find("#filtro-tipo-hospitalario").attributes("aria-pressed")).toBe("false");
+      expect(wrapper.find("#filtro-tipo-domicilio").attributes("aria-pressed")).toBe("false");
+    }
   });
 });

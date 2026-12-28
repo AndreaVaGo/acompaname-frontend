@@ -36,18 +36,6 @@ describe("BuscarView · diseño de tarjetas", () => {
     expect(archivo).toContain('class="buscar__card-centro"');
   });
 
-  test("el fondo usa el degradado de la portada y se desplaza despacio", () => {
-    expect(archivo).toContain(".buscar::before");
-    expect(archivo).toContain("radial-gradient(circle at 12% 18%, rgba(227, 169, 47");
-    expect(archivo).toContain("radial-gradient(circle at 88% 62%, rgba(46, 125, 91");
-    expect(archivo).toContain("animation: buscar-degradado");
-    expect(archivo).toContain("pointer-events: none");
-  });
-
-  test("el panel de filtros es de cristal para que se vea el fondo", () => {
-    expect(archivo).toContain("backdrop-filter: blur(14px)");
-  });
-
   test("las tarjetas son de cristal para no ser un bloque blanco", () => {
     expect(archivo).toContain("background-color: rgba(255, 255, 255, 0.8)");
     expect(archivo).toContain("backdrop-filter: blur(10px)");
@@ -57,14 +45,14 @@ describe("BuscarView · diseño de tarjetas", () => {
     expect(archivo).toContain(".buscar__card:nth-child(even) .buscar__card-cabecera");
   });
 
-  test("con reducir movimiento las manchas del fondo se quedan quietas", () => {
-    const bloque = archivo.slice(archivo.indexOf("@media (prefers-reduced-motion: reduce)"));
-
-    expect(bloque).toContain(".buscar::before");
-    expect(bloque).toContain("animation: none");
+  test("el fondo es liso, como en el prototipo, sin manchas ni degradado animado", () => {
+    expect(archivo).not.toContain(".buscar::before");
+    expect(archivo).not.toContain("buscar-degradado");
+    expect(archivo).not.toContain("buscar__volver");
   });
 
-  test("hay un enlace para volver al inicio", () => {
-    expect(archivo).toContain('<RouterLink to="/" class="buscar__volver">← Volver al inicio</RouterLink>');
+  test("los filtros de más van en un desplegable llamado Más filtros", () => {
+    expect(archivo).toContain('<details class="buscar__mas">');
+    expect(archivo).toContain("<summary>Más filtros</summary>");
   });
 });

@@ -158,7 +158,7 @@ describe("BuscarView · ordenar por cercanía", () => {
     await pedirCercania(wrapper, "Oviedo");
 
     // Se filtra por nombre: solo queda Ana, que sigue con su distancia
-    await wrapper.find(".buscar__input").setValue("ana");
+    await wrapper.find("#filtro-nombre").setValue("ana");
 
     expect(nombresEnPantalla(wrapper)).toEqual(["Ana"]);
     expect(wrapper.find(".buscar__card-distancia").text()).toContain("25 km");

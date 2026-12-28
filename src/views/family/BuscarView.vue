@@ -11,7 +11,6 @@ import SugerenciasMunicipios from "@/components/SugerenciasMunicipios.vue";
 import { TAREAS } from "@/utils/catalogoTareas";
 import {
   codigoModalidad,
-  buscarModalidad,
   buscarExtra,
 } from "@/utils/catalogoModalidades";
 import EtiquetaCuidado from "@/components/EtiquetaCuidado.vue";
@@ -39,6 +38,15 @@ const serviciosBuscados = ref([]);
 // Código del grupo de edad elegido ("" = cualquier edad)
 const grupoBuscado = ref("");
 const soloDisponibles = ref(false);
+
+// «Ver resultados» lleva a la lista (los filtros ya se aplican al cambiarlos)
+function verResultados() {
+  const lista = document.getElementById("buscar-resultados");
+  if (lista) {
+    lista.scrollIntoView({ behavior: "smooth", block: "start" });
+    lista.focus({ preventScroll: true });
+  }
+}
 
 // Los dos paneles grandes de arriba: pulsar el que ya está elegido vuelve a "todos"
 function elegirTipo(tipo) {
@@ -291,13 +299,9 @@ const cuidadoresMostrados = computed(() => {
 
 <template>
   <div class="buscar">
-    <RouterLink to="/" class="buscar__volver">← Volver al inicio</RouterLink>
-
     <header class="buscar__header">
-      <h1>Personas cuidadoras disponibles</h1>
-      <p>
-        Elige el tipo de cuidado que necesitas y mira quién puede acompañaros.
-      </p>
+      <h1>Personas cuidadoras <span class="buscar__resalte">cerca de ti</span></h1>
+      <p>Cuéntanos dónde se necesita compañía y te mostramos quién puede ir.</p>
     </header>
 
     <div class="buscar__paneles" role="group" aria-labelledby="buscar-paneles-titulo">
@@ -308,7 +312,6 @@ const cuidadoresMostrados = computed(() => {
         <button
           id="filtro-tipo-hospitalario"
           type="button"
-          :data-icono="buscarModalidad('hospitalario').icono"
           class="buscar__panel"
           :class="{ 'buscar__panel--activo': tipoBuscado === 'hospitalario' }"
           :aria-pressed="tipoBuscado === 'hospitalario'"
@@ -322,7 +325,6 @@ const cuidadoresMostrados = computed(() => {
         <button
           id="filtro-tipo-domicilio"
           type="button"
-          :data-icono="buscarModalidad('domicilio').icono"
           class="buscar__panel"
           :class="{ 'buscar__panel--activo': tipoBuscado === 'domicilio' }"
           :aria-pressed="tipoBuscado === 'domicilio'"
@@ -334,40 +336,10 @@ const cuidadoresMostrados = computed(() => {
           </span>
         </button>
       </div>
-      <button
-        id="filtro-tipo-todos"
-        type="button"
-        class="buscar__filter-btn buscar__paneles-todos"
-        :class="{ 'buscar__filter-btn--active': tipoBuscado === 'todos' }"
-        :aria-pressed="tipoBuscado === 'todos'"
-        @click="tipoBuscado = 'todos'"
-      >
-        Ver todos los tipos
-      </button>
     </div>
 
-    <div class="buscar__search">
-      <input
-        type="text"
-        v-model="busqueda"
-        placeholder="Buscar por nombre o especialidad..."
-        class="buscar__input"
-      />
-      <button class="btn btn--primary">Buscar</button>
-    </div>
-
-    <div class="buscar__filters">
-      <!-- La edad de la persona que necesita cuidados es lo primero que se elige -->
-      <div class="buscar__filter-group buscar__filter-group--ancho buscar__filter-group--primero">
-        <SelectorGrupos
-          v-model="grupoBuscado"
-          legend="Edad de la persona que necesita cuidados"
-          texto-todos="Cualquier edad"
-          name="filtro-grupo"
-        />
-      </div>
-
-      <div class="buscar__filter-group">
+    <form class="buscar__barra" @submit.prevent="verResultados">
+      <div class="buscar__barra-ciudad">
         <label for="filtro-ciudad">Ciudad</label>
         <input
           type="text"
@@ -375,229 +347,243 @@ const cuidadoresMostrados = computed(() => {
           list="lista-municipios"
           autocomplete="off"
           v-model="ciudadBuscada"
-          placeholder="Oviedo, Gijón, Madrid..."
+          placeholder="Oviedo, Gijón, Avilés…"
           class="buscar__input buscar__input--ciudad"
         />
         <SugerenciasMunicipios :texto="ciudadBuscada" />
       </div>
+      <button
+        id="filtro-disponible"
+        type="button"
+        class="buscar__pastilla"
+        :class="{ 'buscar__pastilla--activa': soloDisponibles }"
+        :aria-pressed="soloDisponibles"
+        @click="soloDisponibles = !soloDisponibles"
+      >
+        Solo disponibles hoy
+      </button>
+      <button type="submit" id="buscar-ver-resultados" class="buscar__ver">Ver resultados</button>
+    </form>
 
-      <div class="buscar__filter-group">
-        <label for="cerca-lugar">Ordenar por cercanía</label>
-        <div class="buscar__cerca">
+    <details class="buscar__mas">
+      <summary>Más filtros</summary>
+      <div class="buscar__filters">
+        <div class="buscar__filter-group">
+          <label for="filtro-nombre">Nombre o especialidad</label>
           <input
             type="text"
-            id="cerca-lugar"
-            v-model="lugarCerca"
-            placeholder="Tu ciudad o código postal"
+            id="filtro-nombre"
+            v-model="busqueda"
+            placeholder="Buscar por nombre o especialidad..."
             class="buscar__input buscar__input--ciudad"
-            @keydown.enter.prevent="ordenarPorCercania"
           />
-          <button
-            type="button"
-            id="cerca-buscar"
-            class="btn btn--secondary"
-            :disabled="buscandoCerca"
-            @click="ordenarPorCercania"
-          >
-            {{ buscandoCerca ? "Calculando…" : "Ver quién está más cerca" }}
-          </button>
         </div>
-        <p class="buscar__cerca-nota">
-          Solo sirve para medir la distancia hasta la ciudad de cada persona cuidadora; no se guarda.
-        </p>
-        <p role="alert" v-if="errorCerca" class="buscar__error">{{ errorCerca }}</p>
-      </div>
 
-      <div class="buscar__filter-group">
-        <p class="buscar__filter-titulo">Fechas del servicio</p>
-        <div class="buscar__fechas">
-          <div class="buscar__fecha">
-            <label for="filtro-fecha-desde">Desde</label>
+        <!-- La edad de la persona que necesita cuidados es lo primero que se elige -->
+        <div class="buscar__filter-group buscar__filter-group--ancho buscar__filter-group--primero">
+          <SelectorGrupos
+            v-model="grupoBuscado"
+            legend="Edad de la persona que necesita cuidados"
+            texto-todos="Cualquier edad"
+            name="filtro-grupo"
+          />
+        </div>
+
+        <div class="buscar__filter-group">
+          <label for="cerca-lugar">Ordenar por cercanía</label>
+          <div class="buscar__cerca">
             <input
-              type="date"
-              id="filtro-fecha-desde"
-              v-model="fechaDesde"
-              class="buscar__input buscar__input--fecha"
+              type="text"
+              id="cerca-lugar"
+              v-model="lugarCerca"
+              placeholder="Tu ciudad o código postal"
+              class="buscar__input buscar__input--ciudad"
+              @keydown.enter.prevent="ordenarPorCercania"
             />
+            <button
+              type="button"
+              id="cerca-buscar"
+              class="btn btn--secondary"
+              :disabled="buscandoCerca"
+              @click="ordenarPorCercania"
+            >
+              {{ buscandoCerca ? "Calculando…" : "Ver quién está más cerca" }}
+            </button>
           </div>
-          <div class="buscar__fecha">
-            <label for="filtro-fecha-hasta">Hasta</label>
-            <input
-              type="date"
-              id="filtro-fecha-hasta"
-              v-model="fechaHasta"
-              class="buscar__input buscar__input--fecha"
-            />
+          <p class="buscar__cerca-nota">
+            Solo sirve para medir la distancia hasta la ciudad de cada persona cuidadora; no se guarda.
+          </p>
+          <p role="alert" v-if="errorCerca" class="buscar__error">{{ errorCerca }}</p>
+        </div>
+
+        <div class="buscar__filter-group">
+          <p class="buscar__filter-titulo">Fechas del servicio</p>
+          <div class="buscar__fechas">
+            <div class="buscar__fecha">
+              <label for="filtro-fecha-desde">Desde</label>
+              <input
+                type="date"
+                id="filtro-fecha-desde"
+                v-model="fechaDesde"
+                class="buscar__input buscar__input--fecha"
+              />
+            </div>
+            <div class="buscar__fecha">
+              <label for="filtro-fecha-hasta">Hasta</label>
+              <input
+                type="date"
+                id="filtro-fecha-hasta"
+                v-model="fechaHasta"
+                class="buscar__input buscar__input--fecha"
+              />
+            </div>
+          </div>
+          <div class="buscar__fechas">
+            <div class="buscar__fecha">
+              <label for="filtro-hora-desde">Desde las (opcional)</label>
+              <input
+                type="time"
+                id="filtro-hora-desde"
+                v-model="horaDesde"
+                class="buscar__input buscar__input--fecha"
+              />
+            </div>
+            <div class="buscar__fecha">
+              <label for="filtro-hora-hasta">Hasta las (opcional)</label>
+              <input
+                type="time"
+                id="filtro-hora-hasta"
+                v-model="horaHasta"
+                class="buscar__input buscar__input--fecha"
+              />
+            </div>
+          </div>
+          <p role="alert" v-if="errorFechas" class="buscar__error">{{ errorFechas }}</p>
+        </div>
+
+        <div class="buscar__filter-group">
+          <label>Sexo de la persona cuidadora</label>
+          <div class="buscar__filter-options">
+            <button
+              id="filtro-sexo-todos"
+              class="buscar__filter-btn"
+              :class="{ 'buscar__filter-btn--active': sexoBuscado === 'todos' }"
+              @click="sexoBuscado = 'todos'"
+            >
+              Cualquiera
+            </button>
+            <button
+              id="filtro-sexo-mujer"
+              class="buscar__filter-btn"
+              :class="{ 'buscar__filter-btn--active': sexoBuscado === 'MUJER' }"
+              @click="sexoBuscado = 'MUJER'"
+            >
+              Mujer
+            </button>
+            <button
+              id="filtro-sexo-hombre"
+              class="buscar__filter-btn"
+              :class="{ 'buscar__filter-btn--active': sexoBuscado === 'HOMBRE' }"
+              @click="sexoBuscado = 'HOMBRE'"
+            >
+              Hombre
+            </button>
           </div>
         </div>
-        <div class="buscar__fechas">
-          <div class="buscar__fecha">
-            <label for="filtro-hora-desde">Desde las (opcional)</label>
-            <input
-              type="time"
-              id="filtro-hora-desde"
-              v-model="horaDesde"
-              class="buscar__input buscar__input--fecha"
-            />
+
+        <div class="buscar__filter-group">
+          <label>Vehículo propio</label>
+          <div class="buscar__filter-options">
+            <button
+              id="filtro-indiferente"
+              class="buscar__filter-btn"
+              :class="{ 'buscar__filter-btn--active': !soloVehiculo }"
+              @click="soloVehiculo = false"
+            >
+              Indiferente
+            </button>
+            <button
+              id="filtro-vehiculo"
+              :data-icono="buscarExtra('vehiculo').icono"
+              class="buscar__filter-btn"
+              :class="{ 'buscar__filter-btn--active': soloVehiculo }"
+              @click="soloVehiculo = true"
+            >
+              Con vehículo propio
+            </button>
           </div>
-          <div class="buscar__fecha">
-            <label for="filtro-hora-hasta">Hasta las (opcional)</label>
-            <input
-              type="time"
-              id="filtro-hora-hasta"
-              v-model="horaHasta"
-              class="buscar__input buscar__input--fecha"
-            />
+        </div>
+
+        <div class="buscar__filter-group">
+          <label>Valoración mínima</label>
+          <div class="buscar__filter-options">
+            <button
+              id="filtro-valoracion-0"
+              class="buscar__filter-btn"
+              :class="{ 'buscar__filter-btn--active': valoracionMinima === 0 }"
+              @click="valoracionMinima = 0"
+            >
+              Cualquiera
+            </button>
+            <button
+              id="filtro-valoracion-3"
+              class="buscar__filter-btn"
+              :class="{ 'buscar__filter-btn--active': valoracionMinima === 3 }"
+              @click="valoracionMinima = 3"
+            >
+              3 ⭐ o más
+            </button>
+            <button
+              id="filtro-valoracion-4"
+              class="buscar__filter-btn"
+              :class="{ 'buscar__filter-btn--active': valoracionMinima === 4 }"
+              @click="valoracionMinima = 4"
+            >
+              4 ⭐ o más
+            </button>
+            <button
+              id="filtro-valoracion-45"
+              class="buscar__filter-btn"
+              :class="{ 'buscar__filter-btn--active': valoracionMinima === 4.5 }"
+              @click="valoracionMinima = 4.5"
+            >
+              4.5 ⭐ o más
+            </button>
           </div>
         </div>
-        <p role="alert" v-if="errorFechas" class="buscar__error">{{ errorFechas }}</p>
-      </div>
 
-      <div class="buscar__filter-group">
-        <label>Sexo de la persona cuidadora</label>
-        <div class="buscar__filter-options">
-          <button
-            id="filtro-sexo-todos"
-            class="buscar__filter-btn"
-            :class="{ 'buscar__filter-btn--active': sexoBuscado === 'todos' }"
-            @click="sexoBuscado = 'todos'"
-          >
-            Cualquiera
-          </button>
-          <button
-            id="filtro-sexo-mujer"
-            class="buscar__filter-btn"
-            :class="{ 'buscar__filter-btn--active': sexoBuscado === 'MUJER' }"
-            @click="sexoBuscado = 'MUJER'"
-          >
-            Mujer
-          </button>
-          <button
-            id="filtro-sexo-hombre"
-            class="buscar__filter-btn"
-            :class="{ 'buscar__filter-btn--active': sexoBuscado === 'HOMBRE' }"
-            @click="sexoBuscado = 'HOMBRE'"
-          >
-            Hombre
-          </button>
+        <!-- Los servicios van al final, en un bloque propio de ancho completo -->
+        <div class="buscar__filter-group buscar__filter-group--ancho">
+          <p class="buscar__filter-titulo">Ayuda que necesitas</p>
+          <div class="buscar__servicios">
+            <label
+              v-for="servicio in TAREAS"
+              :key="servicio.codigo"
+              class="buscar__check"
+              :class="{
+                'buscar__check--marcado': serviciosBuscados.includes(
+                  servicio.codigo,
+                ),
+              }"
+            >
+              <input
+                type="checkbox"
+                :id="'filtro-servicio-' + servicio.codigo"
+                :value="servicio.codigo"
+                v-model="serviciosBuscados"
+              />
+              {{ servicio.nombre }}
+            </label>
+          </div>
         </div>
       </div>
-
-      <div class="buscar__filter-group">
-        <label>Disponibilidad</label>
-        <div class="buscar__filter-options">
-          <button
-            id="filtro-cualquier-disponibilidad"
-            class="buscar__filter-btn"
-            :class="{ 'buscar__filter-btn--active': !soloDisponibles }"
-            @click="soloDisponibles = false"
-          >
-            Cualquier disponibilidad
-          </button>
-          <button
-            id="filtro-disponible"
-            :data-icono="buscarExtra('disponible').icono"
-            class="buscar__filter-btn"
-            :class="{ 'buscar__filter-btn--active': soloDisponibles }"
-            @click="soloDisponibles = true"
-          >
-            Disponible ahora
-          </button>
-        </div>
-      </div>
-
-      <div class="buscar__filter-group">
-        <label>Vehículo propio</label>
-        <div class="buscar__filter-options">
-          <button
-            id="filtro-indiferente"
-            class="buscar__filter-btn"
-            :class="{ 'buscar__filter-btn--active': !soloVehiculo }"
-            @click="soloVehiculo = false"
-          >
-            Indiferente
-          </button>
-          <button
-            id="filtro-vehiculo"
-            :data-icono="buscarExtra('vehiculo').icono"
-            class="buscar__filter-btn"
-            :class="{ 'buscar__filter-btn--active': soloVehiculo }"
-            @click="soloVehiculo = true"
-          >
-            Con vehículo propio
-          </button>
-        </div>
-      </div>
-
-      <div class="buscar__filter-group">
-        <label>Valoración mínima</label>
-        <div class="buscar__filter-options">
-          <button
-            id="filtro-valoracion-0"
-            class="buscar__filter-btn"
-            :class="{ 'buscar__filter-btn--active': valoracionMinima === 0 }"
-            @click="valoracionMinima = 0"
-          >
-            Cualquiera
-          </button>
-          <button
-            id="filtro-valoracion-3"
-            class="buscar__filter-btn"
-            :class="{ 'buscar__filter-btn--active': valoracionMinima === 3 }"
-            @click="valoracionMinima = 3"
-          >
-            3 ⭐ o más
-          </button>
-          <button
-            id="filtro-valoracion-4"
-            class="buscar__filter-btn"
-            :class="{ 'buscar__filter-btn--active': valoracionMinima === 4 }"
-            @click="valoracionMinima = 4"
-          >
-            4 ⭐ o más
-          </button>
-          <button
-            id="filtro-valoracion-45"
-            class="buscar__filter-btn"
-            :class="{ 'buscar__filter-btn--active': valoracionMinima === 4.5 }"
-            @click="valoracionMinima = 4.5"
-          >
-            4.5 ⭐ o más
-          </button>
-        </div>
-      </div>
-
-      <!-- Los servicios van al final, en un bloque propio de ancho completo -->
-      <div class="buscar__filter-group buscar__filter-group--ancho">
-        <p class="buscar__filter-titulo">Ayuda que necesitas</p>
-        <div class="buscar__servicios">
-          <label
-            v-for="servicio in TAREAS"
-            :key="servicio.codigo"
-            class="buscar__check"
-            :class="{
-              'buscar__check--marcado': serviciosBuscados.includes(
-                servicio.codigo,
-              ),
-            }"
-          >
-            <input
-              type="checkbox"
-              :id="'filtro-servicio-' + servicio.codigo"
-              :value="servicio.codigo"
-              v-model="serviciosBuscados"
-            />
-            {{ servicio.nombre }}
-          </label>
-        </div>
-      </div>
-    </div>
+    </details>
 
     <p role="alert" v-if="error" class="buscar__error">{{ error }}</p>
 
-    <p class="buscar__count">
+    <p id="buscar-resultados" tabindex="-1" class="buscar__count">
       {{ cuidadoresMostrados.length }}
-      {{ cuidadoresMostrados.length === 1 ? "persona cuidadora" : "personas cuidadoras" }} para ti
+      {{ cuidadoresMostrados.length === 1 ? "persona disponible" : "personas disponibles" }}
     </p>
 
     <p v-if="ordenadoPorCercania" class="buscar__cerca-estado">
@@ -746,60 +732,31 @@ const cuidadoresMostrados = computed(() => {
   margin: 0 auto;
 }
 
-/* Fondo con el mismo degradado de la portada (coral arriba a la izquierda y verde a la derecha).
-   Va fijo en la pantalla y se desplaza muy despacio para dar vida a la página */
-.buscar::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 12% 18%, rgba(227, 169, 47, 0.28), transparent 45%),
-    radial-gradient(circle at 88% 62%, rgba(46, 125, 91, 0.24), transparent 50%);
-  background-size: 130% 130%;
-  animation: buscar-degradado 20s ease-in-out infinite alternate;
-}
-
-@keyframes buscar-degradado {
-  from {
-    background-position: 0% 0%;
-  }
-  to {
-    background-position: 100% 100%;
-  }
-}
-
-/* Enlace para volver a la portada; la flecha se mueve un poco al pasar el ratón */
-.buscar__volver {
-  display: inline-block;
-  margin-bottom: 16px;
-  color: var(--color-text);
-  font-weight: bold;
-  text-decoration: none;
-  transition: transform var(--dur-fast) var(--ease-out);
-}
-
-.buscar__volver:hover {
-  transform: translateX(-4px);
-  text-decoration: underline;
-}
-
 .buscar__header {
   & h1 {
-    font-size: 1.8rem;
-    margin-bottom: 6px;
+    margin: 0 0 10px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.2rem, 5vw, 2.9rem);
+    line-height: 1.1;
   }
 
   & p {
+    max-width: 640px;
+    margin: 0 0 28px;
+    font-size: 1.15rem;
+    line-height: 1.5;
     color: var(--color-text-muted);
-    margin-bottom: 24px;
   }
+}
+
+.buscar__resalte {
+  color: var(--color-accent-dark);
 }
 
 /* Los dos paneles grandes: dónde se necesita el acompañamiento */
 .buscar__paneles {
-  margin-bottom: 20px;
+  margin-bottom: 30px;
 }
 
 .buscar__paneles-titulo {
@@ -825,21 +782,9 @@ const cuidadoresMostrados = computed(() => {
   color: var(--color-text);
   background-color: var(--color-white);
   border: 2px solid var(--color-border);
-  border-radius: 20px;
-  box-shadow: var(--shadow-card);
+  border-radius: 18px;
   cursor: pointer;
-  transition:
-    transform var(--dur-med) var(--ease-out),
-    box-shadow var(--dur-med) var(--ease-out),
-    border-color var(--dur-med) var(--ease-out);
-}
-
-/* El icono va encima del título; el texto del panel sigue siendo solo título y frase */
-.buscar__panel[data-icono]::before {
-  content: attr(data-icono);
-  content: attr(data-icono) / "";
-  font-size: 1.5rem;
-  line-height: 1;
+  transition: border-color var(--dur-med) var(--ease-out);
 }
 
 .buscar__panel-titulo {
@@ -855,9 +800,7 @@ const cuidadoresMostrados = computed(() => {
 
 @media (hover: hover) {
   .buscar__panel:hover {
-    transform: translateY(-3px);
     border-color: var(--color-accent-dark);
-    box-shadow: var(--shadow-card-hover);
   }
 }
 
@@ -870,10 +813,6 @@ const cuidadoresMostrados = computed(() => {
 
 .buscar__panel--activo .buscar__panel-texto {
   color: var(--color-white);
-}
-
-.buscar__paneles-todos {
-  margin-top: 10px;
 }
 
 @media (max-width: 640px) {
@@ -890,20 +829,89 @@ const cuidadoresMostrados = computed(() => {
   .buscar__panel {
     transition: none;
   }
-
-  .buscar__panel:hover {
-    transform: none;
-  }
 }
 
-.buscar__search {
+/* La barra suave de filtros: ciudad, solo disponibles y ver resultados */
+.buscar__barra {
   display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-end;
+  margin-bottom: 14px;
+  padding: 20px 22px;
+  background-color: #dce8ee;
+  border-radius: 18px;
+}
 
-  & .btn {
-    padding: 12px 32px;
-  }
+.buscar__barra-ciudad {
+  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.buscar__barra-ciudad label {
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+.buscar__barra .buscar__input {
+  flex: none;
+  height: 48px;
+  max-width: none;
+  padding: 0 14px;
+  background-color: var(--color-white);
+  border: 2px solid #8fa6b3;
+  border-radius: 12px;
+}
+
+.buscar__pastilla,
+.buscar__ver {
+  height: 48px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.buscar__pastilla {
+  padding: 0 20px;
+  color: var(--color-accent-dark);
+  background-color: var(--color-white);
+  border: 2px solid var(--color-accent-dark);
+  border-radius: var(--radius-pill);
+}
+
+.buscar__pastilla--activa {
+  color: var(--color-white);
+  background-color: var(--color-accent-dark);
+}
+
+.buscar__ver {
+  padding: 0 26px;
+  color: var(--color-white);
+  background-color: var(--color-accent-dark);
+  border: 0;
+  border-radius: 12px;
+}
+
+/* El resto de filtros, escondidos hasta que se piden */
+.buscar__mas {
+  margin-bottom: 30px;
+}
+
+.buscar__mas summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  font-weight: bold;
+  color: var(--color-accent-dark);
+  cursor: pointer;
+}
+
+.buscar__mas[open] summary {
+  margin-bottom: 12px;
 }
 
 .buscar__input {
@@ -919,13 +927,6 @@ const cuidadoresMostrados = computed(() => {
   outline: none;
   border-color: var(--color-accent);
   box-shadow: 0 0 0 3px var(--color-accent-bg);
-}
-
-/* El buscador principal es redondeado y lleva sombra */
-.buscar__search .buscar__input {
-  border-radius: var(--radius-pill);
-  padding: 14px 22px;
-  box-shadow: var(--shadow-card);
 }
 
 .buscar__input--ciudad {
@@ -1015,15 +1016,11 @@ const cuidadoresMostrados = computed(() => {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 22px 40px;
-  /* Cristal: blanco translúcido con desenfoque, para que se vea el fondo moverse detrás */
-  background-color: rgba(226, 244, 233, 0.55);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: var(--radius-card);
-  border-top: 4px solid var(--color-accent);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
   padding: 28px;
-  margin-bottom: 24px;
-  box-shadow: var(--shadow-card);
+  margin-bottom: 8px;
 }
 
 /* Los servicios ocupan una fila entera, separada del resto por una línea */
@@ -1137,10 +1134,15 @@ const cuidadoresMostrados = computed(() => {
 }
 
 .buscar__count {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 500;
   color: var(--color-text);
-  font-size: 1.1rem;
-  font-weight: bold;
-  margin-bottom: 16px;
+}
+
+.buscar__count:focus {
+  outline: none;
 }
 
 /* Una tarjeta por fila: así caben todas las etiquetas sin apretarse */
@@ -1218,10 +1220,6 @@ const cuidadoresMostrados = computed(() => {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .buscar::before {
-    animation: none;
-  }
-
   .buscar__card {
     animation: none;
     transition: none;
