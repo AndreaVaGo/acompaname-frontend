@@ -38,7 +38,7 @@ describe("BuscarView · diseño de tarjetas", () => {
 
   test("el fondo usa el degradado de la portada y se desplaza despacio", () => {
     expect(archivo).toContain(".buscar::before");
-    expect(archivo).toContain("radial-gradient(circle at 12% 18%, rgba(242, 137, 107");
+    expect(archivo).toContain("radial-gradient(circle at 12% 18%, rgba(227, 169, 47");
     expect(archivo).toContain("radial-gradient(circle at 88% 62%, rgba(46, 125, 91");
     expect(archivo).toContain("animation: buscar-degradado");
     expect(archivo).toContain("pointer-events: none");
