@@ -220,7 +220,7 @@ async function handleSubmit() {
             <p v-if="errores.telefono" id="error-telefono" class="campo-error">{{ errores.telefono }}</p>
 
             <h2 class="titulo-seccion" data-icono="🧭">
-              ¿Cómo vas a usar Acompáñame?
+              ¿Cómo vas a usar Xuntinos?
             </h2>
             <div class="register__roles">
               <button
