@@ -242,12 +242,12 @@ onMounted(async () => {
 /* El pendiente es lo importante: fondo de acento (algo transparente, como el cristal) y número grande */
 .pagos__total--pendiente {
   --borde-tarjeta: var(--color-accent);
-  background-color: rgba(251, 224, 214, 0.85);
+  background-color: rgba(251, 239, 208, 0.85);
 }
 
 .pagos__total--pagado {
   --borde-tarjeta: var(--color-secondary);
-  background-color: rgba(214, 240, 224, 0.85);
+  background-color: rgba(215, 236, 232, 0.85);
 }
 
 .pagos__total-nombre {
@@ -290,7 +290,7 @@ onMounted(async () => {
 /* Los pendientes se distinguen de un vistazo: línea de acento y fondo suave */
 .pagos__tarjeta--pendiente {
   --borde-tarjeta: var(--color-accent);
-  background-color: rgba(251, 224, 214, 0.85);
+  background-color: rgba(251, 239, 208, 0.85);
 }
 
 .pagos__tarjeta--completado {
