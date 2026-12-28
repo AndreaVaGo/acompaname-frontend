@@ -342,47 +342,6 @@ describe("BuscarView", () => {
     expect(wrapper.find("#filtro-tipo-domicilio").attributes("aria-pressed")).toBe("false");
   });
 
-  test("muestra los servicios del cuidador en la tarjeta", async () => {
-    const wrapper = mount(BuscarView, {
-      global: { plugins: [router] },
-    });
-
-    await new Promise((resolve) => setTimeout(resolve, 0));
-
-    const etiquetas = wrapper.findAll(".buscar__tag--servicio");
-    expect(etiquetas.length).toBe(3);
-    expect(etiquetas[0].text()).toBe("Compañía y estimulación");
-    expect(etiquetas[1].text()).toBe("Moverse y pasear");
-    expect(etiquetas[2].text()).toBe("Compañía y estimulación");
-  });
-
-  test("muestra las titulaciones del cuidador con su nombre corto", async () => {
-    const wrapper = mount(BuscarView, {
-      global: { plugins: [router] },
-    });
-
-    await new Promise((resolve) => setTimeout(resolve, 0));
-
-    const etiquetas = wrapper.findAll(".buscar__tag--titulacion");
-    expect(etiquetas.length).toBe(3);
-    expect(etiquetas[0].text()).toBe("Primeros auxilios");
-    expect(etiquetas[1].text()).toBe("Enfermería");
-    expect(etiquetas[2].text()).toBe("TCAE");
-  });
-
-  test("un cuidador sin titulaciones no muestra la fila de titulaciones", async () => {
-    const wrapper = mount(BuscarView, {
-      global: { plugins: [router] },
-    });
-
-    await new Promise((resolve) => setTimeout(resolve, 0));
-
-    const tarjetaLuis = wrapper
-      .findAll(".buscar__card")
-      .find((tarjeta) => tarjeta.text().includes("Luis"));
-    expect(tarjetaLuis.find(".buscar__tag--titulacion").exists()).toBe(false);
-  });
-
   test("el filtro de un servicio solo deja a los que lo ofrecen", async () => {
     const wrapper = mount(BuscarView, {
       global: { plugins: [router] },
@@ -757,23 +716,16 @@ describe("BuscarView", () => {
     expect(wrapper.text()).toContain("0 personas disponibles");
   });
 
-  test("cada tarjeta enseña los grupos de edad a los que cuida la persona", async () => {
+  test("la tarjeta no repite los servicios, las titulaciones ni los grupos de edad", async () => {
     const wrapper = mount(BuscarView, {
       global: { plugins: [router] },
     });
 
     await new Promise((resolve) => setTimeout(resolve, 0));
 
-    const etiquetas = wrapper
-      .findAll(".buscar__tag--grupo")
-      .map((etiqueta) => etiqueta.text());
-    // Pepe: adultos y mayores. Ana: bebés y niñas y niños. Luis no tiene ninguno.
-    expect(etiquetas).toEqual([
-      "Personas adultas",
-      "Personas mayores",
-      "Bebés",
-      "Niñas y niños",
-    ]);
+    expect(wrapper.find(".buscar__tag--servicio").exists()).toBe(false);
+    expect(wrapper.find(".buscar__tag--titulacion").exists()).toBe(false);
+    expect(wrapper.find(".buscar__tag--grupo").exists()).toBe(false);
   });
 
   test("si falla la carga de cuidadores avisa en la pantalla", async () => {

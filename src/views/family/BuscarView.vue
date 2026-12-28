@@ -11,11 +11,10 @@ import SugerenciasMunicipios from "@/components/SugerenciasMunicipios.vue";
 import { TAREAS } from "@/utils/catalogoTareas";
 import {
   codigoModalidad,
+  buscarModalidad,
   buscarExtra,
 } from "@/utils/catalogoModalidades";
-import EtiquetaCuidado from "@/components/EtiquetaCuidado.vue";
 import { mensajeDeError } from "@/utils/mensajeDeError";
-import { moverFoco } from "@/utils/focoTarjeta";
 import { textoDistancia } from "@/utils/textoDistancia";
 import { PAGOS_ACTIVOS } from "@/utils/funcionesBeta";
 
@@ -192,9 +191,15 @@ function serviciosDe(cuidador) {
   return cuidador.servicios || [];
 }
 
-// Una persona cuidadora sin titulaciones indicadas se trata como una lista vacía
-function titulacionesDe(cuidador) {
-  return cuidador.titulaciones || [];
+// El primer nombre, para el botón «Ver perfil de Ana»
+function primerNombre(cuidador) {
+  return cuidador.usuarioNombre.trim().split(" ")[0];
+}
+
+// El nombre del tipo de cuidado de la etiqueta («Hospitalario», «A domicilio»...)
+function nombreDelTipo(cuidador) {
+  const modalidad = buscarModalidad(codigoModalidad(tipoDe(cuidador)));
+  return modalidad ? modalidad.nombre : "";
 }
 
 // Una persona cuidadora sin grupos de edad indicados se trata como una lista vacía
@@ -594,29 +599,25 @@ const cuidadoresMostrados = computed(() => {
     </p>
 
     <div class="buscar__grid">
-      <div
-        class="buscar__card"
-        :class="
-          cuidador.disponibleAhora
-            ? 'buscar__card--disponible'
-            : 'buscar__card--ocupado'
-        "
-        v-for="(cuidador, indice) in cuidadoresMostrados"
-        :key="cuidador.id"
-        :style="{ '--i': Math.min(indice, 8) }"
-        @mousemove="moverFoco"
-      >
+      <article class="buscar__card" v-for="cuidador in cuidadoresMostrados" :key="cuidador.id">
         <div class="buscar__card-cabecera">
-          <FotoCuidador
-            :foto="cuidador.foto"
-            :nombre="cuidador.usuarioNombre"
-            :tamano="64"
-          />
-          <div>
-            <h2>{{ cuidador.usuarioNombre }}</h2>
-            <p class="buscar__card-especialidad">{{ cuidador.especialidad }}</p>
-            <p v-if="cuidador.ciudad" class="buscar__card-ciudad">
-              📍 {{ cuidador.ciudad }}
+          <FotoCuidador :foto="cuidador.foto" :nombre="cuidador.usuarioNombre" :tamano="64" />
+          <div class="buscar__card-datos">
+            <h3>{{ cuidador.usuarioNombre }}</h3>
+            <p class="buscar__card-linea">
+              <template v-if="cuidador.ciudad">{{ cuidador.ciudad }} · </template>
+              <RouterLink
+                v-if="cuidador.valoracionMedia !== null"
+                :to="{ path: `/cuidador/${cuidador.id}`, query: { valoraciones: 1 } }"
+                class="buscar__card-valoracion-enlace"
+              >
+                <span aria-hidden="true">★ </span>
+                <span class="buscar__card-valoracion-texto"
+                  >{{ cuidador.valoracionMedia }} ({{ cuidador.numValoraciones }}
+                  {{ cuidador.numValoraciones === 1 ? "valoración" : "valoraciones" }})</span
+                >
+              </RouterLink>
+              <template v-else>Sin valoraciones todavía</template>
             </p>
             <p v-if="ordenadoPorCercania && textoDistancia(distancias[cuidador.id])" class="buscar__card-distancia">
               📏 {{ textoDistancia(distancias[cuidador.id]) }}
@@ -624,97 +625,30 @@ const cuidadoresMostrados = computed(() => {
           </div>
         </div>
 
-        <!-- Valoración y etiquetas: en pantallas anchas ocupan el centro de la fila -->
-        <div class="buscar__card-centro">
-        <p class="buscar__card-valoracion">
-          <template v-if="cuidador.valoracionMedia !== null">
-            <RouterLink
-              :to="{ path: `/cuidador/${cuidador.id}`, query: { valoraciones: 1 } }"
-              class="buscar__card-valoracion-enlace"
-            >
-              <span>⭐</span>
-              <span class="buscar__card-valoracion-texto"
-                >{{ cuidador.valoracionMedia }} ({{ cuidador.numValoraciones }}
-                {{
-                  cuidador.numValoraciones === 1 ? "valoración" : "valoraciones"
-                }})</span
-              >
-            </RouterLink>
-          </template>
-          <template v-else>Sin valoraciones todavía</template>
-        </p>
+        <p class="buscar__card-frase">{{ cuidador.especialidad }}</p>
 
         <div class="buscar__tags">
-          <EtiquetaCuidado
-            class="buscar__tag buscar__tag--tipo"
-            tipo="modalidad"
-            :codigo="codigoModalidad(tipoDe(cuidador))"
-          />
-          <EtiquetaCuidado
-            class="buscar__tag buscar__tag--disponible"
-            v-if="cuidador.disponibleAhora"
-            tipo="extra"
-            codigo="disponible"
-          />
-          <EtiquetaCuidado
-            class="buscar__tag buscar__tag--vehiculo"
-            v-if="cuidador.tieneVehiculo"
-            tipo="extra"
-            codigo="vehiculo"
-          />
-        </div>
-
-        <div class="buscar__tags" v-if="gruposDe(cuidador).length > 0">
-          <EtiquetaCuidado
-            class="buscar__tag buscar__tag--grupo"
-            v-for="codigo in gruposDe(cuidador)"
-            :key="codigo"
-            tipo="grupo"
-            :codigo="codigo"
-          />
-        </div>
-
-        <div
-          class="buscar__tags"
-          v-if="
-            titulacionesDe(cuidador).length > 0 ||
-            verificadoDe(cuidador).titulacionVerificada ||
-            verificadoDe(cuidador).antecedentesVerificados
-          "
-        >
-          <EtiquetaCuidado
-            class="buscar__tag buscar__tag--titulacion"
-            v-for="codigo in titulacionesDe(cuidador)"
-            :key="codigo"
-            :codigo="codigo"
-            tipo="titulacion"
-            corto
-          />
+          <span class="buscar__tag buscar__tag--tipo">{{ nombreDelTipo(cuidador) }}</span>
+          <span v-if="cuidador.tieneVehiculo" class="buscar__tag buscar__tag--vehiculo">
+            {{ buscarExtra("vehiculo").nombre }}
+          </span>
+          <span v-if="cuidador.disponibleAhora" class="buscar__tag buscar__tag--disponible">
+            {{ buscarExtra("disponible").nombre }}
+          </span>
           <InsigniaVerificado
+            v-if="verificadoDe(cuidador).titulacionVerificada || verificadoDe(cuidador).antecedentesVerificados"
             :titulacion="!!verificadoDe(cuidador).titulacionVerificada"
             :antecedentes="!!verificadoDe(cuidador).antecedentesVerificados"
           />
         </div>
 
-        <div class="buscar__tags" v-if="serviciosDe(cuidador).length > 0">
-          <EtiquetaCuidado
-            class="buscar__tag buscar__tag--servicio"
-            v-for="codigo in serviciosDe(cuidador)"
-            :key="codigo"
-            :codigo="codigo"
-            tipo="necesidad"
-          />
-        </div>
-
-        </div>
-
         <div class="buscar__card-footer">
           <span v-if="PAGOS_ACTIVOS" class="buscar__precio">{{ cuidador.tarifaHora }} €/hora</span>
-          <RouterLink :to="`/cuidador/${cuidador.id}`" class="btn btn--primary"
-            >Ver perfil</RouterLink
+          <RouterLink :to="`/cuidador/${cuidador.id}`" class="buscar__card-boton"
+            >Ver perfil de {{ primerNombre(cuidador) }}</RouterLink
           >
         </div>
-      </div>
+      </article>
     </div>
   </div>
 </template>
@@ -1145,250 +1079,99 @@ const cuidadoresMostrados = computed(() => {
   outline: none;
 }
 
-/* Una tarjeta por fila: así caben todas las etiquetas sin apretarse */
+/* Dos tarjetas por fila, blancas y sencillas, como en el prototipo */
 .buscar__grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--gap-md);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
 }
 
 .buscar__card {
   display: flex;
   flex-direction: column;
-  /* Tarjeta de cristal: casi blanca, pero deja pasar un poco del fondo */
-  background-color: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(10px);
-  border-radius: var(--radius-card);
-  border: 1px solid transparent;
-  border-top: 4px solid var(--color-border);
+  gap: 14px;
   padding: 22px;
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
-  position: relative;
-  /* Entrada escalonada: cada tarjeta aparece un poco después de la anterior */
-  animation: buscar-entra 0.5s var(--ease-out) backwards;
-  animation-delay: calc(var(--i, 0) * 60ms);
-  transition:
-    transform var(--dur-med) var(--ease-out),
-    box-shadow var(--dur-med) var(--ease-out);
-
-  & h2 {
-    margin: 0 0 4px;
-    font-size: 1.2rem;
-  }
-}
-
-/* Solo en pantallas con ratón: la tarjeta se eleva un poco */
-@media (hover: hover) {
-  .buscar__card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-card-hover);
-  }
-}
-
-@keyframes buscar-entra {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-}
-
-/* Resplandor verde suave que sigue al ratón dentro de la tarjeta */
-.buscar__card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    240px circle at var(--x, 50%) var(--y, 50%),
-    rgba(46, 125, 91, 0.12),
-    transparent 70%
-  );
-  transition: opacity var(--dur-med) var(--ease-out);
-}
-
-@media (hover: hover) {
-  .buscar__card:hover::after {
-    opacity: 1;
-  }
-}
-
-/* Cuidadores alternos: la franja de las tarjetas pares va en verde suave */
-.buscar__card:nth-child(even) .buscar__card-cabecera {
-  background-color: var(--color-secondary-bg);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .buscar__card {
-    animation: none;
-    transition: none;
-  }
-
-  .buscar__card:hover {
-    transform: none;
-  }
-
-  .buscar__card::after {
-    transition: none;
-  }
-}
-
-/* La línea de arriba indica la disponibilidad: verde si está disponible, roja si no */
-.buscar__card--disponible {
-  border-top-color: var(--color-secondary);
-}
-
-.buscar__card--ocupado {
-  border-top-color: var(--color-error);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
 }
 
 .buscar__card-cabecera {
   display: flex;
   align-items: center;
-  gap: 14px;
-  /* La franja de color llega hasta los bordes de la tarjeta */
-  margin: -22px -22px 16px;
-  padding: 22px;
-  background-color: var(--color-accent-bg);
+  gap: 16px;
 }
 
-.buscar__card-especialidad {
-  color: var(--color-text-muted);
-  font-size: 0.9rem;
+.buscar__card-datos {
+  min-width: 0;
+}
+
+.buscar__card h3 {
   margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
 }
 
-/* La ciudad va en negrita y con el color de texto normal para que se lea bien */
-.buscar__card-ciudad {
-  color: var(--color-text);
-  font-size: 0.9rem;
-  font-weight: bold;
-  margin: 4px 0 0;
-}
-
-.buscar__card-valoracion {
-  font-size: 1rem;
-  font-weight: bold;
-  margin: 0 0 14px;
+.buscar__card-linea {
+  margin: 2px 0 0;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
 }
 
 .buscar__card-valoracion-enlace {
-  color: var(--color-accent-dark);
-  text-decoration: none;
+  color: inherit;
 }
 
-/* Solo el texto va subrayado, la estrella no */
-.buscar__card-valoracion-texto {
-  text-decoration: underline;
+.buscar__card-frase {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  line-height: 1.4;
 }
 
 .buscar__tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 12px;
 }
 
 .buscar__tag {
-  padding: 4px 12px;
+  padding: 5px 12px;
   border-radius: var(--radius-pill);
-  font-size: 0.8rem;
+  background-color: #dce8ee;
+  font-size: 0.875rem;
+  font-weight: 500;
 }
 
-.buscar__tag--tipo {
-  background-color: var(--color-neutral-bg);
-  color: var(--color-text);
-}
-
+/* «Disponible» es la etiqueta que destaca, en ocre */
 .buscar__tag--disponible {
-  background-color: var(--color-secondary-bg);
-  color: var(--color-secondary);
+  background-color: var(--color-accent);
+  color: var(--color-text);
   font-weight: bold;
-}
-
-.buscar__tag--vehiculo {
-  background-color: var(--color-info-bg);
-  color: var(--color-info);
-}
-
-.buscar__tag--servicio {
-  background-color: var(--color-secondary-bg);
-  color: var(--color-secondary);
-}
-
-.buscar__tag--titulacion {
-  background-color: var(--color-info-bg);
-  color: var(--color-info);
-}
-
-.buscar__tag--grupo {
-  background-color: var(--color-accent-bg);
-  color: var(--color-accent-dark);
 }
 
 .buscar__card-footer {
   display: flex;
-  justify-content: flex-end;
+  flex-wrap: wrap;
   align-items: center;
-  margin-top: auto;
-  border-top: 1px solid var(--color-neutral-bg);
-  padding-top: 16px;
-
-  & .btn {
-    text-decoration: none;
-  }
+  gap: 14px;
 }
 
 .buscar__precio {
-  margin-right: auto;
   font-size: 1.25rem;
   font-weight: bold;
 }
 
-/* Pantallas anchas: la tarjeta se alarga en tres columnas (persona · detalles · precio y botón) */
-@media (min-width: 901px) {
-  .buscar__card {
-    display: grid;
-    grid-template-columns: 300px 1fr 200px;
-    align-items: stretch;
-    padding: 0;
-    border-top: 1px solid transparent;
-    border-left: 6px solid var(--color-border);
-  }
-
-  .buscar__card--disponible {
-    border-top-color: transparent;
-    border-left-color: var(--color-secondary);
-  }
-
-  .buscar__card--ocupado {
-    border-top-color: transparent;
-    border-left-color: var(--color-error);
-  }
-
-  /* La franja de color pasa a ser la columna de la izquierda, a toda la altura */
-  .buscar__card-cabecera {
-    margin: 0;
-    padding: 24px;
-  }
-
-  .buscar__card-centro {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 20px 24px;
-  }
-
-  .buscar__card-footer {
-    flex-direction: column;
-    justify-content: center;
-    gap: 14px;
-    margin-top: 0;
-    padding: 20px 24px;
-    border-top: none;
-    border-left: 1px solid var(--color-neutral-bg);
-  }
+.buscar__card-boton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 2px solid var(--color-accent-dark);
+  border-radius: 12px;
+  color: var(--color-accent-dark);
+  font-weight: bold;
+  text-decoration: none;
 }
 
 @media (max-width: 900px) {
