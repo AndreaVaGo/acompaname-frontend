@@ -136,7 +136,7 @@ onMounted(async () => {
   margin: 0 auto 16px;
   border-radius: 50%;
   /* Un aro suave que se expande una sola vez cuando el tic termina de dibujarse */
-  --halo: rgba(242, 137, 107, 0.45);
+  --halo: rgba(227, 169, 47, 0.45);
   animation: confirmacion-halo 0.9s ease-out 1s 1 both;
 }
 

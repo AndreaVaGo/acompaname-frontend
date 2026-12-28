@@ -1,18 +1,18 @@
 :root {
-  --color-bg: #eaf6ef;
-  --color-text: #1a2e2a;
-  --color-text-muted: #555;
-  --color-accent: #f2896b;
-  --color-accent-bg: #fbe0d6;
-  --color-accent-dark: #a8441f;
-  --color-accent-hover: #8a3718;
-  --color-secondary: #276d50;
-  --color-secondary-bg: #d6f0e0;
-  --color-neutral-bg: #f0f0f0;
+  --color-bg: #f3f6f7;
+  --color-text: #12313f;
+  --color-text-muted: #425763;
+  --color-accent: #e3a92f;
+  --color-accent-bg: #fbefd0;
+  --color-accent-dark: #1f4e6b;
+  --color-accent-hover: #163a50;
+  --color-secondary: #1e6b63;
+  --color-secondary-bg: #d7ece8;
+  --color-neutral-bg: #eef2f4;
   --color-info: #2d5fa8;
   --color-info-bg: #dbe9fb;
   --color-white: #ffffff;
-  --color-border: #ddd;
+  --color-border: #d3dee3;
 
   /* Errores y fondo oscuro de las ventanas emergentes */
   --color-error: #b0301f;
@@ -25,8 +25,8 @@
   --radius-input: 10px;
 
   /* Sombras en dos capas (una cerca y otra difusa) para dar sensación de profundidad */
-  --shadow-card: 0 1px 2px rgba(26, 46, 42, 0.06), 0 6px 16px rgba(26, 46, 42, 0.06);
-  --shadow-card-hover: 0 2px 4px rgba(26, 46, 42, 0.08), 0 14px 32px rgba(26, 46, 42, 0.14);
+  --shadow-card: 0 1px 2px rgba(18, 49, 63, 0.06), 0 6px 16px rgba(18, 49, 63, 0.06);
+  --shadow-card-hover: 0 2px 4px rgba(18, 49, 63, 0.08), 0 14px 32px rgba(18, 49, 63, 0.14);
 
   /* Texto normal: DM Sans. Títulos: Fraunces (con serifa, más cálida). Si no cargan, se usa la del sistema */
   --font-base: 'DM Sans Variable', 'Segoe UI', sans-serif;

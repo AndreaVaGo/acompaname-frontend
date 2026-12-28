@@ -9,7 +9,7 @@ import AvataresPersonas from "../../components/animation/AvataresPersonas.vue";
 import CintaDeCuidados from "../../components/animation/CintaDeCuidados.vue";
 import { progresoDeScroll, pasoDeProgreso } from "../../utils/pasosScroll";
 import { PAGOS_ACTIVOS } from "../../utils/funcionesBeta";
-import IconoManoCorazon from "../../components/animation/IconoManoCorazon.vue";
+import LogoX from "../../components/LogoX.vue";
 
 const authStore = useAuthStore(pinia);
 
@@ -234,7 +234,7 @@ const botones = computed(() => {
 
     <AparecerAlVer v-if="!authStore.estaAutenticado" class="landing__cta">
       <div class="landing__cta-texto">
-        <div class="landing__cta-icon"><IconoManoCorazon /></div>
+        <div class="landing__cta-icon"><LogoX /></div>
         <h2>¿Eres persona cuidadora profesional?</h2>
         <p>
           Publica tu perfil, recibe solicitudes de familias cercanas y gestiona tu
@@ -255,7 +255,7 @@ const botones = computed(() => {
       <div class="landing__cta-vista" aria-hidden="true" data-testid="vista-previa-perfil">
         <div class="landing__cta-perfil">
           <div class="landing__cta-perfil-cabecera">
-            <span class="landing__cta-perfil-foto"><IconoManoCorazon /></span>
+            <span class="landing__cta-perfil-foto"><LogoX /></span>
             <span>
               <strong class="landing__cta-perfil-nombre">Tu nombre</strong>
               <span class="landing__cta-perfil-especialidad">Tu especialidad</span>
@@ -410,7 +410,7 @@ const botones = computed(() => {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(circle at 12% 18%, rgba(242, 137, 107, 0.2), transparent 45%),
+    radial-gradient(circle at 12% 18%, rgba(227, 169, 47, 0.2), transparent 45%),
     radial-gradient(circle at 88% 62%, rgba(46, 125, 91, 0.18), transparent 50%);
 }
 
@@ -742,8 +742,8 @@ const botones = computed(() => {
   }
 }
 
-/* Mismo estilo que los iconos de las tarjetas de arriba: círculo coral claro, icono coral
-   (el color del icono viene del propio componente) y latido coral */
+/* Mismo estilo que los iconos de las tarjetas de arriba: círculo ocre claro, icono con la X
+   (el color del icono viene del propio componente) y latido ocre */
 .landing__cta-icon {
   background-color: var(--color-accent-bg);
   display: inline-flex;
@@ -754,7 +754,7 @@ const botones = computed(() => {
   border-radius: 50%;
   margin-bottom: 12px;
   transition: transform var(--dur-med) var(--ease-out);
-  --halo: rgba(242, 137, 107, 0.45);
+  --halo: rgba(227, 169, 47, 0.45);
   animation: latido 3s ease-out infinite;
 }
 

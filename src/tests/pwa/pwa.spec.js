@@ -18,8 +18,8 @@ describe("PWA", () => {
   });
 
   test("el manifiesto usa los colores de la paleta", () => {
-    expect(manifiesto.theme_color).toBe("#eaf6ef");
-    expect(manifiesto.background_color).toBe("#eaf6ef");
+    expect(manifiesto.theme_color).toBe("#f3f6f7");
+    expect(manifiesto.background_color).toBe("#f3f6f7");
   });
 
   test("todos los iconos del manifiesto existen", () => {

@@ -26,11 +26,12 @@ describe("LandingView icono de la tarjeta para profesionales", () => {
     expect(icono.attributes("aria-hidden")).toBe("true");
   });
 
-  test("el icono es el mismo de manos y corazón que usa la animación", () => {
+  test("el icono es el logo de las dos personas con el corazón que usa la animación", () => {
     const wrapper = montarVista();
 
-    // El corazón con manos se dibuja con cuatro trazos
-    expect(wrapper.findAll(".landing__cta-icon svg path")).toHaveLength(4);
+    // El logo se dibuja con dos cabezas y dos cuerpos
+    expect(wrapper.findAll(".landing__cta-icon svg circle")).toHaveLength(2);
+    expect(wrapper.findAll(".landing__cta-icon svg path")).toHaveLength(2);
   });
 
   test("ya no se usa el emoji de la casa", () => {

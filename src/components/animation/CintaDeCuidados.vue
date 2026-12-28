@@ -69,7 +69,7 @@ for (const grupo of gruposActivos()) {
   white-space: nowrap;
 }
 
-/* Un punto coral entre cada palabra */
+/* Un punto ocre entre cada palabra */
 .cinta__item::after {
   content: "•";
   margin-left: 40px;
