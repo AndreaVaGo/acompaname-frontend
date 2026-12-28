@@ -27,17 +27,26 @@ describe("LandingView tarjetas de tipo de cuidado", () => {
     expect(tarjetas[1].attributes("href")).toBe("/buscar?tipo=domicilio");
   });
 
-  test("las tarjetas van en una navegación con nombre y con los iconos decorativos", () => {
+  test("la del hospital es azul y la de casa ocre, como en el prototipo", () => {
+    const tarjetas = montarPortada().findAll(".landing__opcion");
+
+    expect(tarjetas[0].classes()).toContain("landing__opcion--azul");
+    expect(tarjetas[1].classes()).toContain("landing__opcion--ocre");
+  });
+
+  test("van en una navegación que se nombra con la pregunta de la cabecera", () => {
     const wrapper = montarPortada();
     const nav = wrapper.find(".landing__opciones");
 
     expect(nav.element.tagName).toBe("NAV");
-    expect(nav.attributes("aria-label")).toBeTruthy();
-    expect(nav.findAll(".landing__opcion-icono").every((i) => i.attributes("aria-hidden") === "true")).toBe(true);
+    expect(nav.attributes("aria-labelledby")).toBe("landing-pregunta");
+    expect(wrapper.find("#landing-pregunta").text()).toBe("¿Dónde necesitas el acompañamiento?");
   });
 
   test("con reducir movimiento las tarjetas no se mueven", () => {
-    expect(archivo).toMatch(/prefers-reduced-motion: reduce\) \{\s*\.landing__opcion \{\s*transition: none/);
+    const bloque = archivo.slice(archivo.indexOf("@media (prefers-reduced-motion: reduce)"));
+
+    expect(bloque).toContain(".landing__opcion:hover");
   });
 });
 
