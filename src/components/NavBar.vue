@@ -391,7 +391,7 @@ function irAMiPerfil() {
 /* Al bajar la página aparece una línea y una sombra suave que separan la barra del contenido */
 .navbar-barra--sombra {
   border-bottom-color: var(--color-border);
-  box-shadow: 0 4px 16px rgba(26, 46, 42, 0.08);
+  box-shadow: 0 4px 16px rgba(18, 49, 63, 0.08);
 }
 
 .navbar {
