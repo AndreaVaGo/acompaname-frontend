@@ -112,14 +112,14 @@ async function handleSubmit() {
 </script>
 
 <template>
-  <div class="editar-datos pantalla">
+  <div class="editar-datos">
     <div class="editar-datos__wrapper">
       <h1>Editar mis datos</h1>
       <p class="editar-datos__subtitle">
         Cambia tu nombre, tu email o tu teléfono.
       </p>
 
-      <div class="editar-datos__box tarjeta-cristal">
+      <div class="editar-datos__box">
         <p v-if="cargando" class="editar-datos__cargando">Cargando...</p>
 
         <template v-else>
@@ -133,7 +133,7 @@ async function handleSubmit() {
             @submit.prevent="handleSubmit"
           >
           <p class="formulario__nota">Los campos marcados con <span aria-hidden="true">*</span> son obligatorios.</p>
-            <h2 class="titulo-seccion" data-icono="📇">Datos de contacto</h2>
+            <h2 class="titulo-seccion">Datos de contacto</h2>
 
             <label class="obligatorio" for="nombre">Nombre</label>
             <input
@@ -207,8 +207,11 @@ async function handleSubmit() {
 }
 
 .editar-datos h1 {
-  font-size: 1.8rem;
-  margin: 0 0 6px;
+  font-family: var(--font-display);
+  color: var(--color-accent-dark);
+  font-size: 2.6rem;
+  line-height: 1.1;
+  margin: 0 0 8px;
 }
 
 .editar-datos__subtitle {
@@ -217,36 +220,26 @@ async function handleSubmit() {
   margin: 0 0 24px;
 }
 
-/* El cristal, la sombra y la entrada vienen de la clase global tarjeta-cristal */
+/* Tarjeta blanca lisa, como en el prototipo */
 .editar-datos__box {
-  --borde-tarjeta: var(--color-accent);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  overflow: hidden;
   padding: 0;
-}
-
-/* Dentro hay un formulario: la tarjeta no se levanta ni brilla al pasar el ratón */
-.editar-datos__box:hover {
-  transform: none;
-  box-shadow: var(--shadow-card);
-}
-
-.editar-datos__box::after {
-  display: none;
 }
 
 .editar-datos__cargando {
   padding: 24px;
 }
 
-/* Franja de color con la inicial y el nombre */
+/* Cabecera con la inicial y el nombre, separada del formulario por una línea */
 .editar-datos__cabecera {
   display: flex;
   align-items: center;
   gap: 16px;
   padding: 24px 32px;
-  background:
-    radial-gradient(circle at 10% 20%, rgba(227, 169, 47, 0.35), transparent 60%),
-    radial-gradient(circle at 90% 80%, rgba(46, 125, 91, 0.25), transparent 60%),
-    var(--color-accent-bg);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .editar-datos__avatar {
@@ -264,7 +257,9 @@ async function handleSubmit() {
 }
 
 .editar-datos__nombre {
-  font-size: 1.3rem;
+  font-family: var(--font-display);
+  color: var(--color-accent-dark);
+  font-size: 1.4rem;
   font-weight: bold;
   overflow-wrap: anywhere;
 }

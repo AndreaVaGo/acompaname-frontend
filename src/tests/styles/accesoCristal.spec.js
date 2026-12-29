@@ -5,9 +5,7 @@ import { readFileSync } from "node:fs";
 const pantallas = [
   { nombre: "OlvidePasswordView", ruta: "src/views/auth/OlvidePasswordView.vue", clase: "olvide", fondo: true },
   { nombre: "RestablecerPasswordView", ruta: "src/views/auth/RestablecerPasswordView.vue", clase: "restablecer", fondo: true },
-  { nombre: "CambiarPasswordView", ruta: "src/views/common/CambiarPasswordView.vue", clase: "cambiar-password", fondo: true },
   { nombre: "EnviarSugerenciaView", ruta: "src/views/common/EnviarSugerenciaView.vue", clase: "sugerencia", fondo: true },
-  { nombre: "EditarDatosView", ruta: "src/views/common/EditarDatosView.vue", clase: "editar-datos", fondo: true },
 ];
 
 describe.each(pantallas)("$nombre · diseño de cristal", ({ ruta, clase, fondo }) => {

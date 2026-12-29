@@ -125,16 +125,15 @@ async function handleSubmit() {
 </script>
 
 <template>
-  <div class="cambiar-password pantalla">
+  <div class="cambiar-password">
     <div class="cambiar-password__wrapper">
       <h1>Cambiar contraseña</h1>
       <p class="cambiar-password__subtitle">
         Por seguridad, necesitamos tu contraseña actual.
       </p>
 
-      <div class="cambiar-password__box tarjeta-cristal">
+      <div class="cambiar-password__box">
         <div class="cambiar-password__cabecera">
-          <span class="cambiar-password__icono">🔒</span>
           <span class="cambiar-password__aviso">
             Elige una contraseña que no hayas usado antes.
           </span>
@@ -145,7 +144,7 @@ async function handleSubmit() {
           @submit.prevent="handleSubmit"
         >
           <p class="formulario__nota">Los campos marcados con <span aria-hidden="true">*</span> son obligatorios.</p>
-          <h2 class="titulo-seccion" data-icono="🔑">Tu contraseña</h2>
+          <h2 class="titulo-seccion">Tu contraseña</h2>
 
           <label class="obligatorio" for="password-actual">Contraseña actual</label>
           <CampoPassword
@@ -192,8 +191,8 @@ async function handleSubmit() {
         </form>
       </div>
 
-      <div class="cambiar-password__sesiones tarjeta-cristal">
-        <h2 class="titulo-seccion" data-icono="📦">Tus datos</h2>
+      <div class="cambiar-password__sesiones">
+        <h2 class="titulo-seccion">Tus datos</h2>
         <p class="cambiar-password__ayuda cambiar-password__ayuda--sesiones">
           Descarga en un archivo todo lo que Xuntinos guarda de ti: tu
           cuenta, tu perfil, tus solicitudes, pagos, valoraciones y los
@@ -216,8 +215,8 @@ async function handleSubmit() {
         </button>
       </div>
 
-      <div class="cambiar-password__sesiones tarjeta-cristal">
-        <h2 class="titulo-seccion" data-icono="📱">Tus sesiones abiertas</h2>
+      <div class="cambiar-password__sesiones">
+        <h2 class="titulo-seccion">Tus sesiones abiertas</h2>
         <p class="cambiar-password__ayuda cambiar-password__ayuda--sesiones">
           Si has entrado desde un ordenador que no es tuyo o crees que alguien
           más ha usado tu cuenta, puedes cerrar la sesión en todos los
@@ -274,8 +273,11 @@ async function handleSubmit() {
 }
 
 .cambiar-password h1 {
-  font-size: 1.8rem;
-  margin: 0 0 6px;
+  font-family: var(--font-display);
+  color: var(--color-accent-dark);
+  font-size: 2.6rem;
+  line-height: 1.1;
+  margin: 0 0 8px;
 }
 
 .cambiar-password__subtitle {
@@ -284,44 +286,22 @@ async function handleSubmit() {
   margin: 0 0 24px;
 }
 
-/* El cristal, la sombra y la entrada vienen de la clase global tarjeta-cristal */
+/* Tarjetas blancas lisas, como en el prototipo */
 .cambiar-password__box {
-  --borde-tarjeta: var(--color-accent);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  overflow: hidden;
   padding: 0;
 }
 
-/* Dentro hay un formulario: la tarjeta no se levanta ni brilla al pasar el ratón */
-.cambiar-password__box:hover {
-  transform: none;
-  box-shadow: var(--shadow-card);
-}
-
-.cambiar-password__box::after {
-  display: none;
-}
-
-/* Franja de color con el candado y un aviso corto */
+/* Aviso corto arriba, separado del formulario por una línea */
 .cambiar-password__cabecera {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 24px 32px;
-  background:
-    radial-gradient(circle at 10% 20%, rgba(227, 169, 47, 0.35), transparent 60%),
-    radial-gradient(circle at 90% 80%, rgba(46, 125, 91, 0.25), transparent 60%),
-    var(--color-accent-bg);
-}
-
-.cambiar-password__icono {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background-color: var(--color-white);
-  font-size: 1.8rem;
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .cambiar-password__aviso {
@@ -375,18 +355,12 @@ async function handleSubmit() {
 }
 
 .cambiar-password__sesiones {
-  --borde-tarjeta: var(--color-accent);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  overflow: hidden;
   padding: 24px 32px 28px;
   margin-top: 24px;
-}
-
-.cambiar-password__sesiones:hover {
-  transform: none;
-  box-shadow: var(--shadow-card);
-}
-
-.cambiar-password__sesiones::after {
-  display: none;
 }
 
 .cambiar-password__sesiones .titulo-seccion {
