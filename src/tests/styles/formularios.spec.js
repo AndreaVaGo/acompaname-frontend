@@ -18,22 +18,16 @@ describe("formularios · diseño", () => {
 });
 
 describe("SolicitudCard · diseño", () => {
-  test("la entrada, la elevación al pasar el ratón y reducir movimiento vienen de la clase global", () => {
-    // La animación, la sombra y el reducir movimiento están en base.css (probados en pantallaCristal.spec.js)
-    expect(tarjeta).toContain('class="solicitudes__card tarjeta-cristal"');
-    expect(base).toContain("animation: tarjeta-entra");
-    expect(base).toContain("box-shadow: var(--shadow-card-hover)");
+  test("la tarjeta es blanca y lisa, sin cristal", () => {
+    expect(tarjeta).toContain('class="solicitudes__card"');
+    expect(tarjeta).not.toContain("tarjeta-cristal");
+    expect(tarjeta).toContain("background-color: var(--color-white)");
   });
 
-  test("la tarjeta no usa cosas que romperían la ventana de detalles de dentro", () => {
-    expect(tarjeta).toContain("backdrop-filter: none");
-    expect(tarjeta).toContain("overflow: visible");
-  });
-
-  test("con la ventana abierta la tarjeta no se mueve", () => {
-    const bloque = tarjeta.slice(tarjeta.indexOf(".solicitudes__card.solicitudes__card--abierta"));
-
-    expect(bloque.slice(0, 250)).toContain("transform: none");
+  test("la línea de arriba cambia según el estado de la solicitud", () => {
+    expect(tarjeta).toContain("border-top-color: var(--color-accent)");
+    expect(tarjeta).toContain("border-top-color: var(--color-secondary)");
+    expect(tarjeta).toContain("border-top-color: var(--color-info)");
   });
 });
 
