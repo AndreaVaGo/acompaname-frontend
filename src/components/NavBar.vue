@@ -21,7 +21,36 @@ const pagoRepository = new PagoRepository();
 const mensajeRepository = new MensajeRepository();
 
 const menuAbierto = ref(false);
+// En pantallas pequeñas los enlaces (Inicio, Buscar...) se esconden tras el botón de las tres rayas
+const navegacionAbierta = ref(false);
+const barra = ref(null);
 
+function alternarNavegacion() {
+  navegacionAbierta.value = !navegacionAbierta.value;
+  menuAbierto.value = false;
+}
+
+function alternarCuenta() {
+  menuAbierto.value = !menuAbierto.value;
+  navegacionAbierta.value = false;
+}
+
+function cerrarNavegacion() {
+  navegacionAbierta.value = false;
+}
+
+// Un toque fuera de la barra o la tecla Escape cierran el menú de los enlaces
+function cerrarSiClicFuera(evento) {
+  if (barra.value && !barra.value.contains(evento.target)) {
+    navegacionAbierta.value = false;
+  }
+}
+
+function cerrarConEscape(evento) {
+  if (evento.key === "Escape") {
+    navegacionAbierta.value = false;
+  }
+}
 // La barra se queda fija arriba. Cuando se ha bajado un poco la página, se le pone una sombra
 const conSombra = ref(false);
 
@@ -36,11 +65,15 @@ let temporizadorMensajes = null;
 onMounted(() => {
   actualizarSombra();
   window.addEventListener("scroll", actualizarSombra, { passive: true });
+  document.addEventListener("click", cerrarSiClicFuera);
+  document.addEventListener("keydown", cerrarConEscape);
   temporizadorMensajes = setInterval(cargarMensajesSinLeer, INTERVALO_MENSAJES_MS);
 });
 
 onBeforeUnmount(() => {
   window.removeEventListener("scroll", actualizarSombra);
+  document.removeEventListener("click", cerrarSiClicFuera);
+  document.removeEventListener("keydown", cerrarConEscape);
   clearInterval(temporizadorMensajes);
 });
 const nombre = ref("");
@@ -152,6 +185,7 @@ async function cargarMensajesSinLeer() {
 }
 
 // Se vuelve a cargar al cambiar de página (por ejemplo, después de editar la foto)
+watch(() => route.path, cerrarNavegacion);
 watch(() => route.path, cargarDatosCuenta, { immediate: true });
 watch(() => route.path, cargarAvisos, { immediate: true });
 watch(() => route.path, cargarMensajesSinLeer, { immediate: true });
@@ -208,8 +242,12 @@ function irAMiPerfil() {
 </script>
 
 <template>
-  <header class="navbar-barra" :class="{ 'navbar-barra--sombra': conSombra }">
-  <nav class="navbar">
+  <header
+    ref="barra"
+    class="navbar-barra"
+    :class="{ 'navbar-barra--sombra': conSombra }"
+  >
+  <nav class="navbar" :class="authStore.estaAutenticado ? 'navbar--sesion' : 'navbar--visita'">
     <RouterLink to="/" class="navbar__logo">
       <span class="navbar__logo-icon">
         <LogoX />
@@ -218,6 +256,25 @@ function irAMiPerfil() {
     </RouterLink>
 
     <div class="navbar__links" v-if="authStore.estaAutenticado">
+      <button
+        type="button"
+        class="navbar__hamburguesa"
+        :class="{ 'navbar__hamburguesa--abierta': navegacionAbierta }"
+        :aria-label="navegacionAbierta ? 'Cerrar el menú de navegación' : 'Abrir el menú de navegación'"
+        :aria-expanded="navegacionAbierta"
+        aria-controls="navbar-enlaces"
+        @click="alternarNavegacion"
+      >
+        <span class="navbar__hamburguesa-barra"></span>
+        <span class="navbar__hamburguesa-barra"></span>
+        <span class="navbar__hamburguesa-barra"></span>
+      </button>
+
+      <div
+        id="navbar-enlaces"
+        class="navbar__enlaces"
+        :class="{ 'navbar__enlaces--abierto': navegacionAbierta }"
+      >
       <RouterLink to="/" class="navbar__link">Inicio</RouterLink>
       <RouterLink
         v-if="authStore.rol === 'FAMILIA'"
@@ -259,6 +316,7 @@ function irAMiPerfil() {
         class="navbar__link"
         >Historial</RouterLink
       >
+      </div>
 
       <div class="navbar__account">
         <button
@@ -266,7 +324,7 @@ function irAMiPerfil() {
           class="navbar__avatar"
           aria-label="Abrir menú de mi cuenta"
           :title="authStore.email"
-          @click="menuAbierto = !menuAbierto"
+          @click="alternarCuenta"
         >
           <FotoCuidador
             v-if="authStore.rol === 'CUIDADOR'"
@@ -537,12 +595,98 @@ function irAMiPerfil() {
   font-size: 1.1rem;
   font-weight: bold;
 }
+.navbar__enlaces {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* El botón de las tres rayas solo se ve en tablet y móvil */
+.navbar__hamburguesa {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background-color: var(--color-white);
+  cursor: pointer;
+}
+
+.navbar__hamburguesa-barra {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--color-accent-dark);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+
+/* Abierto, las tres rayas se convierten en una cruz */
+.navbar__hamburguesa--abierta .navbar__hamburguesa-barra:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.navbar__hamburguesa--abierta .navbar__hamburguesa-barra:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar__hamburguesa--abierta .navbar__hamburguesa-barra:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
 @media (max-width: 900px) {
   .navbar__nombre {
     display: none;
   }
-}
 
+  .navbar__hamburguesa {
+    display: flex;
+    order: 2;
+  }
+
+  .navbar__account {
+    order: 1;
+    margin-left: 0;
+  }
+
+  /* Los enlaces pasan a una tarjeta compacta bajo la barra, a la derecha, con zonas grandes para el dedo */
+  .navbar__enlaces {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 20px;
+    z-index: 20;
+    width: min(300px, calc(100% - 40px));
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 8px;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card-hover);
+    transform-origin: top right;
+  }
+  .navbar__enlaces--abierto {
+    display: flex;
+    animation: menu-aparece var(--dur-fast) var(--ease-out) both;
+  }
+
+  .navbar__enlaces .navbar__link {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    font-size: 1.05rem;
+    border-radius: var(--radius-input);
+  }
+}
 .navbar__avatar:hover {
   background-color: var(--color-accent-hover);
   border-color: var(--color-accent-hover);
@@ -630,7 +774,8 @@ function irAMiPerfil() {
 /* Quien prefiere menos movimiento no ve el salto del aviso, el menú desplegándose ni el logo inclinándose */
 @media (prefers-reduced-motion: reduce) {
   .navbar__aviso,
-  .navbar__menu {
+  .navbar__menu,
+  .navbar__enlaces--abierto {
     animation: none;
   }
 
@@ -645,22 +790,19 @@ function irAMiPerfil() {
   }
 
   .navbar {
+    padding: 12px 20px;
+  }
+
+  /* Quien aún no ha iniciado sesión ve sus dos enlaces debajo del logo */
+  .navbar--visita {
     flex-direction: column;
     gap: 12px;
     padding: 16px 20px;
   }
 
-  .navbar__links {
+  .navbar--visita .navbar__links {
     flex-wrap: wrap;
     justify-content: center;
-  }
-
-  /* En el móvil el avatar se coloca arriba a la derecha, a la altura del logo */
-  .navbar__account {
-    position: absolute;
-    top: 12px;
-    right: 20px;
-    margin-left: 0;
   }
 }
 </style>
