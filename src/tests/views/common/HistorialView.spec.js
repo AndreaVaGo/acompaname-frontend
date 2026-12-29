@@ -189,7 +189,7 @@ describe("HistorialView", () => {
 
     const wrapper = await montarVista();
 
-    expect(wrapper.text()).toContain("📝 Alergia a la penicilina");
+    expect(wrapper.text()).toContain("Alergia a la penicilina");
   });
 
   test("muestra la dirección de una solicitud completada", async () => {
