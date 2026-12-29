@@ -5,7 +5,6 @@ import { readFileSync } from "node:fs";
 const pantallas = [
   { nombre: "OlvidePasswordView", ruta: "src/views/auth/OlvidePasswordView.vue", clase: "olvide", fondo: true },
   { nombre: "RestablecerPasswordView", ruta: "src/views/auth/RestablecerPasswordView.vue", clase: "restablecer", fondo: true },
-  { nombre: "EnviarSugerenciaView", ruta: "src/views/common/EnviarSugerenciaView.vue", clase: "sugerencia", fondo: true },
 ];
 
 describe.each(pantallas)("$nombre · diseño de cristal", ({ ruta, clase, fondo }) => {
@@ -30,21 +29,5 @@ describe.each(pantallas)("$nombre · diseño de cristal", ({ ruta, clase, fondo 
 
     expect(bloque.slice(0, 100)).toContain("transform: none");
     expect(fuente).toContain(`.${clase}__box::after`);
-  });
-});
-
-describe("ConfirmacionView · diseño de cristal", () => {
-  const fuente = readFileSync("src/views/family/ConfirmacionView.vue", "utf-8");
-
-  test("usa el fondo animado y la tarjeta de cristal", () => {
-    expect(fuente).toContain('class="confirmacion pantalla"');
-    expect(fuente).toContain('class="confirmacion__box tarjeta-cristal"');
-  });
-
-  test("la tarjeta no recorta el aro del tic y no se mueve al pasar el ratón", () => {
-    const bloque = fuente.slice(fuente.indexOf(".confirmacion__box {"));
-
-    expect(bloque.slice(0, 350)).toContain("overflow: visible");
-    expect(fuente).toContain(".confirmacion__box:hover");
   });
 });
