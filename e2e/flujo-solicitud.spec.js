@@ -34,18 +34,15 @@ test("la familia solicita y la persona cuidadora acepta y completa, sin pagos", 
   await registrar(page, familia);
   await iniciarSesion(page, familia.email, familia.password);
   await page.getByRole("link", { name: "Buscar" }).click();
-  // El buscador por nombre está dentro de «Más filtros»
-  await page.getByText("Más filtros").click();
-  await page
-    .getByPlaceholder("Buscar por nombre o especialidad...")
-    .fill(nombreCuidador);
-  await expect(page.getByRole("link", { name: "Ver perfil" })).toBeVisible();
+  // La tarjeta de la persona cuidadora que acabamos de crear
+  const tarjeta = page.locator("article", { hasText: nombreCuidador });
+  await expect(tarjeta.getByRole("link", { name: "Ver perfil" })).toBeVisible();
   // En la beta no se enseña ningún precio
   await expect(page.getByText("€/hora")).toHaveCount(0);
   await page.screenshot({ path: "docs/screenshots/e2e-05-buscar.png" });
 
   // 3. La familia entra en su perfil y le envía una solicitud
-  await page.getByRole("link", { name: "Ver perfil" }).click();
+  await tarjeta.getByRole("link", { name: "Ver perfil" }).click();
   await page.getByRole("link", { name: "Pedir a" }).click();
   // Paso 1: para quién (grupo de edad, tipo de cuidado y edad)
   await page.getByText("Personas mayores").click();
