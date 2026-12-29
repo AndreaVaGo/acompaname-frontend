@@ -8,9 +8,10 @@ const login = readFileSync("src/views/auth/LoginView.vue", "utf-8");
 const base = readFileSync("src/styles/base.css", "utf-8");
 
 describe("Animaciones del inicio de sesión en dos pasos", () => {
-  test("el sobre llega con rebote y luego flota", () => {
-    expect(codigo).toContain("@keyframes sobre-llega");
-    expect(codigo).toContain("@keyframes sobre-flota");
+  test("el código ya no lleva sobre con emoji ni animación de sobre", () => {
+    expect(codigo).not.toContain("sobre");
+    expect(codigo).not.toMatch(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u);
+    expect(codigo).toContain('<h2 class="codigo__titulo">Revisa tu correo</h2>');
   });
 
   test("cada casilla rellenada salta un poco", () => {
@@ -20,7 +21,7 @@ describe("Animaciones del inicio de sesión en dos pasos", () => {
 
   test("el escudo late solo cuando el segundo paso está activado", () => {
     expect(perfil).toContain("@keyframes escudo-late");
-    expect(perfil).toMatch(/\.dos-pasos__escudo--activo\s*\{\s*animation: escudo-late/);
+    expect(perfil).toMatch(/\.dos-pasos__escudo--activo\s*\{[^}]*animation:\s*escudo-late/);
   });
 
   test("el formulario del perfil se despliega y el login desliza entre pasos", () => {
@@ -44,8 +45,9 @@ describe("Animaciones del inicio de sesión en dos pasos", () => {
   });
 
   test("los botones del bloque de dos pasos ya tienen su color de relleno sin pasar el ratón", () => {
-    expect(perfil).toMatch(/\.dos-pasos__boton\s*\{[^}]*background-color: var\(--color-secondary\)[^}]*color: var\(--color-white\)/);
-    expect(perfil).toMatch(/\.dos-pasos__boton--desactivar\s*\{[^}]*background-color: var\(--color-accent-dark\)/);
+    expect(perfil).toMatch(/\.dos-pasos__boton\s*\{[^}]*background-color: var\(--color-accent-dark\)[^}]*color: var\(--color-white\)/);
+    expect(perfil).toMatch(/\.dos-pasos__boton--desactivar\s*\{[^}]*background-color: var\(--color-accent\)/);
+    expect(perfil).not.toContain("--color-secondary");
   });
 
   test("Mi perfil se divide en tarjetas con título y Cerrar sesión va aparte", () => {
@@ -55,7 +57,16 @@ describe("Animaciones del inicio de sesión en dos pasos", () => {
     expect(miPerfil).toContain('class="mi-perfil__acciones"');
   });
 
-  test("el bloque de dos pasos es una tarjeta blanca con sombra, distinta de las filas grises", () => {
-    expect(perfil).toMatch(/\.dos-pasos__cabecera\s*\{[^}]*background-color: var\(--color-white\)[^}]*box-shadow: var\(--shadow-card\)/);
+  test("el bloque de dos pasos es una tarjeta blanca plana, distinta de las filas grises", () => {
+    const bloque = perfil.match(/\.dos-pasos__cabecera\s*\{[^}]*\}/)[0];
+
+    expect(bloque).toContain("background-color: var(--color-white)");
+    expect(bloque).toContain("border: 1px solid var(--color-border)");
+    expect(bloque).not.toContain("box-shadow");
+  });
+
+  test("el escudo es un dibujo, no un emoji", () => {
+    expect(perfil).toContain('<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z" />');
+    expect(perfil).not.toMatch(/[\u{1F300}-\u{1FAFF}]/u);
   });
 });
