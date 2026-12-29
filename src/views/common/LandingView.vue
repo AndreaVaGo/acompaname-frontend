@@ -6,7 +6,7 @@ import { useAuthStore } from "../../stores/auth";
 import { PAGOS_ACTIVOS } from "../../utils/funcionesBeta";
 import LogoX from "../../components/LogoX.vue";
 import AparecerAlVer from "../../components/animation/AparecerAlVer.vue";
-
+import AnimacionComoFunciona from "../../components/animation/AnimacionComoFunciona.vue";
 const authStore = useAuthStore(pinia);
 
 // El título entra palabra a palabra. Cada palabra lleva su número para saber cuándo le toca
@@ -122,6 +122,19 @@ const pasos = [
       <p class="landing__juntos-texto">
         <strong>Xuntinos</strong> significa «juntitos» en asturiano. Porque cuidar no se hace solo.
       </p>
+    </section>
+
+    <!-- Demostración corta de cómo se pide un acompañamiento -->
+    <section class="landing__accion" aria-labelledby="accion-titulo">
+      <AparecerAlVer>
+        <h2 id="accion-titulo">Míralo en acción</h2>
+        <p class="landing__accion-texto">
+          Buscar, elegir y pedir un acompañamiento en menos de un minuto.
+        </p>
+        <div class="landing__accion-escena">
+          <AnimacionComoFunciona />
+        </div>
+      </AparecerAlVer>
     </section>
 
     <section id="como" class="landing__steps" aria-labelledby="como-titulo">
@@ -553,6 +566,34 @@ const pasos = [
 }
 
 /* Así de sencillo: tres tarjetas blancas con un número grande de fondo */
+.landing__accion {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 76px 56px 0;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.landing__accion h2 {
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 2.75rem;
+}
+
+.landing__accion-texto {
+  margin: 0 auto 28px;
+  max-width: 520px;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.landing__accion-escena {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
 .landing__steps {
   max-width: 1280px;
   margin: 0 auto;
@@ -778,6 +819,14 @@ const pasos = [
 
   .landing__juntos-texto {
     font-size: 1.5rem;
+  }
+
+  .landing__accion {
+    padding: 48px 20px 0;
+  }
+
+  .landing__accion h2 {
+    font-size: 1.9rem;
   }
 
   .landing__steps {
