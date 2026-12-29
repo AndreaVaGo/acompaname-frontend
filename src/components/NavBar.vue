@@ -555,7 +555,7 @@ function irAMiPerfil() {
   right: 0;
   top: 54px;
   z-index: 20;
-  min-width: 230px;
+  min-width: 260px;
   background-color: var(--color-white);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
@@ -581,11 +581,13 @@ function irAMiPerfil() {
   font-size: 0.95rem;
   border-bottom: 1px solid var(--color-border);
   margin-bottom: 6px;
-  word-break: break-all;
+  /* Un correo largo se parte donde haga falta, pero las palabras de abajo no */
+  overflow-wrap: anywhere;
 }
 
 .navbar__menu-role {
   display: block;
+  overflow-wrap: normal;
   font-weight: 600;
   font-size: 0.85rem;
   color: var(--color-text-muted);

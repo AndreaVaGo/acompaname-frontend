@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, nextTick } from "vue";
+import { ref, watch, onMounted, nextTick } from "vue";
 import { RouterLink, useRouter, useRoute } from "vue-router";
 import AuthRepository from "@/repositories/AuthRepository";
 import RoleRepository from "../../repositories/RoleRepository";
@@ -54,6 +54,26 @@ const rolesDisponibles = ref([]);
 onMounted(async () => {
   rolesDisponibles.value = await roleRepository.getAll();
 });
+
+// Al escribir en un campo se quita su aviso: así no se queda un error viejo mientras se corrige.
+// Cuando ya no quedan avisos de campos, también se quita el aviso general
+function quitarError(campo) {
+  if (!errores.value[campo]) {
+    return;
+  }
+  const resto = { ...errores.value };
+  delete resto[campo];
+  errores.value = resto;
+  if (!hayErrores(resto) && error.value === MENSAJE_REVISAR) {
+    error.value = "";
+  }
+}
+watch(nombre, () => quitarError("nombre"));
+watch(email, () => quitarError("email"));
+watch(password, () => quitarError("password"));
+watch(passwordRepetida, () => quitarError("passwordRepetida"));
+watch(telefono, () => quitarError("telefono"));
+watch(aceptaTerminos, () => quitarError("aceptaTerminos"));
 
 // Atributos de accesibilidad de un campo con error: lo marca como inválido y lo une a su mensaje
 function ariaInvalido(campo) {
@@ -379,6 +399,10 @@ async function handleSubmit() {
   color: var(--color-text-muted);
   font-size: 0.85rem;
   margin: -8px 0 16px;
+}
+/* Si el campo tiene un aviso de error, la ayuda baja para no quedar pisada */
+.campo-error + .register__ayuda {
+  margin-top: 6px;
 }
 
 .register__error {
