@@ -178,7 +178,14 @@ function esMiCuenta(usuario, idPropio) {
           </thead>
           <tbody>
             <tr v-for="usuario in usuariosOrdenados" :key="usuario.id">
-              <td data-label="Nombre">{{ usuario.nombre }}</td>
+              <td data-label="Nombre">
+                <span
+                  class="admin-usuarios__nombre"
+                  :data-inicial="usuario.nombre ? usuario.nombre.charAt(0).toUpperCase() : '?'"
+                  :data-color="colorRol(usuario.rol)"
+                  >{{ usuario.nombre }}</span
+                >
+              </td>
               <td data-label="Email" class="admin-usuarios__celda-email">{{ usuario.email }}</td>
               <td data-label="Rol">
                 <AdminPildora :color="colorRol(usuario.rol)">
@@ -265,6 +272,38 @@ function esMiCuenta(usuario, idPropio) {
 }
 
 /* Los emails largos se parten en vez de ensanchar la tabla y esconder el botón Bloquear */
+/* La inicial va en un círculo del color del rol. Se dibuja con CSS (el segundo content la marca como decoración) */
+.admin-usuarios__nombre {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-usuarios__nombre::before {
+  content: attr(data-inicial);
+  content: attr(data-inicial) / "";
+  flex: 0 0 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--color-accent-bg);
+  color: var(--color-accent-dark);
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.admin-usuarios__nombre[data-color="verde"]::before {
+  background-color: var(--color-info-bg);
+}
+
+.admin-usuarios__nombre[data-color="azul"]::before {
+  background-color: var(--color-accent-dark);
+  color: var(--color-white);
+}
+
 .admin-usuarios__celda-email {
   min-width: 160px;
   white-space: normal;
