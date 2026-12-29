@@ -111,7 +111,11 @@ function colorRol(rol) {
     <div class="admin-sugerencias__cabecera">
       <div>
         <h2 class="admin-sugerencias__titulo">
-          <span class="admin-sugerencias__bombilla" aria-hidden="true">💡</span>
+          <span class="admin-sugerencias__bombilla" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z" />
+            </svg>
+          </span>
           Sugerencias
         </h2>
         <p class="admin-sugerencias__subtitulo">
@@ -209,7 +213,7 @@ function colorRol(rol) {
   height: 38px;
   border-radius: 50%;
   background-color: var(--color-accent-bg);
-  font-size: 1.2rem;
+  color: var(--color-accent-dark);
 }
 
 .admin-sugerencias__subtitulo {
