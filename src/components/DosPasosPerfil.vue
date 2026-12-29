@@ -131,19 +131,19 @@ async function confirmar() {
 </template>
 
 <style scoped>
+/* La tarjeta que lo envuelve (Mi perfil) ya pone el margen: aquí solo se ordena por dentro */
 .dos-pasos {
-  padding: 18px 28px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-/* Mismo título pequeño que "Tus datos" en Mi perfil */
+/* Mismo título que "Tus datos" en Mi perfil */
 .dos-pasos__seccion {
-  margin: 0 0 10px;
-  font-family: var(--font-base);
-  font-size: 0.78rem;
-  font-weight: bold;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--color-accent-dark);
 }
 
 .dos-pasos__cabecera {
@@ -154,7 +154,6 @@ async function confirmar() {
   /* Blanca y plana: se distingue de las filas grises de datos, es una tarjeta propia */
   background-color: var(--color-white);
   border: 1px solid var(--color-border);
-  border-left: 4px solid var(--color-accent-dark);
   border-radius: var(--radius-input);
 }
 
@@ -227,7 +226,7 @@ async function confirmar() {
 }
 
 .dos-pasos__aviso {
-  margin: 12px 0 0;
+  margin: 0;
   padding: 10px 14px;
   background-color: var(--color-info-bg);
   border-radius: var(--radius-input);
@@ -238,7 +237,6 @@ async function confirmar() {
 
 .dos-pasos__boton {
   width: 100%;
-  margin-top: 12px;
 }
 
 /* Botones del bloque: ya vienen con su color de relleno (no solo al pasar el ratón).
@@ -275,7 +273,7 @@ async function confirmar() {
 }
 
 .dos-pasos__form {
-  margin-top: 12px;
+  margin: 0;
 }
 
 .dos-pasos__error {
@@ -312,12 +310,18 @@ async function confirmar() {
 }
 
 @media (max-width: 768px) {
-  .dos-pasos {
-    padding: 16px 20px 8px;
-  }
-
   .dos-pasos__cabecera {
     flex-wrap: wrap;
+  }
+
+  /* El texto necesita un ancho mínimo; si no cabe junto al escudo, el estado baja a otra línea
+     (sin esto el texto se quedaba en una columna de una letra) */
+  .dos-pasos__textos {
+    flex: 1 1 12rem;
+  }
+
+  .dos-pasos__estado {
+    margin-left: 62px;
   }
 }
 </style>
