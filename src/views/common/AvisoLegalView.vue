@@ -5,8 +5,7 @@ const titular = "Andrea Vallina González";
 </script>
 
 <template>
-  <div class="pantalla">
-    <div class="legal tarjeta-cristal">
+  <div class="legal">
     <h1>Aviso legal</h1>
     <p class="legal__fecha">Última actualización: diciembre de 2026</p>
 
@@ -94,14 +93,15 @@ const titular = "Andrea Vallina González";
         correspondan conforme a la normativa vigente.
       </p>
     </section>
-    </div>
   </div>
 </template>
 
 <style scoped>
-/* El cristal, la sombra y la entrada vienen de la clase global tarjeta-cristal */
+/* Tarjeta blanca plana con borde fino, como el resto de la web */
 .legal {
-  --borde-tarjeta: var(--color-accent);
+  background-color: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
   font-family: var(--font-base);
   color: var(--color-text);
   max-width: 800px;
@@ -110,6 +110,11 @@ const titular = "Andrea Vallina González";
   line-height: 1.6;
 
   & h1 {
+    font-family: var(--font-display);
+    color: var(--color-accent-dark);
+    font-size: 2.4rem;
+    font-weight: 500;
+    line-height: 1.1;
     margin-bottom: 4px;
   }
 
@@ -123,16 +128,6 @@ const titular = "Andrea Vallina González";
   & a {
     color: var(--color-accent-dark);
   }
-}
-
-/* Es un texto largo para leer: la tarjeta no se levanta ni brilla al pasar el ratón */
-.legal:hover {
-  transform: none;
-  box-shadow: var(--shadow-card);
-}
-
-.legal::after {
-  display: none;
 }
 
 .legal__fecha {
