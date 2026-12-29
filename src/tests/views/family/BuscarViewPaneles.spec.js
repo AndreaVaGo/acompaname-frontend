@@ -103,19 +103,13 @@ describe("BuscarView paneles de tipo de cuidado", () => {
     expect(wrapper.find("#filtro-disponible").attributes("aria-pressed")).toBe("false");
   });
 
-  test("el resto de filtros están en el desplegable Más filtros, cerrado al empezar", async () => {
+  test("en la beta no hay desplegable de Más filtros", async () => {
     const wrapper = await montar();
-    const mas = wrapper.find("details.buscar__mas");
 
-    expect(mas.attributes("open")).toBeUndefined();
-    expect(mas.find("summary").text()).toBe("Más filtros");
-    expect(mas.find("#filtro-nombre").exists()).toBe(true);
-    expect(mas.find("#cerca-lugar").exists()).toBe(true);
-    expect(mas.find("#filtro-fecha-desde").exists()).toBe(true);
-    expect(mas.find("#filtro-sexo-mujer").exists()).toBe(true);
-    expect(mas.find("#filtro-vehiculo").exists()).toBe(true);
-    expect(mas.find("#filtro-valoracion-4").exists()).toBe(true);
-    expect(mas.find("#filtro-servicio-compania").exists()).toBe(true);
+    expect(wrapper.find("details.buscar__mas").exists()).toBe(false);
+    expect(wrapper.text()).not.toContain("Más filtros");
+    expect(wrapper.find("#filtro-ciudad").exists()).toBe(true);
+    expect(wrapper.find("#filtro-disponible").exists()).toBe(true);
   });
 
   test("el recuento dice cuántas personas hay disponibles", async () => {

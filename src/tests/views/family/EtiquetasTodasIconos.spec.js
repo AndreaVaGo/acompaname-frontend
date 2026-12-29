@@ -111,13 +111,12 @@ describe("Filtros de la búsqueda con icono", () => {
     vi.restoreAllMocks();
   });
 
-  test("el botón de vehículo lleva su icono delante y los paneles de tipo ya no llevan icono", async () => {
+  test("los paneles de tipo y el botón de disponibles no llevan icono", async () => {
     const wrapper = await montarBuscar();
 
     expect(wrapper.find("#filtro-tipo-hospitalario").attributes("data-icono")).toBeUndefined();
     expect(wrapper.find("#filtro-tipo-domicilio").attributes("data-icono")).toBeUndefined();
     expect(wrapper.find("#filtro-disponible").attributes("data-icono")).toBeUndefined();
-    expect(wrapper.find("#filtro-vehiculo").attributes("data-icono")).toBe("🚗");
   });
 
   test("el panel de casa lleva su título y su frase, sin el icono dentro del texto", async () => {
