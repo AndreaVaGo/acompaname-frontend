@@ -37,16 +37,15 @@ async function enviarSugerencia() {
 </script>
 
 <template>
-  <div class="sugerencia pantalla">
+  <div class="sugerencia">
     <div class="sugerencia__wrapper">
       <h1>Enviar una sugerencia</h1>
       <p class="sugerencia__subtitle">
         Cuéntanos qué cambiarías o qué te gustaría encontrar en Xuntinos.
       </p>
 
-      <div class="sugerencia__box tarjeta-cristal">
+      <div class="sugerencia__box">
         <div class="sugerencia__cabecera">
-          <span class="sugerencia__icono">💡</span>
           <span class="sugerencia__aviso">
             Leemos todas las sugerencias para mejorar la web.
           </span>
@@ -54,7 +53,7 @@ async function enviarSugerencia() {
 
         <form class="formulario sugerencia__form" @submit.prevent="enviarSugerencia">
           <p class="formulario__nota">Los campos marcados con <span aria-hidden="true">*</span> son obligatorios.</p>
-          <h2 class="titulo-seccion" data-icono="📝">Tu sugerencia</h2>
+          <h2 class="titulo-seccion">Tu sugerencia</h2>
 
           <label class="obligatorio" for="sugerencia">Sugerencia</label>
           <textarea
@@ -103,8 +102,11 @@ async function enviarSugerencia() {
 }
 
 .sugerencia h1 {
-  font-size: 1.8rem;
-  margin: 0 0 6px;
+  font-family: var(--font-display);
+  color: var(--color-accent-dark);
+  font-size: 2.6rem;
+  line-height: 1.1;
+  margin: 0 0 8px;
 }
 
 .sugerencia__subtitle {
@@ -112,44 +114,22 @@ async function enviarSugerencia() {
   margin: 0 0 24px;
 }
 
-/* El cristal, la sombra y la entrada vienen de la clase global tarjeta-cristal */
+/* Tarjeta blanca lisa, como en el prototipo */
 .sugerencia__box {
-  --borde-tarjeta: var(--color-accent);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  overflow: hidden;
   padding: 0;
 }
 
-/* Dentro hay un formulario: la tarjeta no se levanta ni brilla al pasar el ratón */
-.sugerencia__box:hover {
-  transform: none;
-  box-shadow: var(--shadow-card);
-}
-
-.sugerencia__box::after {
-  display: none;
-}
-
-/* Franja de color con un icono y un aviso corto */
+/* Aviso corto arriba, separado del formulario por una línea */
 .sugerencia__cabecera {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 24px 32px;
-  background:
-    radial-gradient(circle at 10% 20%, rgba(227, 169, 47, 0.35), transparent 60%),
-    radial-gradient(circle at 90% 80%, rgba(46, 125, 91, 0.25), transparent 60%),
-    var(--color-accent-bg);
-}
-
-.sugerencia__icono {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background-color: var(--color-white);
-  font-size: 1.8rem;
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .sugerencia__aviso {
