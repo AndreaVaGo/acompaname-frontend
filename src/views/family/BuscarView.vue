@@ -405,7 +405,7 @@ const cuidadoresMostrados = computed(() => {
               <template v-else>Sin valoraciones todavía</template>
             </p>
             <p v-if="ordenadoPorCercania && textoDistancia(distancias[cuidador.id])" class="buscar__card-distancia">
-              📏 {{ textoDistancia(distancias[cuidador.id]) }}
+              {{ textoDistancia(distancias[cuidador.id]) }}
             </p>
           </div>
         </div>
