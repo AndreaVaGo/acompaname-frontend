@@ -22,3 +22,11 @@ export function nombreGenerico(indice, total) {
   }
   return "Persona cuidada";
 }
+
+// SEXO_ACTIVO: si la persona cuidadora puede indicar su sexo en el perfil. En la beta no se pide
+// (minimización de datos): no hay búsqueda por sexo y el dato no se enseña a nadie.
+export const SEXO_ACTIVO = false;
+
+// VERIFICACIONES_ACTIVAS: si se puede pedir la verificación del perfil (referencia de titulación).
+// En la beta se esconde: revisar referencias supone tratar más datos y tener a alguien que las revise.
+export const VERIFICACIONES_ACTIVAS = false;

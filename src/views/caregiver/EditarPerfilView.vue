@@ -9,7 +9,7 @@ import { reducirImagen } from "@/utils/reducirImagen";
 import { TAREAS } from "@/utils/catalogoTareas";
 import { TITULACIONES } from "@/utils/catalogoTitulaciones";
 import { useAuthStore } from "@/stores/auth";
-import { PAGOS_ACTIVOS } from "@/utils/funcionesBeta";
+import { PAGOS_ACTIVOS, SEXO_ACTIVO, VERIFICACIONES_ACTIVAS } from "@/utils/funcionesBeta";
 import { mensajeDeError } from "@/utils/mensajeDeError";
 import {
   validarPerfilCuidador,
@@ -189,16 +189,20 @@ async function guardar() {
 </script>
 
 <template>
-  <div class="editar pantalla">
+  <div class="editar">
     <div class="editar__wrapper">
       <h1>Mi perfil profesional</h1>
       <p class="editar__subtitle">
         Esto es lo que verán las familias cuando busquen una persona cuidadora.
       </p>
 
+      <p class="editar__publico" data-testid="aviso-publico">
+        <strong>Tu perfil es público.</strong> Cualquier persona que visite Xuntinos podrá ver tu
+        foto, tu nombre, tu ciudad y lo que escribas aquí. Más información en la
+        <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a>.
+      </p>
       <p v-if="guardado" class="editar__ok">Perfil guardado correctamente.</p>
-
-      <div class="editar__box tarjeta-cristal">
+      <div class="editar__box">
         <p v-if="cargando" class="editar__cargando">Cargando tu perfil...</p>
 
         <form v-if="perfil" class="editar__form" @submit.prevent="guardar">
@@ -219,8 +223,8 @@ async function guardar() {
                 @change="elegirFoto"
               />
               <p class="editar__ayuda">
-                Elige una imagen de tu ordenador. Si no pones ninguna, se
-                mostrará un monigote.
+                Elige una imagen de tu ordenador. Será visible para quien vea tu
+                perfil. Si no pones ninguna, se mostrará un monigote.
               </p>
               <button
                 v-if="foto"
@@ -268,7 +272,7 @@ async function guardar() {
             </div>
 
             <div class="editar__row">
-              <div>
+              <div v-if="SEXO_ACTIVO">
                 <label for="sexo">Sexo (opcional)</label>
                 <select id="sexo" v-model="sexo">
                   <option value="">Prefiero no indicarlo</option>
@@ -279,9 +283,9 @@ async function guardar() {
               <div>
                 <label for="tipo-cuidado">Tipo de cuidado</label>
                 <select id="tipo-cuidado" v-model="tipoCuidado">
-                  <option value="hospitalario">🏥 Hospitalario</option>
-                  <option value="domicilio">🏠 A domicilio</option>
-                  <option value="ambos">🏥🏠 Ambos (hospital y domicilio)</option>
+                  <option value="hospitalario">En el hospital</option>
+                  <option value="domicilio">En casa</option>
+                  <option value="ambos">Ambos (hospital y domicilio)</option>
                 </select>
               </div>
             </div>
@@ -361,7 +365,7 @@ async function guardar() {
               placeholder="Por ejemplo: curso de movilización de pacientes"
             />
 
-            <VerificacionPerfil />
+            <VerificacionPerfil v-if="VERIFICACIONES_ACTIVAS" />
 
             <h2 class="editar__seccion">
               {{ PAGOS_ACTIVOS ? "Experiencia y tarifa" : "Experiencia" }}
@@ -489,8 +493,11 @@ async function guardar() {
 }
 
 .editar h1 {
-  font-size: 1.8rem;
-  margin: 0 0 6px;
+  font-family: var(--font-display);
+  color: var(--color-accent-dark);
+  font-size: 2.6rem;
+  line-height: 1.1;
+  margin: 0 0 8px;
 }
 
 .editar__subtitle {
@@ -501,19 +508,28 @@ async function guardar() {
 
 /* El cristal, la sombra y la entrada vienen de la clase global tarjeta-cristal */
 .editar__box {
-  --borde-tarjeta: var(--color-accent);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  overflow: hidden;
   padding: 0;
 }
 
-/* Dentro hay un formulario: la tarjeta no se levanta ni brilla al pasar el ratón */
-.editar__box:hover {
-  transform: none;
-  box-shadow: var(--shadow-card);
+/* Aviso de que el perfil es público */
+.editar__publico {
+  background-color: var(--color-secondary-bg);
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin: 0 0 20px;
+  font-size: 0.95rem;
 }
 
-.editar__box::after {
-  display: none;
+.editar__publico a {
+  color: var(--color-accent-dark);
+  font-weight: bold;
 }
+
+
 
 .editar__cargando {
   padding: 24px 32px;
@@ -609,7 +625,7 @@ async function guardar() {
   gap: 20px;
   align-items: center;
   padding: 28px 32px;
-  background-color: var(--color-accent-bg);
+  background-color: var(--color-secondary-bg);
 }
 
 .editar__foto-campo {
@@ -648,39 +664,14 @@ async function guardar() {
 
 /* Cada bloque del formulario lleva su título en coral, con un icono y una línea debajo */
 .editar__seccion {
-  font-size: 1.15rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.5rem;
   color: var(--color-accent-dark);
   margin: 12px 0 18px;
   padding-bottom: 8px;
-  border-bottom: 2px solid var(--color-accent-bg);
+  border-bottom: 1px solid var(--color-border);
 
-  &::before {
-    margin-right: 8px;
-  }
-}
-
-.editar__seccion:nth-of-type(1)::before {
-  content: "📋";
-}
-
-.editar__seccion:nth-of-type(2)::before {
-  content: "👥";
-}
-
-.editar__seccion:nth-of-type(3)::before {
-  content: "🩺";
-}
-
-.editar__seccion:nth-of-type(4)::before {
-  content: "🎓";
-}
-
-.editar__seccion:nth-of-type(5)::before {
-  content: "⭐";
-}
-
-.editar__seccion:nth-of-type(6)::before {
-  content: "📅";
 }
 
 .editar__cuerpo > .editar__seccion:first-child {
