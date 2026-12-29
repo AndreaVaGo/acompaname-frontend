@@ -91,16 +91,15 @@ async function enviarValoracion() {
 </script>
 
 <template>
-  <div class="valorar pantalla">
+  <div class="valorar">
     <div class="valorar__wrapper">
       <h1>Valorar a {{ cuidadorNombre }}</h1>
       <p class="valorar__subtitle">
         Tu opinión ayuda a otras familias a decidir.
       </p>
 
-      <div class="valorar__box tarjeta-cristal">
+      <div class="valorar__box">
         <div class="valorar__cabecera">
-          <span class="valorar__icono">💬</span>
           <span class="valorar__aviso">
             Puntúa cómo fue la experiencia con la persona cuidadora.
           </span>
@@ -108,7 +107,7 @@ async function enviarValoracion() {
 
         <form class="formulario valorar__form" @submit.prevent="enviarValoracion">
           <p class="formulario__nota">Los campos marcados con <span aria-hidden="true">*</span> son obligatorios.</p>
-          <h2 class="titulo-seccion obligatorio" data-icono="⭐">Tu puntuación</h2>
+          <h2 class="titulo-seccion obligatorio">Tu puntuación</h2>
 
           <div
             id="estrellas"
@@ -169,8 +168,11 @@ async function enviarValoracion() {
 }
 
 .valorar h1 {
-  font-size: 1.8rem;
-  margin: 0 0 6px;
+  font-family: var(--font-display);
+  color: var(--color-accent-dark);
+  font-size: 2.6rem;
+  line-height: 1.1;
+  margin: 0 0 8px;
 }
 
 .valorar__subtitle {
@@ -179,34 +181,22 @@ async function enviarValoracion() {
   margin: 0 0 24px;
 }
 
-/* El cristal, la sombra y la entrada vienen de la clase global tarjeta-cristal */
+/* Tarjeta blanca lisa, como en el prototipo */
 .valorar__box {
-  --borde-tarjeta: var(--color-accent);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  overflow: hidden;
   padding: 0;
 }
 
-/* Franja de color con un icono y un aviso corto */
+/* Aviso corto arriba, separado del formulario por una línea */
 .valorar__cabecera {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 24px 32px;
-  background:
-    radial-gradient(circle at 10% 20%, rgba(227, 169, 47, 0.35), transparent 60%),
-    radial-gradient(circle at 90% 80%, rgba(46, 125, 91, 0.25), transparent 60%),
-    var(--color-accent-bg);
-}
-
-.valorar__icono {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background-color: var(--color-white);
-  font-size: 1.8rem;
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .valorar__aviso {
