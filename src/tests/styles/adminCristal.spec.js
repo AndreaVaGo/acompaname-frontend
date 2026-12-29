@@ -18,14 +18,30 @@ describe("Panel de administración · diseño", () => {
     expect(titulo.slice(0, 200)).toContain("color: var(--color-accent-dark)");
   });
 
-  test("las tarjetas de resumen son blancas, con borde fino y una barra de color a la izquierda", () => {
+  test("las tarjetas de resumen son blancas y con borde fino; los pagos (ocultos) conservan su barra de color", () => {
     for (const codigo of [tarjetas, pagos]) {
       expect(codigo).not.toContain("tarjeta-cristal");
       expect(codigo).not.toContain("--tinte-tarjeta");
       expect(codigo).toContain("background-color: var(--color-white)");
       expect(codigo).toContain("border: 1px solid var(--color-border)");
-      expect(codigo.match(/border-left-color:/g).length).toBe(3);
     }
+    expect(pagos.match(/border-left-color:/g).length).toBe(3);
+  });
+
+  test("en las tarjetas de resumen el número va en Fraunces y azul, sin barra de color", () => {
+    const numero = tarjetas.slice(tarjetas.indexOf(".admin-tarjetas__numero {"));
+
+    expect(tarjetas).not.toContain("border-left");
+    expect(tarjetas).not.toContain("--color-secondary");
+    expect(numero.slice(0, 220)).toContain("font-family: var(--font-display)");
+    expect(numero.slice(0, 220)).toContain("color: var(--color-accent-dark)");
+  });
+
+  test("el aviso de atención es una tarjeta con borde fino, sin barra ni verde", () => {
+    const avisos = readFileSync("src/components/admin/AdminAvisos.vue", "utf-8");
+
+    expect(avisos).not.toContain("border-left");
+    expect(avisos).not.toContain("--color-secondary");
   });
 
   test("el menú lateral es una tarjeta blanca lisa, sin cristal", () => {
@@ -46,10 +62,13 @@ describe("Panel de administración · diseño", () => {
     expect(vista).not.toMatch(/grid-template-columns: 1fr;/);
   });
 
-  test("las pestañas del móvil pasan a otra línea y no necesitan deslizarse", () => {
+  test("en móvil el menú es un desplegable de una línea y no necesita deslizarse", () => {
     const movil = menu.slice(menu.indexOf("@media (max-width: 768px)"));
 
-    expect(movil).toContain("flex-wrap: wrap");
+    expect(menu).toMatch(/\.admin-menu__actual\s*\{\s*display: none/);
+    expect(movil).toMatch(/\.admin-menu__actual\s*\{\s*display: flex/);
+    expect(movil).toMatch(/\.admin-menu__lista\s*\{\s*display: none/);
+    expect(movil).toMatch(/\.admin-menu__lista--abierta\s*\{\s*display: flex/);
     expect(movil).not.toContain("overflow-x");
     expect(movil).not.toContain("scrollbar");
   });
@@ -109,7 +128,23 @@ describe("Panel de administración · secciones", () => {
   test("cada fila de las tablas es una tarjeta suelta con hueco entre ellas", () => {
     expect(estilosTabla).toContain("border-spacing: 0 10px");
     expect(estilosTabla).toContain(".admin-panel .admin-tabla td:first-child {");
-    expect(estilosTabla).toContain("border-left: 5px solid var(--admin-color");
+    expect(estilosTabla).not.toContain("border-left: 5px");
+    expect(estilosTabla).toMatch(/td:last-child\s*\{\s*border-right: 1px solid var\(--color-border\)/);
     expect(estilosTabla).not.toContain("rgba(255, 255, 255");
+  });
+});
+
+describe("Menú del panel y barras · colores de la marca", () => {
+  test("la pestaña activa va en azul con letra blanca, sin verde", () => {
+    const bloque = menu.slice(menu.indexOf(".admin-menu__boton--activo,"));
+
+    expect(bloque.slice(0, 200)).toContain("background-color: var(--color-accent-dark)");
+    expect(menu).not.toContain("--color-secondary");
+  });
+
+  test("las etiquetas de las barras no se parten en dos líneas", () => {
+    const barras = readFileSync("src/components/admin/AdminBarras.vue", "utf-8");
+
+    expect(barras).toContain("white-space: nowrap");
   });
 });
