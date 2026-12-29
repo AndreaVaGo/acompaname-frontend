@@ -5,6 +5,14 @@ import AdminView from '../../../views/admin/AdminView.vue'
 import AdminRepository from '../../../repositories/AdminRepository'
 import { useAuthStore } from '../../../stores/auth'
 
+// Estos tests comprueban pagos y verificaciones, que en la beta están escondidos:
+// se encienden los interruptores solo aquí. Lo que se ve con ellos apagados se prueba en AdminBeta.spec.js.
+vi.mock('@/utils/funcionesBeta', async (importOriginal) => ({
+  ...(await importOriginal()),
+  PAGOS_ACTIVOS: true,
+  VERIFICACIONES_ACTIVAS: true,
+}))
+
 const ESTADISTICAS = {
   totalFamilias: 18,
   totalCuidadores: 9,
