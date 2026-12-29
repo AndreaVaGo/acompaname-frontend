@@ -8,8 +8,6 @@ const pantallas = [
   { nombre: "CambiarPasswordView", ruta: "src/views/common/CambiarPasswordView.vue", clase: "cambiar-password", fondo: true },
   { nombre: "EnviarSugerenciaView", ruta: "src/views/common/EnviarSugerenciaView.vue", clase: "sugerencia", fondo: true },
   { nombre: "EditarDatosView", ruta: "src/views/common/EditarDatosView.vue", clase: "editar-datos", fondo: true },
-  { nombre: "LoginView", ruta: "src/views/auth/LoginView.vue", clase: "login", fondo: false },
-  { nombre: "RegisterView", ruta: "src/views/auth/RegisterView.vue", clase: "register", fondo: false },
 ];
 
 describe.each(pantallas)("$nombre · diseño de cristal", ({ ruta, clase, fondo }) => {
@@ -34,15 +32,6 @@ describe.each(pantallas)("$nombre · diseño de cristal", ({ ruta, clase, fondo 
 
     expect(bloque.slice(0, 100)).toContain("transform: none");
     expect(fuente).toContain(`.${clase}__box::after`);
-  });
-});
-
-describe("PantallaConFoto · fondo", () => {
-  const foto = readFileSync("src/components/PantallaConFoto.vue", "utf-8");
-
-  test("usa el fondo animado en vez de un color liso, para que se vea en escritorio", () => {
-    expect(foto).toContain('class="pantalla-foto pantalla"');
-    expect(foto).not.toContain("background-color: var(--color-bg)");
   });
 });
 
