@@ -126,12 +126,41 @@ describe("NavBar · menú de las tres rayas", () => {
     expect(quitar).toHaveBeenCalledWith("keydown", expect.any(Function));
   });
 
-  test("el panel es una tarjeta compacta a la derecha, no una banda de lado a lado", () => {
+  test("abierto, el menú baja desde arriba con la altura de sus enlaces y un fondo azul algo transparente", () => {
     const tablet = archivo.slice(archivo.indexOf("@media (max-width: 900px)"));
 
-    expect(tablet).toContain("width: min(300px, calc(100% - 40px))");
-    expect(tablet).toContain("right: 20px");
-    expect(tablet).not.toMatch(/\.navbar__enlaces \{[^}]*left: 0/);
+    expect(tablet).toContain("position: fixed");
+    expect(tablet).toContain("max-height: 100%");
+    expect(tablet).toContain("border-radius: 0 0 24px 24px");
+    expect(tablet).toContain("color-mix(in srgb, var(--color-accent-dark) 94%, transparent)");
+  });
+
+  test("los enlaces van en grande, con Fraunces, y la página actual subrayada en ocre", () => {
+    const tablet = archivo.slice(archivo.indexOf("@media (max-width: 900px)"));
+
+    expect(tablet).toContain("font-family: var(--font-display)");
+    expect(tablet).toContain("font-size: 1.8rem");
+    expect(tablet).toContain("text-decoration-color: var(--color-accent)");
+  });
+
+  test("mientras está abierto la barra pierde el desenfoque, para que el menú se pegue arriba", async () => {
+    wrapper = await montar("FAMILIA");
+
+    await wrapper.find(".navbar__hamburguesa").trigger("click");
+    expect(wrapper.find("header").classes()).toContain("navbar-barra--menu");
+    expect(archivo).toMatch(/\.navbar-barra--menu \{[^}]*backdrop-filter: none/);
+
+    await wrapper.find(".navbar__hamburguesa").trigger("click");
+    expect(wrapper.find("header").classes()).not.toContain("navbar-barra--menu");
+  });
+
+  test("tocar el fondo del menú, fuera de los enlaces, lo cierra", async () => {
+    wrapper = await montar("FAMILIA");
+    await wrapper.find(".navbar__hamburguesa").trigger("click");
+
+    await wrapper.find("#navbar-enlaces").trigger("click");
+
+    expect(wrapper.find(".navbar__enlaces--abierto").exists()).toBe(false);
   });
 
   test("el botón solo se ve hasta 900px y el panel baja bajo la barra", () => {
@@ -140,12 +169,18 @@ describe("NavBar · menú de las tres rayas", () => {
 
     expect(base.slice(0, 40)).toContain("display: none");
     expect(tablet).toContain(".navbar__hamburguesa {");
-    expect(tablet).toContain("top: 100%");
     expect(tablet).toContain("display: none");
   });
 
-  test("el botón y las zonas del panel son lo bastante grandes para el dedo", () => {
+  test("el botón va relleno de azul con las rayas blancas, y de ocre cuando el menú está abierto", () => {
+    const base = archivo.slice(archivo.indexOf(".navbar__hamburguesa {"));
+    const abierto = archivo.slice(archivo.indexOf(".navbar-barra--menu .navbar__hamburguesa {"));
+
+    expect(base.slice(0, 400)).toContain("background-color: var(--color-accent-dark)");
+    expect(abierto.slice(0, 150)).toContain("background-color: var(--color-accent)");
+  });
+
+  test("el botón es lo bastante grande para el dedo", () => {
     expect(archivo).toMatch(/\.navbar__hamburguesa \{[^}]*width: 44px;[^}]*height: 44px/);
-    expect(archivo).toContain("padding: 14px 16px");
   });
 });

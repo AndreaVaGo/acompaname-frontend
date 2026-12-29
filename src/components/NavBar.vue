@@ -37,9 +37,7 @@ function alternarCuenta() {
 
 function cerrarNavegacion() {
   navegacionAbierta.value = false;
-}
-
-// Un toque fuera de la barra o la tecla Escape cierran el menú de los enlaces
+}// Un toque fuera de la barra o la tecla Escape cierran el menú de los enlaces
 function cerrarSiClicFuera(evento) {
   if (barra.value && !barra.value.contains(evento.target)) {
     navegacionAbierta.value = false;
@@ -245,7 +243,7 @@ function irAMiPerfil() {
   <header
     ref="barra"
     class="navbar-barra"
-    :class="{ 'navbar-barra--sombra': conSombra }"
+    :class="{ 'navbar-barra--sombra': conSombra, 'navbar-barra--menu': navegacionAbierta }"
   >
   <nav class="navbar" :class="authStore.estaAutenticado ? 'navbar--sesion' : 'navbar--visita'">
     <RouterLink to="/" class="navbar__logo">
@@ -274,6 +272,7 @@ function irAMiPerfil() {
         id="navbar-enlaces"
         class="navbar__enlaces"
         :class="{ 'navbar__enlaces--abierto': navegacionAbierta }"
+        @click.self="cerrarNavegacion"
       >
       <RouterLink to="/" class="navbar__link">Inicio</RouterLink>
       <RouterLink
@@ -611,9 +610,9 @@ function irAMiPerfil() {
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-accent-dark);
   border-radius: 12px;
-  background-color: var(--color-white);
+  background-color: var(--color-accent-dark);
   cursor: pointer;
 }
 
@@ -622,7 +621,7 @@ function irAMiPerfil() {
   width: 20px;
   height: 2px;
   border-radius: 2px;
-  background-color: var(--color-accent-dark);
+  background-color: var(--color-white);
   transition:
     transform var(--dur-fast) var(--ease-out),
     opacity var(--dur-fast) var(--ease-out);
@@ -656,37 +655,99 @@ function irAMiPerfil() {
     margin-left: 0;
   }
 
-  /* Los enlaces pasan a una tarjeta compacta bajo la barra, a la derecha, con zonas grandes para el dedo */
+  /* Abierto, el menú baja desde arriba con la altura justa de sus enlaces: fondo azul algo transparente
+     (la página asoma por detrás y por debajo) y la página actual subrayada en ocre */
   .navbar__enlaces {
     display: none;
-    position: absolute;
-    top: 100%;
-    right: 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    max-height: 100%;
     z-index: 20;
-    width: min(300px, calc(100% - 40px));
     flex-direction: column;
-    align-items: stretch;
-    gap: 4px;
-    padding: 8px;
-    background-color: var(--color-white);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-card-hover);
-    transform-origin: top right;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 88px 28px 24px;
+    overflow-y: auto;
+    background-color: color-mix(in srgb, var(--color-accent-dark) 94%, transparent);
+    backdrop-filter: blur(8px);
+    border-radius: 0 0 24px 24px;
+    box-shadow: 0 12px 32px rgba(18, 49, 63, 0.25);
   }
+
   .navbar__enlaces--abierto {
     display: flex;
-    animation: menu-aparece var(--dur-fast) var(--ease-out) both;
+    animation: panel-aparece var(--dur-med) var(--ease-out) both;
   }
 
   .navbar__enlaces .navbar__link {
     display: flex;
     align-items: center;
-    padding: 14px 16px;
-    font-size: 1.05rem;
-    border-radius: var(--radius-input);
+    padding: 8px 0;
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-white);
+    background: none;
+    border-radius: 0;
+  }
+
+  .navbar__enlaces .navbar__link:hover {
+    background: none;
+    color: var(--color-accent);
+  }
+
+  .navbar__enlaces .navbar__link.router-link-exact-active {
+    background: none;
+    color: var(--color-white);
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 8px;
+  }
+
+  .navbar__enlaces .navbar__aviso {
+    background-color: var(--color-accent);
+    color: var(--color-accent-dark);
+  }
+
+  /* El logotipo, el botón y la cuenta quedan por encima del fondo azul, en blanco.
+     La barra pierde su desenfoque mientras tanto: si no, el menú no cubriría toda la pantalla */
+  .navbar__logo,
+  .navbar__hamburguesa,
+  .navbar__account {
+    position: relative;
+    z-index: 21;
+  }
+
+  .navbar-barra--menu {
+    backdrop-filter: none;
+    background-color: transparent;
+    border-bottom-color: transparent;
+    box-shadow: none;
+  }
+
+  .navbar-barra--menu .navbar__logo {
+    color: var(--color-white);
+  }
+
+  /* Abierto, el botón pasa a ocre para que se vea sobre el fondo azul */
+  .navbar-barra--menu .navbar__hamburguesa {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  .navbar-barra--menu .navbar__hamburguesa-barra {
+    background-color: var(--color-accent-dark);
+  }
+
+  .navbar-barra--menu .navbar__avatar {
+    border-color: rgba(255, 255, 255, 0.6);
   }
 }
+
 .navbar__avatar:hover {
   background-color: var(--color-accent-hover);
   border-color: var(--color-accent-hover);
@@ -712,6 +773,12 @@ function irAMiPerfil() {
   /* El menú se despliega desde la esquina del avatar */
   transform-origin: top right;
   animation: menu-aparece var(--dur-fast) var(--ease-out) both;
+}
+
+@keyframes panel-aparece {
+  from {
+    opacity: 0;
+  }
 }
 
 @keyframes menu-aparece {
