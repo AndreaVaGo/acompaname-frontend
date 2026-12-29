@@ -83,13 +83,17 @@ import LogoX from "./LogoX.vue";
 .footer__enlaces {
   justify-self: center;
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 20px;
 }
 
+/* Cada enlace va entero en una línea; si no caben todos, pasan a la siguiente */
 .footer__enlace {
   color: var(--color-text-muted);
   font-size: 0.85rem;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 /* Aviso de proyecto de demostración, centrado bajo las tres columnas */
@@ -150,6 +154,11 @@ import LogoX from "./LogoX.vue";
 
   .footer__derecha {
     justify-content: center;
+  }
+
+  /* El copyright en dos líneas limpias: la marca y, debajo, la autoría */
+  .footer__text [data-testid="footer-autoria"] {
+    display: block;
   }
 }
 </style>
