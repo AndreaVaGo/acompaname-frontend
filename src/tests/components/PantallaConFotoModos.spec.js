@@ -38,7 +38,7 @@ describe("PantallaConFoto con modo", () => {
     expect(wrapper.find(".pantalla-foto--registro").exists()).toBe(true);
   });
 
-  test("el panel lleva el logo y sigue sin tener campos, enlaces ni botones", () => {
+  test("el panel lleva el logo y no tiene campos, enlaces ni botones", () => {
     const wrapper = montar("login");
     const panel = wrapper.find('[data-testid="panel-foto"]');
 
@@ -46,11 +46,6 @@ describe("PantallaConFoto con modo", () => {
     expect(panel.find("input").exists()).toBe(false);
     expect(panel.find("a").exists()).toBe(false);
     expect(panel.find("button").exists()).toBe(false);
-  });
-
-  test("el panel enumera tres razones para entrar o para crear la cuenta", () => {
-    expect(montar("login").findAll(".pantalla-foto__puntos li")).toHaveLength(3);
-    expect(montar("registro").findAll(".pantalla-foto__puntos li")).toHaveLength(3);
   });
 
   test("las pestañas llevan a iniciar sesión y a crear cuenta", () => {
@@ -75,6 +70,12 @@ describe("PantallaConFoto con modo", () => {
     expect(wrapper.find(".pantalla-foto__pestanas").exists()).toBe(false);
     expect(wrapper.find(".pantalla-foto__logo").exists()).toBe(false);
     expect(wrapper.find(".pantalla-foto__lema").text()).toBe("Cuidar también es acompañar");
+  });
+
+  test("el texto del registro dice que no se piden más datos de los necesarios", () => {
+    const wrapper = montar("registro");
+
+    expect(wrapper.find(".pantalla-foto__texto").text()).toContain("no pedimos más datos de los necesarios");
   });
 
   test("con reducir movimiento el panel no se desliza", () => {

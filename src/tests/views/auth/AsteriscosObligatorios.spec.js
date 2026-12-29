@@ -34,8 +34,8 @@ describe("Asteriscos de campos obligatorios", () => {
     await esperar();
 
     expect(obligatorias(wrapper)).toEqual([
-      "Nombre completo",
-      "Email",
+      "Tu nombre",
+      "Correo electrónico",
       "Contraseña",
       "Repite la contraseña",
       "Teléfono",
@@ -48,7 +48,7 @@ describe("Asteriscos de campos obligatorios", () => {
     const wrapper = mount(RegisterView, { global: { plugins: [router] } });
     await esperar();
 
-    expect(wrapper.find("label[for='email']").text()).toBe("Email");
+    expect(wrapper.find("label[for='email']").text()).toBe("Correo electrónico");
   });
 
   test("los campos de texto del registro llevan aria-required", async () => {
@@ -64,7 +64,7 @@ describe("Asteriscos de campos obligatorios", () => {
   test("el inicio de sesión marca email y contraseña", () => {
     const wrapper = mount(LoginView, { global: { plugins: [router, createPinia()] } });
 
-    expect(obligatorias(wrapper)).toEqual(["Email", "Contraseña"]);
+    expect(obligatorias(wrapper)).toEqual(["Correo electrónico", "Contraseña"]);
     expect(wrapper.find(".formulario__nota").exists()).toBe(true);
   });
 

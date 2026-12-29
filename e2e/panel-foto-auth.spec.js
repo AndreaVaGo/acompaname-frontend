@@ -1,27 +1,25 @@
 import { test, expect } from "@playwright/test";
 
-// ACOM-189: el panel con foto del login y del registro se ve en escritorio y se esconde en el móvil
+// ACOM-189 / ACOM-312: el panel de color del login y del registro se ve en escritorio y se esconde en el móvil
 const PAGINAS = [
-  { nombre: "login", ruta: "/login", campo: "#email" },
-  { nombre: "registro", ruta: "/registro", campo: "#nombre" },
+  { nombre: "login", ruta: "/login", campo: "#email", lema: "Qué alegría verte de nuevo" },
+  { nombre: "registro", ruta: "/registro", campo: "#nombre", lema: "Empecemos juntos" },
 ];
 
 for (const pagina of PAGINAS) {
-  test.describe(`Panel con foto en ${pagina.nombre}`, () => {
-    test("en escritorio se ve la foto, cargada, con el lema", async ({ page }) => {
+  test.describe(`Panel de color en ${pagina.nombre}`, () => {
+    test("en escritorio se ve el panel con su lema", async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 800 });
       await page.goto(pagina.ruta);
       await page.waitForLoadState("networkidle");
 
       const panel = page.getByTestId("panel-foto");
       await expect(panel).toBeVisible();
-      await expect(panel.getByText("Cuidar también es acompañar")).toBeVisible();
-      const cargada = await panel.locator("img").evaluate((imagen) => imagen.complete && imagen.naturalWidth > 0);
-      expect(cargada).toBe(true);
+      await expect(panel.getByText(pagina.lema)).toBeVisible();
       await page.screenshot({ path: `docs/screenshots/e2e-panel-foto-${pagina.nombre}-escritorio.png` });
     });
 
-    test("en el móvil no se ve la foto y el formulario se puede usar", async ({ page }) => {
+    test("en el móvil no se ve el panel y el formulario se puede usar", async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 800 });
       await page.goto(pagina.ruta);
       await page.waitForLoadState("networkidle");
