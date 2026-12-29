@@ -215,4 +215,13 @@ describe("EditarDatosView", () => {
     );
     expect(authStore.email).toBe("ana@test.com");
   });
+
+  test("enseña la zona para descargar los datos y eliminar la cuenta", async () => {
+    const { wrapper } = await montarVista();
+
+    const zona = wrapper.find('[data-testid="zona-cuenta"]');
+    expect(zona.exists()).toBe(true);
+    expect(zona.find("#descargar-datos").exists()).toBe(true);
+    expect(zona.find("#eliminar-cuenta").exists()).toBe(true);
+  });
 });

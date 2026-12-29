@@ -14,8 +14,6 @@ import {
 import { formatearMomento } from "@/utils/formatearHora";
 import { mensajeDeError } from "@/utils/mensajeDeError";
 import { iconoTipo } from "@/utils/nombreTipo";
-import { moverFoco } from "@/utils/focoTarjeta";
-
 const solicitudRepository = new SolicitudRepository();
 const valoracionRepository = new ValoracionRepository();
 const historial = ref([]);
@@ -63,7 +61,7 @@ function textoEstado(estado) {
 </script>
 
 <template>
-  <div class="historial pantalla">
+  <div class="historial">
     <header class="historial__header">
       <h1>Historial de solicitudes</h1>
       <p>El estado final de cada acompañamiento que has gestionado.</p>
@@ -73,12 +71,10 @@ function textoEstado(estado) {
 
     <div class="historial__grid" v-if="historial.length">
       <div
-        class="historial__card tarjeta-cristal"
+        class="historial__card"
         :class="'historial__card--' + item.estado"
-        v-for="(item, indice) in historial"
+        v-for="item in historial"
         :key="item.id"
-        :style="{ '--i': Math.min(indice, 8) }"
-        @mousemove="moverFoco"
       >
         <div class="historial__card-top">
           <h3>{{ item.nombre }}</h3>
@@ -91,7 +87,7 @@ function textoEstado(estado) {
         </div>
 
         <p class="historial__paciente" v-if="item.varias">
-          👥 {{ item.detallePersonas }}
+          {{ item.detallePersonas }}
         </p>
         <p class="historial__paciente" v-else>
           {{ item.paciente }} · {{ item.edad }} años
@@ -112,25 +108,23 @@ function textoEstado(estado) {
             {{ iconoTipo(item.tipoCuidado) }} {{ item.tipoCuidado }}
           </li>
           <li v-if="item.gruposTexto" class="historial__grupo">
-            👥
             <strong>{{
               item.variosGrupos ? "Grupos de edad:" : "Grupo de edad:"
             }}</strong>
             {{ item.gruposTexto }}
           </li>
           <li>
-            📅 <strong>Inicio:</strong>
+            <strong>Inicio:</strong>
             {{ formatearMomento(item.fechaInicio, item.horaInicio) }}
           </li>
           <li v-if="item.fechaFin || item.horaFin">
-            📅 <strong>Fin:</strong>
+            <strong>Fin:</strong>
             {{ formatearMomento(item.fechaFin || item.fechaInicio, item.horaFin) }}
           </li>
           <li v-if="item.direccion && item.estado === 'completada'">
-            📍
             <strong class="historial__direccion">{{ item.direccion }}</strong>
           </li>
-          <li v-if="item.notas">📝 {{ item.notas }}</li>
+          <li v-if="item.notas">{{ item.notas }}</li>
         </ul>
 
         <div class="historial__footer" v-if="item.estado === 'completada'">
@@ -154,7 +148,6 @@ function textoEstado(estado) {
 </template>
 
 <style scoped>
-/* El fondo con degradado lo pone la clase global "pantalla" y las tarjetas de cristal, "tarjeta-cristal" (base.css) */
 .historial {
   min-height: 100vh;
   font-family: var(--font-base);
@@ -166,8 +159,11 @@ function textoEstado(estado) {
 
 .historial__header {
   & h1 {
-    font-size: 1.8rem;
-    margin-bottom: 6px;
+    font-family: var(--font-display);
+    color: var(--color-accent-dark);
+    font-size: 2.6rem;
+    line-height: 1.1;
+    margin-bottom: 8px;
   }
 
   & p {
@@ -182,21 +178,23 @@ function textoEstado(estado) {
   gap: var(--gap-md);
 }
 
+/* Tarjeta blanca lisa, como en el prototipo */
 .historial__card {
   display: flex;
   flex-direction: column;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-top: 5px solid var(--color-border);
+  border-radius: 20px;
+  padding: 22px 24px;
 }
 
 /* El color de la línea de arriba cambia según el estado de la solicitud */
-/* Además de la línea de arriba, cada estado tiene su velo de color */
 .historial__card--completada {
-  --borde-tarjeta: var(--color-info);
-  --tinte-tarjeta: color-mix(in srgb, var(--color-info) 16%, transparent);
+  border-top-color: var(--color-info);
 }
-
 .historial__card--rechazada {
-  --borde-tarjeta: var(--color-border);
-  --tinte-tarjeta: color-mix(in srgb, var(--color-text-muted) 12%, transparent);
+  border-top-color: var(--color-border);
 }
 
 /* Las rechazadas se ven apagadas: ya no hay nada que hacer con ellas */
@@ -213,11 +211,13 @@ function textoEstado(estado) {
 
   & h3 {
     margin: 0;
-    font-size: 1.25rem;
+    font-family: var(--font-display);
+    color: var(--color-accent-dark);
+    font-size: 1.3rem;
   }
 }
 
-/* La etiqueta de estado lleva un icono (puesto con CSS, así el texto sigue siendo solo el estado) */
+/* Etiqueta con el estado final */
 .historial__estado {
   padding: 5px 14px;
   border-radius: var(--radius-pill);
@@ -231,17 +231,9 @@ function textoEstado(estado) {
   color: var(--color-info);
 }
 
-.historial__estado--completada::before {
-  content: "🎉 ";
-}
-
 .historial__estado--rechazada {
   background-color: var(--color-neutral-bg);
   color: var(--color-text-muted);
-}
-
-.historial__estado--rechazada::before {
-  content: "✕ ";
 }
 
 .historial__paciente {
@@ -268,10 +260,6 @@ function textoEstado(estado) {
   & li:last-child {
     margin-bottom: 0;
   }
-}
-
-.historial__card--completada .historial__detalles {
-  background-color: var(--color-info-bg);
 }
 
 /* El tipo de cuidado llega en minúsculas del servidor; así sale con la primera en mayúscula */

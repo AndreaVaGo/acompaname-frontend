@@ -829,8 +829,9 @@ async function enviarSolicitud() {
 .solicitar__progreso-paso {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   color: var(--color-text-muted);
+  font-size: 1.05rem;
 }
 .solicitar__progreso-paso--actual {
   color: var(--color-text);
@@ -840,11 +841,13 @@ async function enviarSolicitud() {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 2px solid var(--color-border);
   background-color: var(--color-white);
+  font-size: 1.15rem;
+  font-weight: bold;
 }
 .solicitar__progreso-paso--actual .solicitar__progreso-numero {
   border-color: var(--color-accent-dark);
@@ -857,6 +860,11 @@ async function enviarSolicitud() {
   border: 1px solid var(--color-border);
   border-radius: 24px;
   padding: 0;
+}
+/* Cada paso es una columna, como el formulario: así la etiqueta queda encima de su campo */
+.solicitar__paso {
+  display: flex;
+  flex-direction: column;
 }
 .solicitar__paso:focus {
   outline: none;

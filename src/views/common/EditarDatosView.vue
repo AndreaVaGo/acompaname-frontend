@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, nextTick } from "vue";
 import { RouterLink } from "vue-router";
+import TusDatosCuenta from "@/components/TusDatosCuenta.vue";
 import UsuarioRepository from "@/repositories/UsuarioRepository";
 import { useAuthStore } from "@/stores/auth";
 import { mensajeDeError } from "@/utils/mensajeDeError";
@@ -187,6 +188,8 @@ async function handleSubmit() {
           Cambiar contraseña
         </RouterLink>
       </div>
+
+      <TusDatosCuenta class="editar-datos__cuenta" />
     </div>
   </div>
 </template>
@@ -297,6 +300,9 @@ async function handleSubmit() {
   margin: -4px 0 16px;
 }
 
+.editar-datos__cuenta {
+  margin-top: 24px;
+}
 .editar-datos__enlace {
   display: block;
   margin: 12px 32px 0;
