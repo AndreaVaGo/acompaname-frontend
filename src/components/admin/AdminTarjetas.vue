@@ -28,12 +28,12 @@ const valoracion = computed(() => {
 
 <template>
   <section class="admin-tarjetas">
-    <div class="admin-tarjetas__tarjeta tarjeta-cristal admin-tarjetas__tarjeta--verde">
+    <div class="admin-tarjetas__tarjeta admin-tarjetas__tarjeta--verde">
       <div class="admin-tarjetas__nombre">Familias</div>
       <div class="admin-tarjetas__numero">{{ estadisticas.totalFamilias }}</div>
     </div>
 
-    <div class="admin-tarjetas__tarjeta tarjeta-cristal admin-tarjetas__tarjeta--coral">
+    <div class="admin-tarjetas__tarjeta admin-tarjetas__tarjeta--coral">
       <div class="admin-tarjetas__nombre">Personas cuidadoras</div>
       <div class="admin-tarjetas__numero">{{ estadisticas.totalCuidadores }}</div>
       <div class="admin-tarjetas__detalle">
@@ -41,19 +41,19 @@ const valoracion = computed(() => {
       </div>
     </div>
 
-    <div class="admin-tarjetas__tarjeta tarjeta-cristal admin-tarjetas__tarjeta--azul">
+    <div class="admin-tarjetas__tarjeta admin-tarjetas__tarjeta--azul">
       <div class="admin-tarjetas__nombre">Solicitudes</div>
       <div class="admin-tarjetas__numero">{{ totalSolicitudes }}</div>
     </div>
 
-    <div class="admin-tarjetas__tarjeta tarjeta-cristal admin-tarjetas__tarjeta--verde">
+    <div class="admin-tarjetas__tarjeta admin-tarjetas__tarjeta--verde">
       <div class="admin-tarjetas__nombre">Ingresos cobrados</div>
       <div class="admin-tarjetas__numero">
         {{ formatearEuros(estadisticas.ingresosCobrados) }}
       </div>
     </div>
 
-    <div class="admin-tarjetas__tarjeta tarjeta-cristal admin-tarjetas__tarjeta--coral">
+    <div class="admin-tarjetas__tarjeta admin-tarjetas__tarjeta--coral">
       <div class="admin-tarjetas__nombre">Valoración media</div>
       <div class="admin-tarjetas__numero">
         {{ valoracion }}
@@ -74,20 +74,21 @@ const valoracion = computed(() => {
 
 .admin-tarjetas__tarjeta {
   flex: 1 1 200px;
-  /* El cristal, la sombra y la entrada vienen de la clase global tarjeta-cristal */
-  --borde-tarjeta: var(--color-secondary);
-  --tinte-tarjeta: color-mix(in srgb, var(--color-secondary) 14%, transparent);
+  /* Tarjeta blanca lisa con una barra de color a la izquierda */
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-secondary);
+  border-radius: 20px;
+  border-left-color: var(--color-secondary);
   padding: 20px 22px;
 }
 
 .admin-tarjetas__tarjeta--coral {
-  --borde-tarjeta: var(--color-accent);
-  --tinte-tarjeta: color-mix(in srgb, var(--color-accent) 16%, transparent);
+  border-left-color: var(--color-accent);
 }
 
 .admin-tarjetas__tarjeta--azul {
-  --borde-tarjeta: var(--color-info);
-  --tinte-tarjeta: color-mix(in srgb, var(--color-info) 14%, transparent);
+  border-left-color: var(--color-info);
 }
 
 .admin-tarjetas__nombre {
