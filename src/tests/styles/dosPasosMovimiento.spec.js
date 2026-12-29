@@ -48,11 +48,11 @@ describe("Animaciones del inicio de sesión en dos pasos", () => {
     expect(perfil).toMatch(/\.dos-pasos__boton--desactivar\s*\{[^}]*background-color: var\(--color-accent-dark\)/);
   });
 
-  test("la tarjeta de Mi perfil se divide en bloques con título y Cerrar sesión va separado por una línea", () => {
+  test("Mi perfil se divide en tarjetas con título y Cerrar sesión va aparte", () => {
     const miPerfil = readFileSync("src/views/common/MiPerfilView.vue", "utf-8");
-    expect(miPerfil).toContain('<h3 class="mi-perfil__seccion">Tus datos</h3>');
+    expect(miPerfil).toContain('<h2 class="mi-perfil__seccion">Tus datos</h2>');
     expect(perfil).toContain('<h3 class="dos-pasos__seccion">Seguridad</h3>');
-    expect(miPerfil).toMatch(/\.mi-perfil__acciones\s*\{[^}]*border-top: 1px solid/);
+    expect(miPerfil).toContain('class="mi-perfil__acciones"');
   });
 
   test("el bloque de dos pasos es una tarjeta blanca con sombra, distinta de las filas grises", () => {
