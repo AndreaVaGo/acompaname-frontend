@@ -239,7 +239,8 @@ async function guardar() {
           </div>
 
           <div class="editar__cuerpo">
-            <h2 class="editar__seccion">Datos profesionales</h2>
+            <section class="editar__tarjeta">
+<h2 class="editar__seccion">Datos profesionales</h2>
 
             <div class="editar__row">
               <div>
@@ -289,8 +290,9 @@ async function guardar() {
                 </select>
               </div>
             </div>
-
-            <h2 class="editar__seccion">Personas a las que cuidas</h2>
+</section>
+<section class="editar__tarjeta">
+<h2 class="editar__seccion">Personas a las que cuidas</h2>
             <p class="editar__ayuda">
               Marca los grupos de edad a los que puedes cuidar. Las familias
               podrán encontrarte al buscar por grupo.
@@ -304,8 +306,9 @@ async function guardar() {
                 name="grupos-edad"
               />
             </div>
-
-            <h2 class="editar__seccion">
+</section>
+<section class="editar__tarjeta">
+<h2 class="editar__seccion">
               Tareas en las que puedes ayudar
             </h2>
             <div class="editar__servicios">
@@ -328,8 +331,9 @@ async function guardar() {
                 {{ servicio.nombre }}
               </label>
             </div>
-
-            <h2 class="editar__seccion">Formación y titulaciones</h2>
+</section>
+<section class="editar__tarjeta">
+<h2 class="editar__seccion">Formación y titulaciones</h2>
             <p class="editar__ayuda">
               Marca la formación que tienes. Lo que marques aquí es una
               declaración tuya; abajo puedes pedir que se verifique.
@@ -366,8 +370,9 @@ async function guardar() {
             />
 
             <VerificacionPerfil v-if="VERIFICACIONES_ACTIVAS" />
-
-            <h2 class="editar__seccion">
+</section>
+<section class="editar__tarjeta">
+<h2 class="editar__seccion">
               {{ PAGOS_ACTIVOS ? "Experiencia y tarifa" : "Experiencia" }}
             </h2>
             <div class="editar__row">
@@ -437,8 +442,9 @@ async function guardar() {
               Lo que escribas aquí es público: lo verá cualquier persona que visite tu perfil. No
               pongas tu teléfono, tu correo, datos de salud ni datos de otras personas.
             </p>
-
-            <h2 class="editar__seccion">Disponibilidad</h2>
+</section>
+<section class="editar__tarjeta">
+<h2 class="editar__seccion">Disponibilidad</h2>
             <div class="editar__opciones">
               <label
                 class="editar__check"
@@ -460,8 +466,8 @@ async function guardar() {
                 Disponible ahora
               </label>
             </div>
-
-            <p role="alert" v-if="error" class="editar__error">{{ error }}</p>
+</section>
+<p role="alert" v-if="error" class="editar__error">{{ error }}</p>
 
             <button type="submit" class="btn btn--primary">
               Guardar perfil
@@ -508,10 +514,6 @@ async function guardar() {
 
 /* El cristal, la sombra y la entrada vienen de la clase global tarjeta-cristal */
 .editar__box {
-  background-color: var(--color-white);
-  border: 1px solid var(--color-border);
-  border-radius: 24px;
-  overflow: hidden;
   padding: 0;
 }
 
@@ -538,7 +540,7 @@ async function guardar() {
 .editar__form {
   display: flex;
   flex-direction: column;
-
+  gap: 20px;
   & label {
     font-weight: bold;
     margin-bottom: 6px;
@@ -620,12 +622,23 @@ async function guardar() {
 }
 
 /* Franja de color con la foto, hasta los bordes de la tarjeta */
+.editar__foto,
+.editar__tarjeta {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: 24px 28px;
+}
+
 .editar__foto {
   display: flex;
   gap: 20px;
   align-items: center;
-  padding: 28px 32px;
-  background-color: var(--color-secondary-bg);
+}
+
+.editar__tarjeta {
+  display: flex;
+  flex-direction: column;
 }
 
 .editar__foto-campo {
@@ -659,7 +672,7 @@ async function guardar() {
 .editar__cuerpo {
   display: flex;
   flex-direction: column;
-  padding: 28px 32px 32px;
+  gap: 20px;
 }
 
 /* Cada bloque del formulario lleva su título en coral, con un icono y una línea debajo */
@@ -734,15 +747,15 @@ async function guardar() {
 @media (max-width: 768px) {
   .editar__foto {
     flex-direction: column;
+  }
+
+  .editar__foto,
+  .editar__tarjeta {
     padding: 20px;
   }
 
   .editar__foto-campo {
     width: 100%;
-  }
-
-  .editar__cuerpo {
-    padding: 20px;
   }
 
   .editar__row {
