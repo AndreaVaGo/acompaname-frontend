@@ -42,12 +42,13 @@ describe("LandingView cabecera", () => {
     expect(etiquetas[2].text()).toBe("✓ Perfil verificado");
   });
 
-  test("ya no están las burbujas, la animación de pasos ni la tarjeta de solo mirar", () => {
+  test("la cabecera ya no tiene las burbujas, la animación de pasos ni la tarjeta de solo mirar", () => {
     const wrapper = montarPortada();
 
     expect(wrapper.find(".landing__burbujas").exists()).toBe(false);
     expect(wrapper.find(".landing__link").exists()).toBe(false);
-    expect(wrapper.find('[role="img"]').exists()).toBe(false);
+    // La animación vive en su propia sección "Míralo en acción", no en la cabecera
+    expect(wrapper.find('.landing__hero [role="img"]').exists()).toBe(false);
   });
 
   test("en móviles pequeños la escena se esconde", () => {

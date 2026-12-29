@@ -21,7 +21,7 @@ const textoBoton = computed(() =>
 // Siluetas de la escena A: personas adultas y mayores (sin caras). La beta no atiende a menores
 const figuras = [
   { alto: 36, ancho: 17, izquierda: 14, color: "var(--color-accent)" },
-  { alto: 31, ancho: 16, izquierda: 42, color: "var(--color-secondary)" },
+  { alto: 31, ancho: 16, izquierda: 42, color: "var(--color-info)" },
   { alto: 33, ancho: 16, izquierda: 68, color: "var(--color-accent-dark)" },
 ];
 
@@ -291,7 +291,7 @@ onBeforeUnmount(() => {
   container-type: inline-size;
   background-color: var(--color-white);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-border);
   overflow: hidden;
   font-family: var(--font-base);
   color: var(--color-text);
@@ -337,9 +337,10 @@ onBeforeUnmount(() => {
   left: 7cqw;
   top: 10cqw;
   margin: 0;
+  font-family: var(--font-display);
   font-size: 6.2cqw;
   line-height: 1.15;
-  font-weight: bold;
+  font-weight: 500;
 
   & em {
     font-style: normal;
@@ -531,8 +532,8 @@ onBeforeUnmount(() => {
   margin-top: 0.43em;
   padding: 0.27em 0.84em;
   border-radius: var(--radius-pill);
-  background-color: var(--color-secondary-bg);
-  color: var(--color-secondary);
+  background-color: var(--color-info-bg);
+  color: var(--color-accent-dark);
   font-size: 0.7em;
   font-weight: bold;
 }
@@ -611,8 +612,8 @@ onBeforeUnmount(() => {
   top: 0.11em;
   padding: 0.3em 0.9em;
   border-radius: var(--radius-pill);
-  background-color: var(--color-secondary-bg);
-  color: var(--color-secondary);
+  background-color: var(--color-info-bg);
+  color: var(--color-accent-dark);
   font-size: 0.74em;
   font-weight: bold;
   white-space: nowrap;
@@ -659,7 +660,7 @@ onBeforeUnmount(() => {
   height: 5.93em;
   margin-top: 1.48em;
   border-radius: 50%;
-  background-color: var(--color-secondary);
+  background-color: var(--color-accent-dark);
 
   & svg {
     width: 3.11em;
@@ -733,8 +734,9 @@ onBeforeUnmount(() => {
 
 .animacion__nombre {
   margin-top: 3cqw;
+  font-family: var(--font-display);
   font-size: 11cqw;
-  font-weight: bold;
+  font-weight: 500;
   line-height: 1;
 }
 
@@ -743,7 +745,7 @@ onBeforeUnmount(() => {
   margin-top: 2cqw;
   font-size: 3.5cqw;
   font-weight: bold;
-  color: var(--color-secondary);
+  color: var(--color-accent-dark);
 }
 
 /* Botón redondo de pausa y play (quien lo necesite puede parar el movimiento) */
