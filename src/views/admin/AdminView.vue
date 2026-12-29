@@ -75,7 +75,7 @@ const filasEstado = computed(() => {
     {
       texto: "Aceptadas",
       cantidad: estadisticas.value.solicitudesAceptadas,
-      color: "var(--color-secondary)",
+      color: "var(--color-accent-dark)",
     },
     {
       texto: "Completadas",
@@ -104,7 +104,7 @@ const filasTipo = computed(() => {
     {
       texto: "Domicilio",
       cantidad: estadisticas.value.solicitudesDomicilio,
-      color: "var(--color-secondary)",
+      color: "var(--color-accent)",
     },
   ];
 });
@@ -117,6 +117,10 @@ const notaTipo = computed(() => {
   const horas = estadisticas.value.horasMediasHastaAceptar;
   if (horas === null) {
     return "Todavía no se ha aceptado ninguna solicitud.";
+  }
+  // Con menos de una hora, un «0 h» parece un fallo: mejor decirlo con palabras
+  if (horas < 1) {
+    return "Tiempo medio hasta aceptar una solicitud: menos de 1 h.";
   }
   return (
     "Tiempo medio hasta aceptar una solicitud: " +

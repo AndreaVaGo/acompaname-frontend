@@ -16,7 +16,7 @@ describe('AdminMenu', () => {
   test('muestra un botón por cada sección', () => {
     const wrapper = montarMenu()
 
-    const textos = wrapper.findAll('button').map((boton) => boton.text())
+    const textos = wrapper.findAll('.admin-menu__boton').map((boton) => boton.text())
 
     expect(textos).toEqual(['Resumen', 'Solicitudes', 'Usuarios'])
   })
@@ -24,7 +24,7 @@ describe('AdminMenu', () => {
   test('marca como actual solo la sección activa', () => {
     const wrapper = montarMenu('usuarios')
 
-    const botones = wrapper.findAll('button')
+    const botones = wrapper.findAll('.admin-menu__boton')
 
     expect(botones[0].attributes('aria-current')).toBeUndefined()
     expect(botones[1].attributes('aria-current')).toBeUndefined()
@@ -35,7 +35,7 @@ describe('AdminMenu', () => {
   test('al pulsar una sección avisa con su id', async () => {
     const wrapper = montarMenu()
 
-    await wrapper.findAll('button')[1].trigger('click')
+    await wrapper.findAll('.admin-menu__boton')[1].trigger('click')
 
     expect(wrapper.emitted('cambiar')).toEqual([['solicitudes']])
   })
@@ -44,5 +44,42 @@ describe('AdminMenu', () => {
     const wrapper = montarMenu()
 
     expect(wrapper.find('nav').attributes('aria-label')).toBe('Secciones del panel')
+  })
+
+  test('en móvil el botón de arriba enseña la sección actual y abre y cierra la lista', async () => {
+    const wrapper = montarMenu('usuarios')
+    const actual = wrapper.find('.admin-menu__actual')
+
+    expect(actual.text()).toBe('Usuarios')
+    expect(actual.attributes('aria-expanded')).toBe('false')
+    expect(wrapper.find('.admin-menu__lista--abierta').exists()).toBe(false)
+
+    await actual.trigger('click')
+
+    expect(actual.attributes('aria-expanded')).toBe('true')
+    expect(wrapper.find('.admin-menu__lista--abierta').exists()).toBe(true)
+
+    await actual.trigger('click')
+
+    expect(wrapper.find('.admin-menu__lista--abierta').exists()).toBe(false)
+  })
+
+  test('al elegir una sección avisa y la lista se cierra', async () => {
+    const wrapper = montarMenu()
+
+    await wrapper.find('.admin-menu__actual').trigger('click')
+    await wrapper.findAll('.admin-menu__boton')[2].trigger('click')
+
+    expect(wrapper.emitted('cambiar')).toEqual([['usuarios']])
+    expect(wrapper.find('.admin-menu__lista--abierta').exists()).toBe(false)
+  })
+
+  test('con Escape se cierra la lista', async () => {
+    const wrapper = montarMenu()
+
+    await wrapper.find('.admin-menu__actual').trigger('click')
+    await wrapper.find('nav').trigger('keydown', { key: 'Escape' })
+
+    expect(wrapper.find('.admin-menu__lista--abierta').exists()).toBe(false)
   })
 })

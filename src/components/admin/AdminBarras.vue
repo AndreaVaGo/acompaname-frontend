@@ -78,12 +78,13 @@ function porcentaje(fila) {
 
 /* Puntito del color de la fila delante del texto */
 .admin-barras__texto {
-  flex: 0 0 110px;
+  flex: 0 0 130px;
   display: flex;
   align-items: center;
   gap: 8px;
   font-size: 0.9rem;
   font-weight: bold;
+  white-space: nowrap;
 }
 
 .admin-barras__texto::before {

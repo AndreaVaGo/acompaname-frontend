@@ -148,13 +148,12 @@ const hayUsuariosNuevos = computed(() => props.avisos.usuariosNuevosUltimaSemana
   gap: 16px;
   background-color: var(--color-accent-bg);
   border-radius: var(--radius-card);
-  border-left: 6px solid var(--color-accent-dark);
+  border: 1px solid var(--color-border);
   padding: 20px 24px;
 }
 
 .admin-avisos--vacio {
-  background-color: var(--color-secondary-bg);
-  border-left-color: var(--color-secondary);
+  background-color: var(--color-info-bg);
 }
 
 .admin-avisos__titulo {
@@ -173,7 +172,7 @@ const hayUsuariosNuevos = computed(() => props.avisos.usuariosNuevosUltimaSemana
 .admin-avisos__vacio {
   margin: 0;
   font-weight: bold;
-  color: var(--color-secondary);
+  color: var(--color-accent-dark);
 }
 
 .admin-avisos__botones {
