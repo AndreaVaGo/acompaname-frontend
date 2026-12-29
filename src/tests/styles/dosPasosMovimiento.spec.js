@@ -63,6 +63,11 @@ describe("Animaciones del inicio de sesión en dos pasos", () => {
     expect(bloque).toContain("background-color: var(--color-white)");
     expect(bloque).toContain("border: 1px solid var(--color-border)");
     expect(bloque).not.toContain("box-shadow");
+    expect(bloque).not.toContain("border-left");
+  });
+
+  test("en móvil el texto tiene un ancho mínimo y no se queda en una columna estrecha", () => {
+    expect(perfil).toMatch(/max-width: 768px\)[\s\S]*\.dos-pasos__textos\s*\{\s*flex:\s*1 1 12rem/);
   });
 
   test("el escudo es un dibujo, no un emoji", () => {
