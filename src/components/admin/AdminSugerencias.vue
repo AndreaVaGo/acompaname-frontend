@@ -252,19 +252,10 @@ function colorRol(rol) {
   gap: 14px;
   padding: 18px;
   border-radius: var(--radius-card);
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--color-border);
   border-top: 5px solid var(--acento);
-  /* Cristal claro: deja ver el fondo animado de detrás */
-  background-color: rgba(255, 255, 255, 0.7);
-  box-shadow: var(--shadow-card);
-  transition: box-shadow 0.2s, transform 0.2s;
+  background-color: var(--color-white);
 }
-
-.admin-sugerencias__tarjeta:hover {
-  box-shadow: var(--shadow-card-hover);
-  transform: translateY(-2px);
-}
-
 .admin-sugerencias__tarjeta--verde {
   --acento: var(--color-secondary);
   --acento-fondo: var(--color-secondary-bg);
