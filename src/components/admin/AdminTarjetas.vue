@@ -75,32 +75,26 @@ const valoracion = computed(() => {
 
 .admin-tarjetas__tarjeta {
   flex: 1 1 200px;
-  /* Tarjeta blanca lisa con una barra de color a la izquierda */
+  /* Tarjeta blanca lisa con borde fino: el protagonista es el número */
   background-color: var(--color-white);
   border: 1px solid var(--color-border);
-  border-left: 4px solid var(--color-secondary);
   border-radius: 20px;
-  border-left-color: var(--color-secondary);
   padding: 20px 22px;
-}
-
-.admin-tarjetas__tarjeta--coral {
-  border-left-color: var(--color-accent);
-}
-
-.admin-tarjetas__tarjeta--azul {
-  border-left-color: var(--color-info);
 }
 
 .admin-tarjetas__nombre {
   font-size: 0.9rem;
+  font-weight: bold;
   color: var(--color-text-muted);
 }
 
 .admin-tarjetas__numero {
-  font-size: 2.2rem;
-  font-weight: bold;
-  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--color-accent-dark);
+  margin-top: 6px;
 }
 
 .admin-tarjetas__sobre {
