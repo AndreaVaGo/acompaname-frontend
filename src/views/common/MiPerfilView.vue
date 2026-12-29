@@ -32,6 +32,25 @@ onMounted(async () => {
   }
 });
 
+// Derecho de supresión (RGPD): primero se pide confirmar y después el servidor anonimiza la cuenta
+const confirmandoBorrado = ref(false);
+const borrando = ref(false);
+const errorBorrado = ref("");
+
+async function eliminarCuenta() {
+  borrando.value = true;
+  errorBorrado.value = "";
+  try {
+    await usuarioRepository.eliminar(authStore.id);
+    authStore.logout();
+    router.push("/");
+  } catch (err) {
+    errorBorrado.value = mensajeDeError(err, "No se pudo eliminar la cuenta.");
+  } finally {
+    borrando.value = false;
+  }
+}
+
 function cerrarSesion() {
   authStore.logout();
   router.push("/");
@@ -39,36 +58,81 @@ function cerrarSesion() {
 </script>
 
 <template>
-  <div class="mi-perfil pantalla" v-if="usuario">
+  <div class="mi-perfil" v-if="usuario">
     <h1>Mi perfil</h1>
     <p class="mi-perfil__subtitle">Tus datos de contacto.</p>
 
-    <div class="mi-perfil__box tarjeta-cristal">
-      <div class="mi-perfil__cabecera">
-        <span class="mi-perfil__avatar">{{ inicial }}</span>
-        <h2>{{ usuario.nombre }}</h2>
-        <span class="mi-perfil__tipo">{{ usuario.roles.join(", ") }}</span>
-      </div>
+    <section class="mi-perfil__box mi-perfil__cabecera">
+      <span class="mi-perfil__avatar" aria-hidden="true">{{ inicial }}</span>
+      <h2>{{ usuario.nombre }}</h2>
+      <span class="mi-perfil__tipo">{{ usuario.roles.join(", ") }}</span>
+    </section>
 
-      <div class="mi-perfil__datos">
-        <h3 class="mi-perfil__seccion">Tus datos</h3>
-        <div class="mi-perfil__fila">
-          <span>✉️ Email</span>
-          <strong>{{ usuario.email }}</strong>
-        </div>
-        <div class="mi-perfil__fila">
-          <span>📞 Teléfono</span>
-          <strong>{{ usuario.telefono }}</strong>
-        </div>
+    <section class="mi-perfil__box mi-perfil__datos">
+      <h2 class="mi-perfil__seccion">Tus datos</h2>
+      <div class="mi-perfil__fila">
+        <span>Correo electrónico</span>
+        <strong>{{ usuario.email }}</strong>
       </div>
+      <div class="mi-perfil__fila">
+        <span>Teléfono</span>
+        <strong>{{ usuario.telefono }}</strong>
+      </div>
+    </section>
 
+    <div class="mi-perfil__box">
       <DosPasosPerfil />
+    </div>
 
-      <div class="mi-perfil__acciones">
-        <button class="btn btn--secondary" @click="cerrarSesion">
-          Cerrar sesión
-        </button>
+    <section class="mi-perfil__box mi-perfil__cuenta" data-testid="zona-cuenta">
+      <h2 class="mi-perfil__seccion">Tu cuenta y tus datos</h2>
+      <p>
+        Puedes descargar todo lo que guardamos de ti desde «Cambiar contraseña».
+        Si quieres dejar Xuntinos, puedes eliminar tu cuenta: tus datos personales
+        se anonimizan y no se pueden recuperar. Más información en la
+        <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a>.
+      </p>
+
+      <button
+        v-if="!confirmandoBorrado"
+        id="mi-perfil-eliminar"
+        type="button"
+        class="btn mi-perfil__eliminar"
+        @click="confirmandoBorrado = true"
+      >
+        Eliminar mi cuenta
+      </button>
+
+      <div v-else class="mi-perfil__confirmar" role="alert">
+        <p><strong>¿Seguro que quieres eliminar tu cuenta?</strong> Esta acción no se puede deshacer.</p>
+        <div class="mi-perfil__confirmar-botones">
+          <button
+            id="mi-perfil-confirmar-eliminar"
+            type="button"
+            class="btn mi-perfil__eliminar"
+            :disabled="borrando"
+            @click="eliminarCuenta"
+          >
+            Sí, eliminar mi cuenta
+          </button>
+          <button
+            id="mi-perfil-cancelar-eliminar"
+            type="button"
+            class="btn btn--secondary"
+            :disabled="borrando"
+            @click="confirmandoBorrado = false"
+          >
+            Cancelar
+          </button>
+        </div>
       </div>
+      <p v-if="errorBorrado" class="mi-perfil__error" role="alert">{{ errorBorrado }}</p>
+    </section>
+
+    <div class="mi-perfil__acciones">
+      <button class="btn btn--secondary" @click="cerrarSesion">
+        Cerrar sesión
+      </button>
     </div>
   </div>
   <p v-else-if="error">{{ error }}</p>
@@ -85,72 +149,66 @@ function cerrarSesion() {
   width: 100%;
   max-width: 680px;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 
   & h1 {
-    font-size: 1.8rem;
-    margin-bottom: 6px;
+    font-family: var(--font-display);
+    color: var(--color-accent-dark);
+    font-size: 2.6rem;
+    line-height: 1.1;
+    margin: 0;
   }
 }
 
 .mi-perfil__subtitle {
   color: var(--color-text-muted);
-  margin-bottom: 24px;
+  margin: -12px 0 0;
 }
 
-/* El cristal, la sombra y la entrada vienen de la clase global tarjeta-cristal */
+/* Tarjetas blancas lisas, como en el prototipo */
 .mi-perfil__box {
-  --borde-tarjeta: var(--color-accent);
-  overflow: hidden;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: 24px 28px;
 }
 
-/* Franja de color con la inicial, el nombre y el tipo de cuenta */
 .mi-perfil__cabecera {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  padding: 36px 24px;
-  /* Franja con las manchas coral y verde de la marca */
-  background:
-    radial-gradient(circle at 15% 20%, rgba(227, 169, 47, 0.35), transparent 55%),
-    radial-gradient(circle at 85% 80%, rgba(46, 125, 91, 0.28), transparent 55%),
-    var(--color-accent-bg);
+  text-align: center;
 
   & h2 {
     margin: 0;
+    font-family: var(--font-display);
+    color: var(--color-accent-dark);
     font-size: 1.6rem;
+    overflow-wrap: anywhere;
   }
 }
 
-/* Círculo con la inicial: degradado, aro blanco y una entrada con "rebote" */
 .mi-perfil__avatar {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 96px;
-  height: 96px;
+  width: 88px;
+  height: 88px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark));
+  background-color: var(--color-accent-dark);
   color: var(--color-white);
-  font-size: 2.6rem;
+  font-family: var(--font-display);
+  font-size: 2.4rem;
   font-weight: bold;
-  box-shadow:
-    0 0 0 6px rgba(255, 255, 255, 0.7),
-    var(--shadow-card);
-  animation: avatar-entra 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s backwards;
-}
-
-@keyframes avatar-entra {
-  from {
-    opacity: 0;
-    scale: 0.4;
-  }
 }
 
 .mi-perfil__tipo {
   background-color: var(--color-white);
-  color: var(--color-secondary);
-  border: 1px solid var(--color-secondary);
+  color: var(--color-accent-dark);
+  border: 1px solid var(--color-accent-dark);
   padding: 4px 16px;
   border-radius: var(--radius-pill);
   font-size: 0.8rem;
@@ -159,37 +217,28 @@ function cerrarSesion() {
   text-transform: uppercase;
 }
 
-.mi-perfil__datos {
+.mi-perfil__datos,
+.mi-perfil__cuenta {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 22px 28px 8px;
+  gap: 12px;
 }
 
-/* Título pequeño de cada bloque (Tus datos, Seguridad) para que se distingan las partes de la tarjeta */
 .mi-perfil__seccion {
-  margin: 0 0 2px;
-  font-family: var(--font-base);
-  font-size: 0.78rem;
-  font-weight: bold;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
+  margin: 0;
+  font-family: var(--font-display);
+  color: var(--color-accent-dark);
+  font-size: 1.3rem;
 }
 
-/* Cada dato va en su propia pastilla, que se resalta al pasar el ratón */
 .mi-perfil__fila {
   display: flex;
   justify-content: space-between;
   gap: 16px;
   padding: 14px 18px;
   background-color: var(--color-neutral-bg);
-  border-left: 4px solid var(--color-accent);
   border-radius: var(--radius-input);
   font-size: 1rem;
-  transition:
-    background-color var(--dur-fast) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out);
 
   & span {
     color: var(--color-text-muted);
@@ -201,61 +250,66 @@ function cerrarSesion() {
   }
 }
 
-.mi-perfil__fila:nth-child(even) {
-  border-left-color: var(--color-secondary);
+.mi-perfil__cuenta p {
+  margin: 0;
+  line-height: 1.5;
+  color: var(--color-text-muted);
 }
 
-@media (hover: hover) {
-  .mi-perfil__fila:hover {
-    background-color: var(--color-accent-bg);
-    transform: translateX(4px);
-  }
+.mi-perfil__cuenta a {
+  color: var(--color-accent-dark);
+  text-decoration: underline;
 }
 
-/* Cerrar sesión va aparte, separado del resto por una línea */
-.mi-perfil__acciones {
-  margin: 20px 28px 0;
-  padding: 20px 0 28px;
-  border-top: 1px solid var(--color-border);
-
-  & .btn {
-    width: 100%;
-  }
-}
-
-/* Cerrar sesión: botón relleno de coral oscuro, que se oscurece un poco al pasar el ratón
-   (el icono va puesto con CSS) */
-.mi-perfil__acciones .btn--secondary {
-  background-color: var(--color-accent-dark);
-  border: 2px solid var(--color-accent-dark);
-  color: var(--color-white);
+.mi-perfil__eliminar {
+  align-self: flex-start;
+  background-color: var(--color-white);
+  color: var(--color-error);
+  border: 2px solid var(--color-error);
   font-weight: bold;
-  transition:
-    background-color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out);
 }
 
-.mi-perfil__acciones .btn--secondary::before {
-  content: "🚪 ";
+.mi-perfil__confirmar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  background-color: var(--color-error-bg);
+  border: 1px solid var(--color-error-border);
+  border-radius: var(--radius-input);
+
+  & p {
+    color: var(--color-text);
+  }
 }
 
-.mi-perfil__acciones .btn--secondary:hover {
-  background-color: var(--color-accent-hover);
-  border-color: var(--color-accent-hover);
+.mi-perfil__confirmar-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mi-perfil__error {
+  color: var(--color-error);
+  font-weight: bold;
+}
+
+/* Cerrar sesión va aparte, a todo el ancho */
+.mi-perfil__acciones .btn {
+  width: 100%;
 }
 
 @media (max-width: 768px) {
   .mi-perfil {
-    padding: 24px 20px;
+    padding: 24px 16px;
   }
 
-  .mi-perfil__datos {
-    padding: 8px 20px;
+  .mi-perfil h1 {
+    font-size: 2.1rem;
   }
 
-  .mi-perfil__acciones {
-    margin: 16px 20px 0;
-    padding: 16px 0 24px;
+  .mi-perfil__box {
+    padding: 20px;
   }
 
   .mi-perfil__fila {

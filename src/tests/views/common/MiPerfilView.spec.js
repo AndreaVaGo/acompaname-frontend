@@ -82,4 +82,57 @@ describe("MiPerfilView", () => {
       "No se pudieron cargar tus datos. No se ha encontrado lo que buscas."
     );
   });
+
+  test("no usa emojis en los datos de contacto", async () => {
+    const wrapper = await montarVista();
+
+    expect(wrapper.text()).toContain("Correo electrónico");
+    expect(wrapper.text()).not.toContain("✉️");
+    expect(wrapper.text()).not.toContain("📞");
+  });
+
+  test("avisa de que se puede eliminar la cuenta y enlaza a la política de privacidad", async () => {
+    const wrapper = await montarVista();
+
+    const zona = wrapper.find('[data-testid="zona-cuenta"]');
+    expect(zona.text()).toContain("Eliminar mi cuenta");
+    expect(zona.find('a[href="/privacidad"]').exists()).toBe(true);
+  });
+
+  test("antes de eliminar la cuenta pide confirmar y se puede cancelar", async () => {
+    const eliminar = vi.spyOn(UsuarioRepository.prototype, "eliminar").mockResolvedValue();
+    const wrapper = await montarVista();
+
+    await wrapper.find("#mi-perfil-eliminar").trigger("click");
+    expect(wrapper.text()).toContain("Esta acción no se puede deshacer");
+    expect(eliminar).not.toHaveBeenCalled();
+
+    await wrapper.find("#mi-perfil-cancelar-eliminar").trigger("click");
+    expect(wrapper.find("#mi-perfil-eliminar").exists()).toBe(true);
+    expect(eliminar).not.toHaveBeenCalled();
+  });
+
+  test("al confirmar elimina la cuenta y cierra la sesión", async () => {
+    const eliminar = vi.spyOn(UsuarioRepository.prototype, "eliminar").mockResolvedValue();
+    const wrapper = await montarVista();
+
+    await wrapper.find("#mi-perfil-eliminar").trigger("click");
+    await wrapper.find("#mi-perfil-confirmar-eliminar").trigger("click");
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(eliminar).toHaveBeenCalledWith(1);
+  });
+
+  test("si el servidor no deja eliminar la cuenta enseña el motivo", async () => {
+    const errorProhibido = new Error("fallo");
+    errorProhibido.status = 403;
+    vi.spyOn(UsuarioRepository.prototype, "eliminar").mockRejectedValue(errorProhibido);
+    const wrapper = await montarVista();
+
+    await wrapper.find("#mi-perfil-eliminar").trigger("click");
+    await wrapper.find("#mi-perfil-confirmar-eliminar").trigger("click");
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(wrapper.text()).toContain("No se pudo eliminar la cuenta.");
+  });
 });

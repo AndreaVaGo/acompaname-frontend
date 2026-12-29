@@ -12,9 +12,11 @@ describe("pantallas · diseño", () => {
     expect(base).toContain("@keyframes entra-sube");
   });
 
-  test("Mi perfil usa el fondo y las tarjetas de cristal globales", () => {
-    expect(miPerfil).toContain('class="mi-perfil pantalla"');
-    expect(miPerfil).toContain('class="mi-perfil__box tarjeta-cristal"');
+  test("Mi perfil usa tarjetas blancas lisas, sin el fondo ni el cristal globales", () => {
+    expect(miPerfil).toContain('class="mi-perfil"');
+    expect(miPerfil).toContain('class="mi-perfil__box mi-perfil__cabecera"');
+    expect(miPerfil).not.toContain("tarjeta-cristal");
+    expect(miPerfil).not.toContain("pantalla");
     expect(perfilCuidador).not.toContain("animation: entra-sube");
   });
 
@@ -33,10 +35,11 @@ describe("pantallas · diseño", () => {
     expect(historial).toContain('content: "🎉 "');
   });
 
-  test("Mi perfil tiene avatar con degradado y botón de cerrar sesión con color", () => {
-    expect(miPerfil).toContain("@keyframes avatar-entra");
-    expect(miPerfil).toContain("linear-gradient(135deg, var(--color-accent)");
-    expect(miPerfil).toContain(".mi-perfil__acciones .btn--secondary:hover");
+  test("Mi perfil tiene el avatar azul liso y el título en Fraunces", () => {
+    expect(miPerfil).not.toContain("@keyframes avatar-entra");
+    expect(miPerfil).not.toContain("linear-gradient");
+    expect(miPerfil).toMatch(/\.mi-perfil__avatar\s*\{[^}]*background-color: var\(--color-accent-dark\)/);
+    expect(miPerfil).toContain("font-family: var(--font-display)");
   });
 
   test("el historial usa el fondo y las tarjetas de cristal globales", () => {

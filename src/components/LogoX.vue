@@ -1,17 +1,14 @@
 <script setup>
 // El logo de la web: dos personas que se abrazan formando un corazón, y con las piernas cruzadas en una X
 // (de ahí «Xuntinos»). Una figura es azul y la otra ocre, los colores de la paleta.
-// Con "completo" se dibujan también las piernas; sin él, solo las figuras y el corazón,
-// que es la versión que se lee bien en tamaños pequeños (barra de navegación, pie, iconos).
+// Las piernas se dibujan siempre, también en tamaños pequeños (barra de navegación, pie, iconos):
+// sin ellas no se ve la X.
 // Es decorativo: el nombre siempre va escrito al lado.
-defineProps({
-  completo: { type: Boolean, default: false },
-});
 </script>
 
 <template>
   <svg
-    :viewBox="completo ? '130 110 630 700' : '150 110 590 520'"
+    viewBox="130 110 630 700"
     aria-hidden="true"
     focusable="false"
   >
@@ -26,9 +23,7 @@ defineProps({
       paint-order="stroke"
       stroke-linejoin="round"
     />
-    <template v-if="completo">
-      <path d="M 262 562 C 262 600 220 680 150 768 C 190 792 300 800 330 790 C 380 740 410 690 428 635 C 380 625 300 600 262 562 Z" fill="var(--color-accent-dark)" />
-      <path d="M 626 562 C 626 600 668 680 738 768 C 698 792 588 800 558 790 C 508 740 478 690 460 635 C 508 625 588 600 626 562 Z" fill="var(--color-accent)" />
-    </template>
+    <path d="M 262 562 C 262 600 220 680 150 768 C 190 792 300 800 330 790 C 380 740 410 690 428 635 C 380 625 300 600 262 562 Z" fill="var(--color-accent-dark)" />
+    <path d="M 626 562 C 626 600 668 680 738 768 C 698 792 588 800 558 790 C 508 740 478 690 460 635 C 508 625 588 600 626 562 Z" fill="var(--color-accent)" />
   </svg>
 </template>

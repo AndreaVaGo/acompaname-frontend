@@ -28,6 +28,15 @@ export default class UsuarioRepository extends Repository {
     if (!response.ok) await lanzarError(response, "Error al cerrar las sesiones");
   }
 
+  // Derecho de supresión: el servidor anonimiza la cuenta (204, sin cuerpo)
+  async eliminar(id) {
+    const response = await fetch(`${this.uri}/usuarios/${id}`, {
+      method: "DELETE",
+      headers: this.getHeaders(),
+    });
+    if (!response.ok) await lanzarError(response, "Error al eliminar la cuenta");
+  }
+
   // ACOM-267: todos los datos de la cuenta, para que la persona pueda guardarlos
   async descargarMisDatos(id) {
     const response = await fetch(`${this.uri}/usuarios/${id}/mis-datos`, {
