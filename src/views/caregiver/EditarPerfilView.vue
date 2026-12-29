@@ -647,15 +647,13 @@ async function guardar() {
   flex-direction: column;
 }
 
-/* El texto de ayuda va sencillo, en gris suave y con una bombilla delante */
+/* El texto de ayuda va sencillo, en gris suave y con una línea de color a la izquierda */
 .editar__ayuda {
   color: var(--color-text-muted);
   font-size: 0.85rem;
   margin: 8px 0;
-
-  &::before {
-    content: "💡 ";
-  }
+  padding-left: 10px;
+  border-left: 3px solid var(--color-accent);
 }
 
 .editar__quitar {

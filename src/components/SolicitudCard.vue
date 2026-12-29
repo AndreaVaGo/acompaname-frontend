@@ -256,7 +256,7 @@ const avisoDireccion = computed(
           <li v-else-if="avisoDireccion" class="solicitudes__aviso">
             La dirección se mostrará cuando aceptes la solicitud
           </li>
-          <li v-if="solicitud.notas">📝 {{ solicitud.notas }}</li>
+          <li v-if="solicitud.notas">Notas: {{ solicitud.notas }}</li>
         </ul>
 
         <button

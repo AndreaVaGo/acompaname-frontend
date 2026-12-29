@@ -123,7 +123,7 @@ async function enviarValoracion() {
               :class="{ 'valorar__estrella--active': n <= puntuacion }"
               @click="seleccionarEstrella(n)"
             >
-              ⭐
+              ★
             </span>
           </div>
           <p class="valorar__texto">
@@ -229,17 +229,14 @@ async function enviarValoracion() {
 
 .valorar__estrella {
   cursor: pointer;
-  filter: grayscale(100%);
-  opacity: 0.4;
+  color: var(--color-border);
   transition:
     transform var(--dur-fast) var(--ease-out),
-    opacity var(--dur-fast) var(--ease-out),
-    filter var(--dur-fast) var(--ease-out);
+    color var(--dur-fast) var(--ease-out);
 }
 
 .valorar__estrella--active {
-  filter: grayscale(0%);
-  opacity: 1;
+  color: var(--color-accent-dark);
 }
 
 .valorar__texto {
@@ -260,7 +257,7 @@ async function enviarValoracion() {
 
 @media (hover: hover) {
   .valorar__estrella:hover {
-    opacity: 1;
+    color: var(--color-accent-dark);
     transform: scale(1.25) rotate(-8deg);
   }
 }
