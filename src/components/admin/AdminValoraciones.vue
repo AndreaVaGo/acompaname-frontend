@@ -31,7 +31,7 @@ function confirmar(id) {
     <h2 class="titulo-seccion">Últimas valoraciones</h2>
 
     <p v-if="valoraciones.length === 0" class="admin-valoraciones__vacio">
-      Todavía no hay valoraciones.
+      Todavía no hay valoraciones. Cuando las familias valoren un servicio, aparecerán aquí.
     </p>
 
     <div v-else class="admin-valoraciones__lista">
