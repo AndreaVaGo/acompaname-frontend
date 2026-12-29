@@ -82,6 +82,18 @@ const valoracion = computed(() => {
   padding: 20px 22px;
 }
 
+/* Fondos suaves que se alternan: azul claro y ocre claro, como en el prototipo */
+.admin-tarjetas__tarjeta--verde,
+.admin-tarjetas__tarjeta--azul {
+  background-color: var(--color-info-bg);
+  border-color: color-mix(in srgb, var(--color-accent-dark) 18%, var(--color-white));
+}
+
+.admin-tarjetas__tarjeta--coral {
+  background-color: var(--color-accent-bg);
+  border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-white));
+}
+
 .admin-tarjetas__nombre {
   font-size: 0.9rem;
   font-weight: bold;
