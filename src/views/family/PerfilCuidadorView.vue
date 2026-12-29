@@ -118,7 +118,7 @@ function cerrarValoraciones() {
 }
 
 function estrellas(puntuacion) {
-  return "⭐".repeat(puntuacion);
+  return "★".repeat(puntuacion);
 }
 </script>
 
@@ -247,7 +247,7 @@ function estrellas(puntuacion) {
           </p>
           <!-- La tarifa ya incluye el desplazamiento: no se cobra aparte -->
           <p class="perfil__recargo" data-testid="desplazamiento-incluido">
-            🚗 La tarifa incluye el desplazamiento
+            La tarifa incluye el desplazamiento
           </p>
         </template>
         <RouterLink
@@ -654,6 +654,7 @@ function estrellas(puntuacion) {
 
 .perfil__resena-estrellas {
   margin: 0;
+  color: var(--color-accent-dark);
 }
 
 @media (max-width: 768px) {
