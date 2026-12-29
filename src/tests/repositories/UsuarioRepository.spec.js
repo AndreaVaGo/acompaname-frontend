@@ -102,6 +102,30 @@ describe("UsuarioRepository", () => {
     expect(mensaje).toBe("Error al cerrar las sesiones");
   });
 
+  test("eliminar llama a DELETE /usuarios/{id}", async () => {
+    const fetchFalso = prepararFetch({});
+    const repository = new UsuarioRepository();
+
+    await repository.eliminar(5);
+
+    expect(fetchFalso.mock.calls[0][0]).toBe("http://localhost:8080/api/v1/usuarios/5");
+    expect(fetchFalso.mock.calls[0][1].method).toBe("DELETE");
+  });
+
+  test("eliminar lanza un error si el backend responde con fallo", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue({ ok: false });
+    const repository = new UsuarioRepository();
+
+    let mensaje = "";
+    try {
+      await repository.eliminar(5);
+    } catch (error) {
+      mensaje = error.message;
+    }
+
+    expect(mensaje).toBe("Error al eliminar la cuenta");
+  });
+
   test("descargarMisDatos pide GET /usuarios/{id}/mis-datos y devuelve el json (ACOM-267)", async () => {
     const fetchFalso = prepararFetch({ cuenta: { nombre: "Ana" } });
     const repository = new UsuarioRepository();
