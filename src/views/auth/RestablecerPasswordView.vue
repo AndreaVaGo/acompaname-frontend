@@ -56,21 +56,14 @@ async function handleSubmit() {
 </script>
 
 <template>
-  <div class="restablecer pantalla">
+  <div class="restablecer">
     <div class="restablecer__wrapper">
       <h1>Elige una contraseña nueva</h1>
       <p class="restablecer__subtitle">
         Es el último paso para volver a entrar.
       </p>
 
-      <div class="restablecer__box tarjeta-cristal">
-        <div class="restablecer__cabecera">
-          <span class="restablecer__icono">🔒</span>
-          <span class="restablecer__aviso">
-            Elige una contraseña que no hayas usado antes.
-          </span>
-        </div>
-
+      <div class="restablecer__box">
         <!-- Sin token en la dirección, el enlace está incompleto -->
         <div v-if="!token" class="restablecer__hecho">
           <p class="restablecer__error" role="alert">
@@ -98,7 +91,7 @@ async function handleSubmit() {
           @submit.prevent="handleSubmit"
         >
           <p class="formulario__nota">Los campos marcados con <span aria-hidden="true">*</span> son obligatorios.</p>
-          <h2 class="titulo-seccion" data-icono="🔑">Tu contraseña nueva</h2>
+          <h2 class="titulo-seccion">Tu contraseña nueva</h2>
 
           <label class="obligatorio" for="password-nueva">Contraseña nueva</label>
           <CampoPassword
@@ -149,8 +142,12 @@ async function handleSubmit() {
 }
 
 .restablecer h1 {
-  font-size: 1.8rem;
-  margin: 0 0 6px;
+  font-family: var(--font-display);
+  color: var(--color-accent-dark);
+  font-size: 2.4rem;
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 0 0 8px;
 }
 
 .restablecer__subtitle {
@@ -159,63 +156,31 @@ async function handleSubmit() {
   margin: 0 0 24px;
 }
 
-/* El cristal, la sombra y la entrada vienen de la clase global tarjeta-cristal */
+/* Formulario limpio, sin tarjeta: campos altos y con borde marcado, como en iniciar sesión */
 .restablecer__box {
-  --borde-tarjeta: var(--color-accent);
   padding: 0;
 }
 
 /* Dentro hay un formulario: la tarjeta no se levanta ni brilla al pasar el ratón */
-.restablecer__box:hover {
-  transform: none;
-  box-shadow: var(--shadow-card);
-}
-
-.restablecer__box::after {
-  display: none;
-}
-
-.restablecer__cabecera {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 24px 32px;
-  background:
-    radial-gradient(circle at 10% 20%, rgba(227, 169, 47, 0.35), transparent 60%),
-    radial-gradient(circle at 90% 80%, rgba(46, 125, 91, 0.25), transparent 60%),
-    var(--color-accent-bg);
-}
-
-.restablecer__icono {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background-color: var(--color-white);
-  font-size: 1.8rem;
-}
-
-.restablecer__aviso {
-  font-weight: bold;
-}
 
 .restablecer__form {
-  padding: 28px 32px 32px;
+  padding: 0;
 
   & .titulo-seccion {
     margin-top: 0;
   }
 
   & .btn {
+    min-height: 54px;
     padding: 14px;
+    border-radius: 14px;
+    font-size: 1.1rem;
+    font-weight: bold;
   }
 }
 
 .restablecer__hecho {
-  padding: 28px 32px 32px;
+  padding: 0;
 }
 
 .restablecer__ayuda {
@@ -274,13 +239,5 @@ async function handleSubmit() {
     padding: 16px 16px 24px;
   }
 
-  .restablecer__cabecera {
-    padding: 20px;
-  }
-
-  .restablecer__form,
-  .restablecer__hecho {
-    padding: 24px 20px 28px;
-  }
 }
 </style>
