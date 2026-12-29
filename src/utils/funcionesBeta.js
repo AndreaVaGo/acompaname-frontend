@@ -30,3 +30,8 @@ export const SEXO_ACTIVO = false;
 // VERIFICACIONES_ACTIVAS: si se puede pedir la verificación del perfil (referencia de titulación).
 // En la beta se esconde: revisar referencias supone tratar más datos y tener a alguien que las revise.
 export const VERIFICACIONES_ACTIVAS = false;
+
+// SINCRONIZAR_CALENDARIO_ACTIVO: vincular un calendario externo por su dirección privada, que el servidor
+// lee solo cada 15 minutos. En la beta se esconde: obliga a guardar una dirección secreta de otra cuenta
+// y a hacer lecturas automáticas. Importar un archivo .ics sigue disponible (solo guarda fechas y horas).
+export const SINCRONIZAR_CALENDARIO_ACTIVO = false;
