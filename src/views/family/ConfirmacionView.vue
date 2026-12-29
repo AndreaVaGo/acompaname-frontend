@@ -33,8 +33,8 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="confirmacion pantalla">
-    <div class="confirmacion__box tarjeta-cristal">
+  <div class="confirmacion">
+    <div class="confirmacion__box">
       <!-- Un círculo y un tic que se dibujan al llegar. Es solo decoración: el título ya dice que se ha enviado -->
       <div class="confirmacion__icon" aria-hidden="true" data-testid="confirmacion-icono">
         <svg viewBox="0 0 52 52" width="64" height="64" fill="none">
@@ -110,24 +110,17 @@ onMounted(async () => {
   padding: 20px;
 }
 
-/* El cristal, la sombra y la entrada vienen de la clase global tarjeta-cristal.
+/* Tarjeta blanca lisa, como en el prototipo.
    El aro del tic se expande fuera de la tarjeta, así que no se recorta (overflow: visible) */
 .confirmacion__box {
-  --borde-tarjeta: var(--color-secondary);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
   padding: 40px;
   max-width: 440px;
   width: 100%;
   text-align: center;
   overflow: visible;
-}
-
-.confirmacion__box:hover {
-  transform: none;
-  box-shadow: var(--shadow-card);
-}
-
-.confirmacion__box::after {
-  display: none;
 }
 
 .confirmacion__icon {
@@ -224,7 +217,10 @@ onMounted(async () => {
 }
 
 .confirmacion h1 {
-  font-size: 1.4rem;
+  font-family: var(--font-display);
+  color: var(--color-accent-dark);
+  font-size: 2rem;
+  line-height: 1.15;
   margin-bottom: 8px;
 }
 
