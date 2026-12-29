@@ -506,7 +506,7 @@ function irAMiPerfil() {
 }
 
 .navbar__link.router-link-exact-active {
-  background-color: var(--color-secondary-bg);
+  background-color: var(--color-info-bg);
   color: var(--color-text);
 }
 
