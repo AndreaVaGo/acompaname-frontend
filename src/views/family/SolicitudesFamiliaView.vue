@@ -6,8 +6,6 @@ import PagoRepository from "@/repositories/PagoRepository";
 import MensajeRepository from "@/repositories/MensajeRepository";
 import ValoracionRepository from "@/repositories/ValoracionRepository";
 import { usarSolicitudesPaginadas } from "@/utils/solicitudesPaginadas";
-import { moverFoco } from "@/utils/focoTarjeta";
-
 const solicitudRepository = new SolicitudRepository();
 const pagoRepository = new PagoRepository();
 const valoracionRepository = new ValoracionRepository();
@@ -63,7 +61,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="solicitudes pantalla">
+  <div class="solicitudes">
     <header class="solicitudes__header">
       <h1>Mis solicitudes</h1>
       <p>Solicitudes que has enviado a las personas cuidadoras.</p>
@@ -75,10 +73,8 @@ onMounted(async () => {
 
     <div v-else class="solicitudes__grid">
       <SolicitudCard
-        v-for="(solicitud, indice) in solicitudes"
+        v-for="solicitud in solicitudes"
         :key="solicitud.id"
-        :style="{ '--i': Math.min(indice, 8) }"
-        @mousemove="moverFoco"
         :solicitud="solicitud"
         :nombreMostrado="solicitud.cuidadorNombre"
         :mostrarAcciones="false"
@@ -116,8 +112,11 @@ onMounted(async () => {
 
 .solicitudes__header {
   & h1 {
-    font-size: 1.8rem;
-    margin-bottom: 6px;
+    font-family: var(--font-display);
+    color: var(--color-accent-dark);
+    font-size: 2.6rem;
+    line-height: 1.1;
+    margin-bottom: 8px;
   }
 
   & p {

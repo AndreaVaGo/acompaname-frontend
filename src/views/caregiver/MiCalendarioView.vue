@@ -6,6 +6,7 @@ import CalendarioMensual from "@/components/CalendarioMensual.vue";
 import LineaDelDia from "@/components/LineaDelDia.vue";
 import SincronizarCalendario from "@/components/SincronizarCalendario.vue";
 import { mensajeDeError } from "@/utils/mensajeDeError";
+import { SINCRONIZAR_CALENDARIO_ACTIVO } from "@/utils/funcionesBeta";
 import { formatearFecha } from "@/utils/formatearFecha";
 import { nombresDePersonas } from "@/utils/personasSolicitud";
 import { formatearHora, formatearMomento } from "@/utils/formatearHora";
@@ -668,7 +669,7 @@ onMounted(() => {
         </form>
       </div>
 
-      <div class="calendario__box calendario__box--formulario tarjeta-cristal">
+      <div v-if="SINCRONIZAR_CALENDARIO_ACTIVO" class="calendario__box calendario__box--formulario tarjeta-cristal">
         <SincronizarCalendario @cambio="cargarBloques" />
       </div>
 

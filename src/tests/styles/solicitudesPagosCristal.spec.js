@@ -7,39 +7,19 @@ const solicitudesFamilia = readFileSync("src/views/family/SolicitudesFamiliaView
 const solicitudesCuidador = readFileSync("src/views/caregiver/SolicitudesCuidadorView.vue", "utf-8");
 const pagos = readFileSync("src/views/family/PagosView.vue", "utf-8");
 
-describe("solicitudes · diseño de cristal", () => {
-  test("las dos pantallas de solicitudes usan el fondo global", () => {
-    expect(solicitudesFamilia).toContain('class="solicitudes pantalla"');
-    expect(solicitudesCuidador).toContain('class="solicitudes pantalla"');
+describe("solicitudes · diseño liso", () => {
+  test("las dos pantallas de solicitudes ya no usan el fondo de cristal", () => {
+    expect(solicitudesFamilia).toContain('class="solicitudes"');
+    expect(solicitudesCuidador).toContain('class="solicitudes"');
+    expect(solicitudesFamilia).not.toContain("moverFoco");
+    expect(solicitudesCuidador).not.toContain("moverFoco");
   });
 
-  test("las tarjetas de las dos pantallas entran una tras otra y siguen al ratón", () => {
-    for (const vista of [solicitudesFamilia, solicitudesCuidador]) {
-      expect(vista).toContain(":style=\"{ '--i': Math.min(indice, 8) }\"");
-      expect(vista).toContain('@mousemove="moverFoco"');
-    }
-  });
-
-  test("la tarjeta de solicitud usa la clase global de cristal", () => {
-    expect(tarjeta).toContain('class="solicitudes__card tarjeta-cristal"');
-  });
-
-  test("el color de la línea de arriba depende del estado", () => {
-    expect(tarjeta).toContain("--borde-tarjeta: var(--color-accent)");
-    expect(tarjeta).toContain("--borde-tarjeta: var(--color-secondary)");
-    expect(tarjeta).toContain("--borde-tarjeta: var(--color-info)");
-  });
-
-  test("la ventana de detalles no se rompe: sin backdrop-filter ni overflow oculto", () => {
-    expect(tarjeta).toContain("backdrop-filter: none");
-    expect(tarjeta).toContain("overflow: visible");
-  });
-
-  test("con la ventana abierta la tarjeta no se mueve ni al pasar el ratón", () => {
-    const bloque = tarjeta.slice(tarjeta.indexOf(".solicitudes__card.solicitudes__card--abierta"));
-
-    expect(bloque).toContain(".solicitudes__card--abierta:hover");
-    expect(bloque.slice(0, 250)).toContain("transform: none");
+  test("la tarjeta de solicitud es lisa y el color de la línea de arriba depende del estado", () => {
+    expect(tarjeta).not.toContain("tarjeta-cristal");
+    expect(tarjeta).toContain("border-top-color: var(--color-accent)");
+    expect(tarjeta).toContain("border-top-color: var(--color-secondary)");
+    expect(tarjeta).toContain("border-top-color: var(--color-info)");
   });
 });
 

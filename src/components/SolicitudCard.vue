@@ -62,7 +62,7 @@ const avisoDireccion = computed(
 
 <template>
   <div
-    class="solicitudes__card tarjeta-cristal"
+    class="solicitudes__card"
     :class="[
       'solicitudes__card--' + solicitud.estado.toLowerCase(),
       { 'solicitudes__card--abierta': mostrarAcciones && expandido },
@@ -88,7 +88,7 @@ const avisoDireccion = computed(
 
     <p class="solicitudes__paciente">{{ nombresDePersonas(solicitud) }}</p>
     <p v-if="hayVariasPersonas(solicitud)" class="solicitudes__personas">
-      👥 {{ listaDePersonas(solicitud).length }} personas:
+      {{ listaDePersonas(solicitud).length }} personas:
       {{ resumenDePersonas(solicitud) }}
     </p>
 
@@ -97,18 +97,18 @@ const avisoDireccion = computed(
         {{ iconoTipo(solicitud.tipoCuidado) }} {{ solicitud.tipoCuidado }}
       </li>
       <li v-if="textoGrupos(solicitud)" class="solicitudes__grupo">
-        👥
+        
         <strong>{{
           hayVariosGrupos(solicitud) ? "Grupos de edad:" : "Grupo de edad:"
         }}</strong>
         {{ textoGrupos(solicitud) }}
       </li>
       <li>
-        📅 <strong>Inicio:</strong>
+        <strong>Inicio:</strong>
         {{ formatearMomento(solicitud.fechaCuidado, solicitud.horaInicio) }}
       </li>
       <li v-if="solicitud.fechaFin || solicitud.horaFin">
-        📅 <strong>Fin:</strong>
+        <strong>Fin:</strong>
         {{
           formatearMomento(
             solicitud.fechaFin || solicitud.fechaCuidado,
@@ -153,7 +153,7 @@ const avisoDireccion = computed(
         <!-- Resumen completo dentro de la ventana, para decidir sin cerrarla -->
         <template v-if="mostrarAcciones">
           <p class="solicitudes__bloque-titulo">
-            👥 {{ hayVariasPersonas(solicitud) ? "Personas a cuidar" : "Persona a cuidar" }}
+            {{ hayVariasPersonas(solicitud) ? "Personas a cuidar" : "Persona a cuidar" }}
           </p>
           <ul class="solicitudes__lista-personas">
             <li
@@ -173,24 +173,24 @@ const avisoDireccion = computed(
             </li>
           </ul>
 
-          <p class="solicitudes__bloque-titulo">📅 Cuándo y qué tipo</p>
+          <p class="solicitudes__bloque-titulo">Cuándo y qué tipo</p>
           <ul class="solicitudes__detalles solicitudes__detalles--modal">
             <li>
               {{ iconoTipo(solicitud.tipoCuidado) }} {{ solicitud.tipoCuidado }}
             </li>
             <li v-if="textoGrupos(solicitud)">
-              👥
+              
               <strong>{{
                 hayVariosGrupos(solicitud) ? "Grupos de edad:" : "Grupo de edad:"
               }}</strong>
               {{ textoGrupos(solicitud) }}
             </li>
             <li>
-              📅 <strong>Inicio:</strong>
+              <strong>Inicio:</strong>
               {{ formatearMomento(solicitud.fechaCuidado, solicitud.horaInicio) }}
             </li>
             <li v-if="solicitud.fechaFin || solicitud.horaFin">
-              📅 <strong>Fin:</strong>
+              <strong>Fin:</strong>
               {{
                 formatearMomento(
                   solicitud.fechaFin || solicitud.fechaCuidado,
@@ -209,7 +209,7 @@ const avisoDireccion = computed(
             solicitud.necesidades.length > 0
           "
         >
-          🩺 Necesidades
+          Necesidades
         </p>
         <div
           class="solicitudes__necesidades"
@@ -231,14 +231,13 @@ const avisoDireccion = computed(
             (solicitud.direccion || solicitud.notas || avisoDireccion)
           "
         >
-          🗒️ Más datos
+          Más datos
         </p>
         <ul
           class="solicitudes__detalles"
           v-if="solicitud.direccion || solicitud.notas || avisoDireccion"
         >
           <li v-if="solicitud.direccion && direccionVisible">
-            📍
             <strong class="solicitudes__direccion">{{
               solicitud.direccion
             }}</strong>
@@ -251,11 +250,11 @@ const avisoDireccion = computed(
               class="solicitudes__mapa"
               aria-label="Ver la dirección en el mapa (se abre en otra pestaña)"
             >
-              🗺️ Ver en el mapa
+              Ver en el mapa
             </a>
           </li>
           <li v-else-if="avisoDireccion" class="solicitudes__aviso">
-            📍 La dirección se mostrará cuando aceptes la solicitud
+            La dirección se mostrará cuando aceptes la solicitud
           </li>
           <li v-if="solicitud.notas">📝 {{ solicitud.notas }}</li>
         </ul>
@@ -339,7 +338,7 @@ const avisoDireccion = computed(
         :aria-label="sinLeer > 0 ? `Chat, ${sinLeer} mensajes sin leer` : null"
         data-testid="enlace-chat"
       >
-        💬 Chat
+        Chat
         <span v-if="sinLeer > 0" class="solicitudes__chat-nuevos">{{ sinLeer }}</span>
       </RouterLink>
     </div>
@@ -347,60 +346,30 @@ const avisoDireccion = computed(
 </template>
 
 <style scoped>
-/* El aspecto de cristal (fondo, sombra, entrada y resplandor del ratón) viene de la clase global
-   "tarjeta-cristal" (base.css). Aquí solo se ajusta lo propio de esta tarjeta.
-   La ventana de detalles (position: fixed) está DENTRO de la tarjeta, y tanto "backdrop-filter" como
-   "overflow: hidden" harían que se colocara respecto a la tarjeta y se recortara. Por eso se quitan. */
+/* Tarjeta blanca y lisa, como en el prototipo. La línea de arriba cambia según el estado */
 .solicitudes__card {
   display: flex;
   flex-direction: column;
-  backdrop-filter: none;
-  overflow: visible;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-border);
+  border-radius: 20px;
+  padding: 22px;
 }
-
-/* Sin overflow oculto, el resplandor tiene que redondear sus esquinas como la tarjeta */
-.solicitudes__card::after {
-  border-radius: inherit;
-}
-
-/* El color de la línea de arriba cambia según el estado de la solicitud */
-/* Además de la línea de arriba, cada estado tiene su velo de color, para distinguirlas de un vistazo */
 .solicitudes__card--pendiente {
-  --borde-tarjeta: var(--color-accent);
-  --tinte-tarjeta: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  border-top-color: var(--color-accent);
 }
-
 .solicitudes__card--aceptada {
-  --borde-tarjeta: var(--color-secondary);
-  --tinte-tarjeta: color-mix(in srgb, var(--color-secondary) 18%, transparent);
+  border-top-color: var(--color-secondary);
 }
-
 .solicitudes__card--completada {
-  --borde-tarjeta: var(--color-info);
-  --tinte-tarjeta: color-mix(in srgb, var(--color-info) 16%, transparent);
+  border-top-color: var(--color-info);
 }
-
-.solicitudes__card--rechazada {
-  --borde-tarjeta: var(--color-border);
-  --tinte-tarjeta: color-mix(in srgb, var(--color-text-muted) 12%, transparent);
-}
-
 /* Las rechazadas se ven apagadas: ya no hay nada que hacer con ellas */
 .solicitudes__card--rechazada .solicitudes__card-top h3,
 .solicitudes__card--rechazada .solicitudes__paciente {
   color: var(--color-text-muted);
 }
-
-/* Una tarjeta con "transform" hace que la ventana de dentro (position: fixed) se coloque
-   respecto a la tarjeta y no respecto a la pantalla, y parpadea. Con la ventana abierta
-   la tarjeta no se mueve, ni siquiera al pasar el ratón, y no tiene transición.
-   (La animación de entrada no se toca: si se quitara y se volviera a poner, se repetiría al cerrar.) */
-.solicitudes__card.solicitudes__card--abierta,
-.solicitudes__card.solicitudes__card--abierta:hover {
-  transform: none;
-  transition: none;
-}
-
 .solicitudes__card-top {
   display: flex;
   justify-content: space-between;
@@ -429,17 +398,9 @@ const avisoDireccion = computed(
   color: var(--color-accent-dark);
 }
 
-.solicitudes__estado--pendiente::before {
-  content: "⏳ ";
-}
-
 .solicitudes__estado--aceptada {
   background-color: var(--color-secondary-bg);
   color: var(--color-secondary);
-}
-
-.solicitudes__estado--aceptada::before {
-  content: "✔ ";
 }
 
 .solicitudes__estado--completada {
@@ -447,17 +408,9 @@ const avisoDireccion = computed(
   color: var(--color-info);
 }
 
-.solicitudes__estado--completada::before {
-  content: "🎉 ";
-}
-
 .solicitudes__estado--rechazada {
   background-color: var(--color-neutral-bg);
   color: var(--color-text-muted);
-}
-
-.solicitudes__estado--rechazada::before {
-  content: "✕ ";
 }
 
 .solicitudes__paciente {
@@ -481,9 +434,8 @@ const avisoDireccion = computed(
   margin: 0 0 20px;
   font-size: 0.9rem;
   color: var(--color-text);
-  background-color: var(--color-neutral-bg);
-  border-radius: var(--radius-input);
-
+  background-color: var(--color-secondary-bg);
+  border-radius: 14px;
   & li {
     margin-bottom: 6px;
   }
@@ -495,18 +447,6 @@ const avisoDireccion = computed(
 
 .solicitudes__detalles--modal {
   margin-bottom: 4px;
-}
-
-.solicitudes__card--pendiente .solicitudes__detalles {
-  background-color: var(--color-accent-bg);
-}
-
-.solicitudes__card--aceptada .solicitudes__detalles {
-  background-color: var(--color-secondary-bg);
-}
-
-.solicitudes__card--completada .solicitudes__detalles {
-  background-color: var(--color-info-bg);
 }
 
 /* El tipo de cuidado llega en minúsculas del servidor; así sale con la primera en mayúscula */
