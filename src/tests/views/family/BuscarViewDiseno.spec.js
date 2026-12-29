@@ -30,8 +30,8 @@ describe("BuscarView · diseño de tarjetas", () => {
     expect(archivo).not.toContain("buscar__volver");
   });
 
-  test("los filtros de más van en un desplegable llamado Más filtros", () => {
-    expect(archivo).toContain('<details class="buscar__mas">');
-    expect(archivo).toContain("<summary>Más filtros</summary>");
+  test("la búsqueda de la beta es sencilla: no hay desplegable de Más filtros", () => {
+    expect(archivo).not.toContain("buscar__mas");
+    expect(archivo).not.toContain("Más filtros");
   });
 });
