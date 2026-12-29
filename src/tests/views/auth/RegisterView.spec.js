@@ -302,4 +302,27 @@ describe('RegisterView', () => {
     )
     expect(registrar).not.toHaveBeenCalled()
   })
+
+  test('al corregir un campo se quita su aviso y también el aviso general', async () => {
+    const wrapper = await montarVista()
+
+    await wrapper.find('#nombre').setValue('Ana López')
+    await wrapper.find('#email').setValue('ana@test.com')
+    await wrapper.find('#password').setValue('AnaPrueba26')
+    await wrapper.find('#password-repetida').setValue('AnaPrueba26')
+    await wrapper.find('#telefono').setValue('600111222')
+    await wrapper.find('#acepta-terminos').setValue(true)
+    await wrapper.find('form').trigger('submit')
+    await esperar()
+
+    expect(wrapper.find('#error-password').text()).toContain('un carácter especial')
+    expect(wrapper.find('.register__error').exists()).toBe(true)
+
+    await wrapper.find('#password').setValue('AnaPrueba26@')
+    await wrapper.find('#password-repetida').setValue('AnaPrueba26@')
+    await esperar()
+
+    expect(wrapper.find('#error-password').exists()).toBe(false)
+    expect(wrapper.find('.register__error').exists()).toBe(false)
+  })
 })
