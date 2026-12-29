@@ -337,7 +337,7 @@ const cuidadoresMostrados = computed(() => {
         >
           <span class="buscar__panel-titulo">En casa</span>
           <span class="buscar__panel-texto">
-            Ratos en el domicilio: compañía, paseos y ayuda cerca, por horas o por días.
+            Compañía, paseos y ayuda cerca en el domicilio, por horas o por días.
           </span>
         </button>
       </div>
@@ -512,8 +512,10 @@ const cuidadoresMostrados = computed(() => {
   font-weight: bold;
 }
 
+/* Un botón no hereda el tamaño de letra: se fija para que la descripción se lea bien */
 .buscar__panel-texto {
   color: var(--color-text-muted);
+  font-size: 0.95rem;
   line-height: 1.4;
 }
 
@@ -852,6 +854,15 @@ const cuidadoresMostrados = computed(() => {
   gap: 18px;
 }
 
+/* Si el número de tarjetas es impar, la última queda sola en su fila: se centra */
+@media (min-width: 901px) {
+  .buscar__grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 9px);
+  }
+}
+
 .buscar__card {
   display: flex;
   flex-direction: column;
@@ -916,11 +927,13 @@ const cuidadoresMostrados = computed(() => {
   font-weight: bold;
 }
 
+/* El botón queda siempre abajo, así los de dos tarjetas vecinas se alinean */
 .buscar__card-footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 14px;
+  margin-top: auto;
 }
 
 .buscar__precio {
