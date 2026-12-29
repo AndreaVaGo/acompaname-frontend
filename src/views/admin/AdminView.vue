@@ -3,6 +3,7 @@ import { ref, computed, onMounted } from "vue";
 import AdminRepository from "@/repositories/AdminRepository";
 import { useAuthStore } from "@/stores/auth";
 import { mensajeDeError } from "@/utils/mensajeDeError";
+import { PAGOS_ACTIVOS, VERIFICACIONES_ACTIVAS } from "@/utils/funcionesBeta";
 import AdminMenu from "@/components/admin/AdminMenu.vue";
 import AdminAvisos from "@/components/admin/AdminAvisos.vue";
 import AdminTarjetas from "@/components/admin/AdminTarjetas.vue";
@@ -22,14 +23,17 @@ import AdminVerificaciones from "@/components/admin/AdminVerificaciones.vue";
 const adminRepository = new AdminRepository();
 const authStore = useAuthStore();
 
-// Secciones del menú del panel
+// Secciones del menú del panel. En la beta gratuita no hay pagos ni verificaciones:
+// se esconden (con los interruptores de funcionesBeta.js) pero no se borran
 const secciones = [
   { id: "resumen", texto: "Resumen" },
   { id: "solicitudes", texto: "Solicitudes" },
-  { id: "pagos", texto: "Pagos" },
+  ...(PAGOS_ACTIVOS ? [{ id: "pagos", texto: "Pagos" }] : []),
   { id: "usuarios", texto: "Usuarios" },
   { id: "sugerencias", texto: "Sugerencias" },
-  { id: "verificaciones", texto: "Verificaciones" },
+  ...(VERIFICACIONES_ACTIVAS
+    ? [{ id: "verificaciones", texto: "Verificaciones" }]
+    : []),
 ];
 // Sección que se está viendo: solo se muestra una a la vez
 const seccion = ref("resumen");
@@ -206,8 +210,10 @@ async function cargarTodo() {
     solicitudes.value = await adminRepository.getSolicitudes(
       estadoFiltro.value,
     );
-    pagosResumen.value = await adminRepository.getPagosResumen();
-    pagos.value = await adminRepository.getPagos(estadoPagos.value);
+    if (PAGOS_ACTIVOS) {
+      pagosResumen.value = await adminRepository.getPagosResumen();
+      pagos.value = await adminRepository.getPagos(estadoPagos.value);
+    }
   } catch (err) {
     error.value = mensajeDeError(err, "No se pudo cargar el panel.");
   } finally {
@@ -378,6 +384,7 @@ async function eliminarValoracion(id) {
               :nota="notaTipo"
             />
             <AdminPagos
+              v-if="PAGOS_ACTIVOS"
               :cobrados="estadisticas.ingresosCobrados"
               :pendientes="estadisticas.ingresosPendientes"
             />
