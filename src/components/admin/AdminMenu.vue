@@ -32,12 +32,10 @@ defineEmits(["cambiar"]);
   display: flex;
   flex-direction: column;
   gap: 6px;
-  /* Cristal, como las tarjetas del resto de pantallas */
-  background-color: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(10px);
-  border-radius: var(--radius-card);
-  border-top: 4px solid var(--color-secondary);
-  box-shadow: var(--shadow-card);
+  /* Tarjeta blanca lisa, como en el resto de pantallas */
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
   padding: 12px;
   font-family: var(--font-base);
 }

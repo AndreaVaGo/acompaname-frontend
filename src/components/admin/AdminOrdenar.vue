@@ -92,7 +92,7 @@ function elegirSentido(direccion) {
   padding: 8px 12px;
   border-radius: var(--radius-input);
   border: 1px solid var(--color-border);
-  background-color: rgba(255, 255, 255, 0.85);
+  background-color: var(--color-white);
   color: var(--color-text);
   font-family: inherit;
   font-size: 0.9rem;

@@ -337,7 +337,7 @@ async function eliminarValoracion(id) {
 </script>
 
 <template>
-  <div class="admin pantalla">
+  <div class="admin">
     <header>
       <h1>Panel de administración</h1>
       <p class="admin__subtitulo">Resumen de la actividad de Xuntinos.</p>
@@ -467,8 +467,11 @@ async function eliminarValoracion(id) {
 }
 
 .admin h1 {
-  font-size: 1.8rem;
-  margin: 0 0 6px;
+  font-family: var(--font-display);
+  color: var(--color-accent-dark);
+  font-size: 2.6rem;
+  line-height: 1.1;
+  margin: 0 0 8px;
 }
 
 .admin__subtitulo {

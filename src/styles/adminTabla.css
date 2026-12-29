@@ -87,24 +87,15 @@
   }
 }
 
-/* ---------- Paneles de cristal del panel de administración ----------
-   Cada sección (Solicitudes, Pagos, Usuarios, Sugerencias...) lleva class="admin-panel".
-   La sección define --admin-color (coral, verde o azul) y de ahí salen el borde de arriba,
-   el velo de color y el resplandor. Sigue el mismo estilo que tarjeta-cristal. */
+/* ---------- Paneles del panel de administración ----------
+   Cada sección (Solicitudes, Pagos, Usuarios, Sugerencias...) lleva class="admin-panel":
+   una tarjeta blanca lisa con borde fino, como en el resto de pantallas.
+   La sección define --admin-color (ocre, verde o azul) y de ahí salen la cabecera de la tabla
+   y la barra de color de cada fila. */
 .admin-panel {
-  position: relative;
-  background-color: rgba(255, 255, 255, 0.78);
-  background-image: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--admin-color, var(--color-accent)) 14%, transparent),
-    transparent 55%
-  );
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  border-top: 4px solid var(--admin-color, var(--color-accent));
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
-  animation: tarjeta-entra 0.5s var(--ease-out) backwards;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
 }
 
 /* Los títulos de sección con la letra de títulos de la app */
@@ -127,16 +118,16 @@
   border-top-right-radius: var(--radius-input);
 }
 
-/* Cada fila es una tarjeta suelta: hay un hueco entre ellas, cada una tiene su fondo,
-   su sombra y una barra de color a la izquierda, así se lee una línea sin mezclarla con la de al lado */
+/* Cada fila es una tarjeta suelta: hay un hueco entre ellas, cada una tiene su fondo
+   y una barra de color a la izquierda, así se lee una línea sin mezclarla con la de al lado */
 .admin-panel .admin-tabla table {
   border-collapse: separate;
   border-spacing: 0 10px;
 }
 
 .admin-panel .admin-tabla td {
-  background-color: rgba(255, 255, 255, 0.82);
-  border-top: 1px solid rgba(255, 255, 255, 0.9);
+  background-color: var(--color-white);
+  border-top: 1px solid var(--color-border);
   border-bottom: 1px solid color-mix(in srgb, var(--admin-color, var(--color-accent)) 25%, transparent);
   transition:
     background-color var(--dur-med) var(--ease-out),
@@ -158,7 +149,7 @@
   }
 }
 
-/* En el móvil cada fila es una tarjeta de cristal */
+/* En el móvil cada fila es una tarjeta blanca */
 @media (max-width: 640px) {
   .admin-panel .admin-tabla table {
     border-spacing: 0;
@@ -173,15 +164,8 @@
   }
 
   .admin-panel .admin-tabla tr {
-    background-color: rgba(255, 255, 255, 0.8);
-    border: 1px solid rgba(255, 255, 255, 0.9);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
     border-left: 5px solid var(--admin-color, var(--color-accent));
-    box-shadow: var(--shadow-card);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .admin-panel {
-    animation: none;
   }
 }
