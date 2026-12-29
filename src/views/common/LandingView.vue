@@ -110,7 +110,7 @@ const botones = computed(() => {
         <div class="landing__escena">
           <div class="landing__escena-fondo"></div>
           <div class="landing__escena-ocre"></div>
-          <div class="landing__escena-logo"><LogoX completo /></div>
+          <div class="landing__escena-logo"><LogoX /></div>
           <div class="landing__flota landing__flota--1">★ Valoraciones con estrellas</div>
           <div class="landing__flota landing__flota--2">Disponible hoy</div>
           <div class="landing__flota landing__flota--3">✓ Perfil verificado</div>
