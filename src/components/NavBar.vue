@@ -521,21 +521,25 @@ function irAMiPerfil() {
   padding: 0 14px 0 10px;
 }
 
+/* La familia lleva un círculo con su inicial antes del nombre, igual que la persona cuidadora
+   lleva el de su foto: así las dos cuentas se ven con el mismo icono */
 .navbar__inicial {
-  display: none;
+  order: -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-accent-bg);
+  color: var(--color-accent-dark);
+  font-size: 1.1rem;
+  font-weight: bold;
 }
-
-/* Si no hay nombre cargado todavía, se ve la inicial como antes */
-.navbar__avatar:not(:has(.navbar__nombre)) .navbar__inicial {
-  display: inline;
-}
-
 @media (max-width: 900px) {
   .navbar__nombre {
     display: none;
-  }
-  .navbar__inicial {
-    display: inline !important;
   }
 }
 
