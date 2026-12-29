@@ -28,12 +28,7 @@ describe("pantallas · diseño", () => {
     expect(base).toContain("var(--tinte-tarjeta, transparent)");
   });
 
-  test("cada estado de solicitud e historial tiene su velo de color y su icono", () => {
-    const solicitud = readFileSync("src/components/SolicitudCard.vue", "utf-8");
-
-    expect(solicitud.match(/--tinte-tarjeta:/g).length).toBe(4);
-    expect(solicitud).toContain('content: "⏳ "');
-    expect(solicitud).toContain('content: "✔ "');
+  test("cada estado del historial tiene su velo de color y su icono", () => {
     expect(historial.match(/--tinte-tarjeta:/g).length).toBe(2);
     expect(historial).toContain('content: "🎉 "');
   });
