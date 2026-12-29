@@ -529,10 +529,10 @@ describe("PerfilCuidadorView", () => {
     expect(resenas.length).toBe(2);
     expect(resenas[0].text()).toContain("12-10-2026");
     expect(resenas[0].find(".perfil__resena-estrellas").text()).toBe(
-      "⭐⭐⭐⭐⭐"
+      "★★★★★"
     );
     expect(resenas[1].text()).toContain("01-10-2026");
-    expect(resenas[1].find(".perfil__resena-estrellas").text()).toBe("⭐⭐⭐⭐");
+    expect(resenas[1].find(".perfil__resena-estrellas").text()).toBe("★★★★");
   });
 
   test("si la lista llega vacía avisa de que no hay valoraciones", async () => {
@@ -663,7 +663,7 @@ describe("PerfilCuidadorView", () => {
     const resenas = wrapper.findAll(".perfil__resena");
     expect(resenas.length).toBe(2);
     expect(resenas[0].find(".perfil__resena-estrellas").text()).toBe(
-      "⭐⭐⭐⭐⭐"
+      "★★★★★"
     );
     expect(resenas[0].find(".perfil__resena-comentario").exists()).toBe(false);
     expect(resenas[1].find(".perfil__resena-comentario").exists()).toBe(false);
