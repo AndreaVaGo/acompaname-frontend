@@ -71,7 +71,10 @@ async function confirmar() {
     <h3 class="dos-pasos__seccion">Seguridad</h3>
     <div class="dos-pasos__cabecera">
       <span class="dos-pasos__escudo" :class="{ 'dos-pasos__escudo--activo': activo }" aria-hidden="true">
-        {{ activo ? "🛡️" : "🔓" }}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z" />
+          <path v-if="activo" d="m9 12 2 2 4-4" />
+        </svg>
       </span>
       <div class="dos-pasos__textos">
         <h2>Inicio de sesión en dos pasos</h2>
@@ -148,12 +151,11 @@ async function confirmar() {
   align-items: center;
   gap: 14px;
   padding: 16px 18px;
-  /* Blanca y con sombra: se distingue de las filas grises de datos, es una tarjeta propia */
+  /* Blanca y plana: se distingue de las filas grises de datos, es una tarjeta propia */
   background-color: var(--color-white);
   border: 1px solid var(--color-border);
-  border-left: 4px solid var(--color-secondary);
+  border-left: 4px solid var(--color-accent-dark);
   border-radius: var(--radius-input);
-  box-shadow: var(--shadow-card);
 }
 
 .dos-pasos__escudo {
@@ -165,21 +167,28 @@ async function confirmar() {
   height: 48px;
   border-radius: 50%;
   background-color: var(--color-neutral-bg);
-  font-size: 1.5rem;
+  color: var(--color-text-muted);
+
+  & svg {
+    width: 26px;
+    height: 26px;
+  }
 }
 
 /* Con el segundo paso activado, el escudo late despacio para que se note que protege la cuenta */
 .dos-pasos__escudo--activo {
+  background-color: var(--color-info-bg);
+  color: var(--color-accent-dark);
   animation: escudo-late 2.6s ease-in-out infinite;
 }
 
 @keyframes escudo-late {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(46, 125, 91, 0.35);
+    box-shadow: 0 0 0 0 rgba(31, 78, 107, 0.35);
   }
   50% {
-    box-shadow: 0 0 0 10px rgba(46, 125, 91, 0);
+    box-shadow: 0 0 0 10px rgba(31, 78, 107, 0);
   }
 }
 
@@ -212,17 +221,17 @@ async function confirmar() {
 }
 
 .dos-pasos__estado--activo {
-  background-color: var(--color-secondary-bg);
-  border-color: var(--color-secondary);
-  color: var(--color-secondary);
+  background-color: var(--color-info-bg);
+  border-color: var(--color-accent-dark);
+  color: var(--color-accent-dark);
 }
 
 .dos-pasos__aviso {
   margin: 12px 0 0;
   padding: 10px 14px;
-  background-color: var(--color-secondary-bg);
+  background-color: var(--color-info-bg);
   border-radius: var(--radius-input);
-  color: var(--color-secondary);
+  color: var(--color-accent-dark);
   font-size: 0.9rem;
   animation: entra-sube var(--dur-med) var(--ease-out);
 }
@@ -233,18 +242,19 @@ async function confirmar() {
 }
 
 /* Botones del bloque: ya vienen con su color de relleno (no solo al pasar el ratón).
-   Activar en verde y Desactivar en coral oscuro, porque quita protección */
+   Activar en azul y Desactivar en ocre, porque quita protección */
 .dos-pasos__boton {
-  background-color: var(--color-secondary);
-  border: 2px solid var(--color-secondary);
+  background-color: var(--color-accent-dark);
+  border: 2px solid var(--color-accent-dark);
   color: var(--color-white);
   font-weight: bold;
   transition: filter var(--dur-fast) var(--ease-out);
 }
 
 .dos-pasos__boton--desactivar {
-  background-color: var(--color-accent-dark);
-  border-color: var(--color-accent-dark);
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-text);
 }
 
 /* Cancelar: gris suave, para que Confirmar destaque */
