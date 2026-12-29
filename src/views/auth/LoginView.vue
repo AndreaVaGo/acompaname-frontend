@@ -122,25 +122,10 @@ async function handleSubmit() {
   <PantallaConFoto modo="login">
     <div class="login">
       <div class="login__wrapper">
-        <h1>Iniciar sesión</h1>
-        <p class="login__subtitle">
-          Bienvenida de nuevo. Nos alegra verte por aquí.
-        </p>
-
-        <div class="login__box tarjeta-cristal">
-          <div class="login__cabecera">
-            <span class="login__icono">{{ desafio ? "📬" : "👋" }}</span>
-            <span class="login__aviso">
-              {{
-                desafio
-                  ? "Un paso más: escribe el código que te hemos mandado."
-                  : "Entra con tu email y tu contraseña."
-              }}
-            </span>
-          </div>
-
-          <!-- El formulario y la pantalla del código se cambian con un deslizamiento -->
-          <Transition name="paso" mode="out-in">
+        <h1>{{ desafio ? "Un paso más" : "Iniciar sesión" }}</h1>
+        <p v-if="desafio" class="login__aviso">Escribe el código que te hemos mandado.</p>
+        <!-- El formulario y la pantalla del código se cambian con un deslizamiento -->
+        <Transition name="paso" mode="out-in">
           <CodigoDosPasos
             v-if="desafio"
             key="codigo"
@@ -156,45 +141,37 @@ async function handleSubmit() {
             class="formulario login__form"
             @submit.prevent="handleSubmit"
           >
-          <p class="formulario__nota">Los campos marcados con <span aria-hidden="true">*</span> son obligatorios.</p>
-            <h2 class="titulo-seccion" data-icono="🔑">Tus datos de acceso</h2>
-
-            <label class="obligatorio" for="email">Email</label>
+            <p class="formulario__nota">Los campos marcados con <span aria-hidden="true">*</span> son obligatorios.</p>
+            <label class="obligatorio" for="email">Correo electrónico</label>
             <input
               type="email"
               id="email"
               aria-required="true"
+              autocomplete="email"
               placeholder="tu@correo.com"
               v-model="email"
             />
-
             <label class="obligatorio" for="password">Contraseña</label>
             <CampoPassword
               id="password"
               placeholder="••••••"
               v-model="password"
             />
-
             <p class="login__olvide">
               <RouterLink to="/olvide-password">¿Has olvidado tu contraseña?</RouterLink>
             </p>
-
             <CaptchaTurnstile
               v-if="conCaptcha"
               ref="captchaRef"
               v-model="captchaToken"
             />
-
             <p role="alert" v-if="error" class="login__error">{{ error }}</p>
-
             <button type="submit" class="btn btn--primary">Entrar</button>
           </form>
-          </Transition>
-        </div>
-
+        </Transition>
         <section
           v-if="conDemo && !desafio"
-          class="login__demo tarjeta-cristal"
+          class="login__demo"
           aria-labelledby="login-demo-titulo"
           data-testid="login-demo"
         >
@@ -250,78 +227,41 @@ async function handleSubmit() {
 }
 
 .login h1 {
-  font-size: 1.8rem;
-  margin: 0 0 6px;
+  font-family: var(--font-display);
+  color: var(--color-accent-dark);
+  font-size: 2.4rem;
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 0 0 20px;
 }
-
-.login__subtitle {
-  color: var(--color-text);
-  font-size: 1.05rem;
-  margin: 0 0 24px;
-}
-
-/* El cristal, la sombra y la entrada vienen de la clase global tarjeta-cristal */
-.login__box {
-  --borde-tarjeta: var(--color-accent);
-  padding: 0;
-}
-
-/* Dentro hay un formulario: la tarjeta no se levanta ni brilla al pasar el ratón */
-.login__box:hover {
-  transform: none;
-  box-shadow: var(--shadow-card);
-}
-
-.login__box::after {
-  display: none;
-}
-
-/* Franja de color con un saludo y un aviso corto */
-.login__cabecera {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 24px 32px;
-  background:
-    radial-gradient(circle at 10% 20%, rgba(227, 169, 47, 0.35), transparent 60%),
-    radial-gradient(circle at 90% 80%, rgba(46, 125, 91, 0.25), transparent 60%),
-    var(--color-accent-bg);
-}
-
-.login__icono {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background-color: var(--color-white);
-  font-size: 1.8rem;
-}
-
 .login__aviso {
   font-weight: bold;
+  margin: -8px 0 16px;
 }
-
-/* Etiquetas, campos y título de sección vienen de base.css (clases "formulario" y "titulo-seccion") */
+/* Formulario limpio, sin tarjeta: campos altos y con borde marcado, como en el prototipo */
 .login__form {
-  padding: 28px 32px 32px;
-
-  & .titulo-seccion {
-    margin-top: 0;
+  & :deep(input:not([type="checkbox"])) {
+    height: 52px;
+    box-sizing: border-box;
+    border: 2px solid var(--color-border);
+    border-radius: 12px;
+    padding: 0 14px;
+    font-size: 1.05rem;
   }
-
   & .btn {
+    min-height: 54px;
     padding: 14px;
+    border-radius: 14px;
+    font-size: 1.1rem;
+    font-weight: bold;
   }
 }
-
 .login__error {
   background-color: var(--color-error-bg);
   border: 1px solid var(--color-error-border);
   color: var(--color-error);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
+  font-weight: bold;
   padding: 10px 14px;
   border-radius: var(--radius-input);
   margin: -4px 0 16px;
@@ -367,15 +307,8 @@ async function handleSubmit() {
   margin-top: 20px;
   padding: 20px 24px;
   text-align: center;
-}
-
-.login__demo:hover {
-  transform: none;
-  box-shadow: var(--shadow-card);
-}
-
-.login__demo::after {
-  display: none;
+  background-color: var(--color-secondary-bg);
+  border-radius: 16px;
 }
 
 .login__demo-titulo {
@@ -422,12 +355,8 @@ async function handleSubmit() {
     padding: 16px 16px 24px;
   }
 
-  .login__cabecera {
-    padding: 20px;
-  }
-
-  .login__form {
-    padding: 24px 20px 28px;
+  .login h1 {
+    font-size: 2rem;
   }
 }
 </style>

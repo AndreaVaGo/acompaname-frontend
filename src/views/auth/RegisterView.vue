@@ -141,26 +141,14 @@ async function handleSubmit() {
     <div class="register">
       <div class="register__wrapper">
         <h1>Crear cuenta</h1>
-        <p class="register__subtitle">
-          Solo necesitamos cuatro datos para empezar.
-        </p>
-
-        <div class="register__box tarjeta-cristal">
-          <div class="register__cabecera">
-            <span class="register__icono">🌱</span>
-            <span class="register__aviso"> Crea tu cuenta en un minuto. </span>
-          </div>
-
+        <div class="register__box">
           <p class="register__demo" role="note" data-testid="aviso-demostracion">
             <strong>Proyecto de demostración.</strong> No introduzcas datos reales: usa datos
             inventados.
           </p>
-
           <form class="formulario register__form" @submit.prevent="handleSubmit">
           <p class="formulario__nota">Los campos marcados con <span aria-hidden="true">*</span> son obligatorios.</p>
-            <h2 class="titulo-seccion" data-icono="👤">Tus datos</h2>
-
-            <label class="obligatorio" for="nombre">Nombre completo</label>
+            <label class="obligatorio" for="nombre">Tu nombre</label>
             <input
               type="text"
               id="nombre"
@@ -172,7 +160,7 @@ async function handleSubmit() {
             />
             <p v-if="errores.nombre" id="error-nombre" class="campo-error">{{ errores.nombre }}</p>
 
-            <label class="obligatorio" for="email">Email</label>
+            <label class="obligatorio" for="email">Correo electrónico</label>
             <input
               type="email"
               id="email"
@@ -219,7 +207,7 @@ async function handleSubmit() {
             />
             <p v-if="errores.telefono" id="error-telefono" class="campo-error">{{ errores.telefono }}</p>
 
-            <h2 class="titulo-seccion" data-icono="🧭">
+            <h2 class="titulo-seccion register__titulo-roles">
               ¿Cómo vas a usar Xuntinos?
             </h2>
             <div class="register__roles">
@@ -345,84 +333,44 @@ async function handleSubmit() {
 }
 
 .register h1 {
-  font-size: 1.8rem;
-  margin: 0 0 6px;
+  font-family: var(--font-display);
+  color: var(--color-accent-dark);
+  font-size: 2.4rem;
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 0 0 20px;
 }
-
-.register__subtitle {
-  color: var(--color-text);
-  font-size: 1.05rem;
-  margin: 0 0 24px;
-}
-
-/* El cristal, la sombra y la entrada vienen de la clase global tarjeta-cristal */
-.register__box {
-  --borde-tarjeta: var(--color-accent);
-  padding: 0;
-}
-
-/* Dentro hay un formulario: la tarjeta no se levanta ni brilla al pasar el ratón */
-.register__box:hover {
-  transform: none;
-  box-shadow: var(--shadow-card);
-}
-
-.register__box::after {
-  display: none;
-}
-
-/* Franja de color con un icono y un aviso corto */
-.register__cabecera {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 24px 32px;
-  background:
-    radial-gradient(circle at 10% 20%, rgba(227, 169, 47, 0.35), transparent 60%),
-    radial-gradient(circle at 90% 80%, rgba(46, 125, 91, 0.25), transparent 60%),
-    var(--color-accent-bg);
-}
-
-.register__icono {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background-color: var(--color-white);
-  font-size: 1.8rem;
-}
-
-.register__aviso {
-  font-weight: bold;
-}
-
-/* Aviso de que la web es una demostración, justo antes de pedir ningún dato */
+/* Aviso de que la web es una demostración, antes de pedir ningún dato */
 .register__demo {
-  margin: 0;
-  padding: 12px 32px;
-  background-color: var(--color-bg);
-  border-bottom: 1px solid var(--color-border);
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  background-color: var(--color-secondary-bg);
+  border-radius: 12px;
   color: var(--color-text);
   font-size: 0.9rem;
 }
-
-/* Etiquetas, campos y títulos de sección vienen de base.css (clases "formulario" y "titulo-seccion") */
+/* Formulario limpio, sin tarjeta: campos altos y con borde marcado, como en el prototipo */
 .register__form {
-  padding: 28px 32px 32px;
-
-  & .titulo-seccion {
-    margin-top: 0;
+  & :deep(input:not([type="checkbox"])) {
+    height: 52px;
+    box-sizing: border-box;
+    border: 2px solid var(--color-border);
+    border-radius: 12px;
+    padding: 0 14px;
+    font-size: 1.05rem;
   }
-
-  & .titulo-seccion:nth-of-type(2) {
+  & .register__titulo-roles {
     margin-top: 12px;
+    font-size: 1rem;
+    text-transform: none;
+    letter-spacing: normal;
   }
-
   & .btn {
+    min-height: 54px;
     padding: 14px;
+    border-radius: 14px;
+    font-size: 1.1rem;
+    font-weight: bold;
   }
 }
 
@@ -492,8 +440,12 @@ async function handleSubmit() {
 }
 
 .register__role--active {
-  border-color: var(--color-accent);
-  background-color: var(--color-accent-bg);
+  border-color: var(--color-accent-dark);
+  background-color: var(--color-accent-dark);
+  color: var(--color-white);
+}
+.register__role--active .register__role-desc {
+  color: var(--color-white);
 }
 
 .register__role-icon {
@@ -537,16 +489,8 @@ async function handleSubmit() {
     padding: 16px 16px 24px;
   }
 
-  .register__cabecera {
-    padding: 20px;
-  }
-
-  .register__demo {
-    padding: 12px 20px;
-  }
-
-  .register__form {
-    padding: 24px 20px 28px;
+  .register h1 {
+    font-size: 2rem;
   }
 }
 
