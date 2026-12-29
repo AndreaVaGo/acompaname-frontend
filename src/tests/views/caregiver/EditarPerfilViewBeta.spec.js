@@ -86,4 +86,23 @@ describe("EditarPerfilView · beta sin pagos", () => {
     expect(updateSpy).toHaveBeenCalledTimes(1);
     expect(wrapper.text()).not.toContain("La tarifa por hora debe ser mayor que 0.");
   });
+
+  test("en la beta no se pide el sexo ni la verificación del perfil", async () => {
+    vi.spyOn(CuidadorRepository.prototype, "getMiPerfil").mockResolvedValue(perfil);
+
+    const wrapper = await montarVista();
+
+    expect(wrapper.find("#sexo").exists()).toBe(false);
+    expect(wrapper.find('[data-testid="verificacion-perfil"]').exists()).toBe(false);
+  });
+
+  test("avisa de que el perfil es público y enlaza la política de privacidad", async () => {
+    vi.spyOn(CuidadorRepository.prototype, "getMiPerfil").mockResolvedValue(perfil);
+
+    const wrapper = await montarVista();
+    const aviso = wrapper.find('[data-testid="aviso-publico"]');
+
+    expect(aviso.text()).toContain("Tu perfil es público");
+    expect(aviso.find("a").attributes("href")).toBe("/privacidad");
+  });
 });
