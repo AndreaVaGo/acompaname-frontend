@@ -27,7 +27,7 @@ function textoServicios(cantidad) {
     <h2 class="titulo-seccion">Personas cuidadoras mejor valoradas</h2>
 
     <p v-if="cuidadores.length === 0" class="admin-cuidadores__vacio">
-      Todavía no hay cuidadores valorados.
+      Todavía no hay personas cuidadoras valoradas. Aparecerán cuando reciban sus primeras estrellas.
     </p>
 
     <div v-else class="admin-cuidadores__lista">

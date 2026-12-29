@@ -23,6 +23,14 @@ import AdminVerificaciones from "@/components/admin/AdminVerificaciones.vue";
 const adminRepository = new AdminRepository();
 const authStore = useAuthStore();
 
+// Un saludo según la hora del día
+const saludo = computed(() => {
+  const hora = new Date().getHours();
+  if (hora < 6 || hora >= 21) {
+    return "Buenas noches";
+  }
+  return hora < 14 ? "Buenos días" : "Buenas tardes";
+});
 // Secciones del menú del panel. En la beta gratuita no hay pagos ni verificaciones:
 // se esconden (con los interruptores de funcionesBeta.js) pero no se borran
 const secciones = [
@@ -350,7 +358,7 @@ async function eliminarValoracion(id) {
   <div class="admin">
     <header>
       <h1>Panel de administración</h1>
-      <p class="admin__subtitulo">Resumen de la actividad de Xuntinos.</p>
+      <p class="admin__subtitulo">{{ saludo }}. Este es el resumen de la actividad de Xuntinos.</p>
     </header>
 
     <p v-if="cargando" class="admin__estado">Cargando el panel...</p>

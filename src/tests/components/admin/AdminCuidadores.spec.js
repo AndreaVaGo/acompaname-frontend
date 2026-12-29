@@ -43,7 +43,7 @@ describe('AdminCuidadores', () => {
   test('sin cuidadores valorados lo dice', () => {
     const wrapper = montar([])
 
-    expect(wrapper.text()).toContain('Todavía no hay cuidadores valorados.')
+    expect(wrapper.text()).toContain('Todavía no hay personas cuidadoras valoradas.')
     expect(wrapper.findAll('.admin-cuidadores__fila').length).toBe(0)
   })
 })
