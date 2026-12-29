@@ -483,7 +483,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="calendario pantalla">
+  <div class="calendario">
     <div class="calendario__wrapper">
       <h1>Mi calendario</h1>
       <p class="calendario__subtitle">
@@ -492,7 +492,7 @@ onMounted(() => {
         que coincidan.
       </p>
 
-      <div class="calendario__box tarjeta-cristal">
+      <div class="calendario__box">
         <CalendarioMensual
           :marcas="marcas"
           :seleccionado="diaSeleccionado"
@@ -500,7 +500,7 @@ onMounted(() => {
         />
       </div>
 
-      <section class="calendario__detalle tarjeta-cristal" aria-live="polite">
+      <section class="calendario__detalle" aria-live="polite">
         <header class="calendario__cabecera-dia">
           <button
             type="button"
@@ -542,7 +542,6 @@ onMounted(() => {
         <p v-if="errorCarga" class="calendario__error" role="alert">{{ errorCarga }}</p>
         <p v-if="errorServicios" class="calendario__aviso-servicios" role="alert">{{ errorServicios }}</p>
         <div v-if="!cargando && !errorCarga && diaVacio" class="calendario__vacio-caja">
-          <span class="calendario__vacio-icono" aria-hidden="true">🌿</span>
           <p class="calendario__vacio">No tienes nada apuntado este día.</p>
         </div>
 
@@ -583,9 +582,9 @@ onMounted(() => {
         </button>
       </section>
 
-      <div class="calendario__box calendario__box--formulario tarjeta-cristal">
+      <div class="calendario__box calendario__box--formulario">
         <form class="formulario calendario__form" @submit.prevent="guardarBloque">
-          <h2 class="titulo-seccion" data-icono="📅">Añadir un rato ocupado</h2>
+          <h2 class="titulo-seccion">Añadir un rato ocupado</h2>
 
           <label for="bloque-fecha">Día</label>
           <input id="bloque-fecha" v-model="fecha" type="date" :min="hoy" />
@@ -623,7 +622,9 @@ onMounted(() => {
             :maxlength="MAXIMO_MOTIVO"
             placeholder="Por ejemplo: Turno en el hospital"
           />
-
+          <p class="calendario__ayuda">
+            Escribe solo lo necesario: evita datos de salud o personales de otras personas.
+          </p>
           <p v-if="esNoche" class="calendario__ayuda" data-testid="aviso-noche">
             Este turno acaba al día siguiente: se apuntará en dos partes (hasta medianoche y desde medianoche).
           </p>
@@ -669,13 +670,13 @@ onMounted(() => {
         </form>
       </div>
 
-      <div v-if="SINCRONIZAR_CALENDARIO_ACTIVO" class="calendario__box calendario__box--formulario tarjeta-cristal">
+      <div v-if="SINCRONIZAR_CALENDARIO_ACTIVO" class="calendario__box calendario__box--formulario">
         <SincronizarCalendario @cambio="cargarBloques" />
       </div>
 
-      <div class="calendario__box calendario__box--formulario tarjeta-cristal">
+      <div class="calendario__box calendario__box--formulario">
         <section class="formulario calendario__importar">
-          <h2 class="titulo-seccion" data-icono="📥">Importar desde otro calendario</h2>
+          <h2 class="titulo-seccion">Importar desde otro calendario</h2>
           <p class="calendario__ayuda">
             Si ya apuntas tus turnos y citas en Google Calendar, Outlook o el calendario del móvil, exporta tu
             calendario como archivo .ics y súbelo aquí: se añadirán como ratos ocupados.
@@ -721,8 +722,11 @@ onMounted(() => {
 }
 
 .calendario h1 {
-  font-size: 1.8rem;
-  margin: 0 0 6px;
+  font-family: var(--font-display);
+  color: var(--color-accent-dark);
+  font-size: 2.6rem;
+  line-height: 1.1;
+  margin: 0 0 8px;
 }
 
 .calendario__subtitle {
@@ -730,24 +734,16 @@ onMounted(() => {
   margin: 0 0 24px;
 }
 
-/* El cristal, la sombra y la entrada vienen de la clase global tarjeta-cristal */
+/* Tarjetas blancas lisas, como en el prototipo */
 .calendario__box {
-  --borde-tarjeta: var(--color-accent);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  overflow: hidden;
   padding: 0;
 }
-
 .calendario__box--formulario {
   margin-top: 32px;
-}
-
-/* Las tarjetas con formulario no se levantan al pasar el ratón: se está escribiendo dentro */
-.calendario__box--formulario:hover {
-  transform: none;
-  box-shadow: var(--shadow-card);
-}
-
-.calendario__box--formulario::after {
-  display: none;
 }
 
 /* Etiquetas, campos y títulos de sección vienen de base.css (clases "formulario" y "titulo-seccion") */
@@ -893,8 +889,9 @@ onMounted(() => {
 .calendario__detalle {
   margin-top: 20px;
   padding: 20px 24px 24px;
-  --borde-tarjeta: var(--color-secondary);
-  --tinte-tarjeta: color-mix(in srgb, var(--color-secondary) 14%, transparent);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
 }
 
 .calendario__cabecera-dia {
@@ -910,7 +907,7 @@ onMounted(() => {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 1px solid var(--color-accent);
+  border: 1px solid var(--color-accent-dark);
   background-color: var(--color-white);
   color: var(--color-accent-dark);
   font-size: 1.5rem;
@@ -935,14 +932,16 @@ onMounted(() => {
   width: 60px;
   height: 60px;
   border-radius: var(--radius-input);
-  background-color: var(--color-accent);
+  background-color: var(--color-accent-dark);
   color: var(--color-white);
   font-size: 1.8rem;
   font-weight: bold;
 }
 
 .calendario__titulo-lista {
-  font-size: 1.2rem;
+  font-family: var(--font-display);
+  color: var(--color-accent-dark);
+  font-size: 1.3rem;
   margin: 0;
 }
 
@@ -989,10 +988,6 @@ onMounted(() => {
   text-align: center;
 }
 
-.calendario__vacio-icono {
-  font-size: 2rem;
-}
-
 .calendario__vacio-caja .calendario__vacio {
   margin: 0;
 }
@@ -1023,8 +1018,8 @@ onMounted(() => {
   gap: 16px;
   background-color: var(--color-white);
   border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
   border-left: 4px solid var(--color-info);
-  box-shadow: var(--shadow-card);
   padding: 14px 18px;
 }
 
@@ -1035,22 +1030,14 @@ onMounted(() => {
   gap: 2px;
   background-color: var(--color-white);
   border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
   border-left: 4px solid var(--color-secondary);
-  box-shadow: var(--shadow-card);
   padding: 14px 18px;
 }
 
 .calendario__servicio .calendario__tipo {
   background-color: var(--color-secondary-bg);
   color: var(--color-secondary);
-}
-
-.calendario__servicio .calendario__tipo::before {
-  content: "✔ ";
-}
-
-.calendario__bloque .calendario__tipo::before {
-  content: "⏸ ";
 }
 
 /* Etiqueta que dice qué es cada tarjeta: servicio aceptado o rato ocupado */

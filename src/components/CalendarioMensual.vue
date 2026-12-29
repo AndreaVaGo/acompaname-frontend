@@ -221,7 +221,7 @@ function descripcionDe(celda) {
   margin-bottom: 12px;
 }
 
-/* El mes va en coral y con la primera letra en mayúscula */
+/* El mes va en azul y con la primera letra en mayúscula */
 .calendario-mensual__titulo {
   margin: 0;
   font-size: 1.4rem;
@@ -234,7 +234,7 @@ function descripcionDe(celda) {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 1px solid var(--color-accent);
+  border: 1px solid var(--color-accent-dark);
   background-color: var(--color-white);
   color: var(--color-accent-dark);
   font-size: 1.5rem;
@@ -247,7 +247,7 @@ function descripcionDe(celda) {
 }
 
 .calendario-mensual__flecha:hover {
-  background-color: var(--color-accent);
+  background-color: var(--color-accent-dark);
   color: var(--color-white);
   transform: scale(1.1);
 }
@@ -346,9 +346,9 @@ function descripcionDe(celda) {
   color: var(--color-text-muted);
 }
 
-/* Hoy: el número va en un círculo coral */
+/* Hoy: el número va en un círculo azul */
 .calendario-mensual__dia--hoy {
-  border-color: var(--color-accent);
+  border-color: var(--color-accent-dark);
   font-weight: bold;
 }
 
@@ -359,14 +359,14 @@ function descripcionDe(celda) {
   min-width: 26px;
   height: 26px;
   border-radius: 50%;
-  background-color: var(--color-accent);
+  background-color: var(--color-accent-dark);
   color: var(--color-white);
 }
 
 /* El día abierto lleva un aro grueso, así no pierde el color que tenga */
 .calendario-mensual__dia--seleccionado,
 .calendario-mensual__dia--seleccionado:hover {
-  box-shadow: 0 0 0 3px var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-dark);
   font-weight: bold;
 }
 
@@ -438,7 +438,7 @@ function descripcionDe(celda) {
 }
 
 .calendario-mensual__hoy {
-  border: 1px solid var(--color-accent);
+  border: 1px solid var(--color-accent-dark);
   background-color: var(--color-white);
   color: var(--color-accent-dark);
   border-radius: var(--radius-input);
@@ -448,7 +448,7 @@ function descripcionDe(celda) {
 }
 
 .calendario-mensual__hoy:hover {
-  background-color: var(--color-accent);
+  background-color: var(--color-accent-dark);
   color: var(--color-white);
 }
 
