@@ -412,7 +412,7 @@ async function handleSubmit() {
   font-size: 0.9rem;
   padding: 10px 14px;
   border-radius: var(--radius-input);
-  margin: -4px 0 16px;
+  margin: 14px 0 16px;
 }
 
 /* Casilla de términos y privacidad */

@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, onMounted } from "vue";
-import { useRouter } from "vue-router";
+import { useRouter, RouterLink } from "vue-router";
 import { useAuthStore } from "../../stores/auth";
 import UsuarioRepository from "@/repositories/UsuarioRepository";
 import { mensajeDeError } from "@/utils/mensajeDeError";
@@ -31,25 +31,6 @@ onMounted(async () => {
     cargando.value = false;
   }
 });
-
-// Derecho de supresión (RGPD): primero se pide confirmar y después el servidor anonimiza la cuenta
-const confirmandoBorrado = ref(false);
-const borrando = ref(false);
-const errorBorrado = ref("");
-
-async function eliminarCuenta() {
-  borrando.value = true;
-  errorBorrado.value = "";
-  try {
-    await usuarioRepository.eliminar(authStore.id);
-    authStore.logout();
-    router.push("/");
-  } catch (err) {
-    errorBorrado.value = mensajeDeError(err, "No se pudo eliminar la cuenta.");
-  } finally {
-    borrando.value = false;
-  }
-}
 
 function cerrarSesion() {
   authStore.logout();
@@ -87,46 +68,9 @@ function cerrarSesion() {
     <section class="mi-perfil__box mi-perfil__cuenta" data-testid="zona-cuenta">
       <h2 class="mi-perfil__seccion">Tu cuenta y tus datos</h2>
       <p>
-        Puedes descargar todo lo que guardamos de ti desde «Cambiar contraseña».
-        Si quieres dejar Xuntinos, puedes eliminar tu cuenta: tus datos personales
-        se anonimizan y no se pueden recuperar. Más información en la
-        <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a>.
+        Para cambiar tus datos, descargarlos o eliminar tu cuenta, entra en
+        <RouterLink to="/editar-datos">Editar mis datos</RouterLink>.
       </p>
-
-      <button
-        v-if="!confirmandoBorrado"
-        id="mi-perfil-eliminar"
-        type="button"
-        class="btn mi-perfil__eliminar"
-        @click="confirmandoBorrado = true"
-      >
-        Eliminar mi cuenta
-      </button>
-
-      <div v-else class="mi-perfil__confirmar" role="alert">
-        <p><strong>¿Seguro que quieres eliminar tu cuenta?</strong> Esta acción no se puede deshacer.</p>
-        <div class="mi-perfil__confirmar-botones">
-          <button
-            id="mi-perfil-confirmar-eliminar"
-            type="button"
-            class="btn mi-perfil__eliminar"
-            :disabled="borrando"
-            @click="eliminarCuenta"
-          >
-            Sí, eliminar mi cuenta
-          </button>
-          <button
-            id="mi-perfil-cancelar-eliminar"
-            type="button"
-            class="btn btn--secondary"
-            :disabled="borrando"
-            @click="confirmandoBorrado = false"
-          >
-            Cancelar
-          </button>
-        </div>
-      </div>
-      <p v-if="errorBorrado" class="mi-perfil__error" role="alert">{{ errorBorrado }}</p>
     </section>
 
     <div class="mi-perfil__acciones">
@@ -257,41 +201,9 @@ function cerrarSesion() {
 }
 
 .mi-perfil__cuenta a {
+  font-weight: bold;
   color: var(--color-accent-dark);
   text-decoration: underline;
-}
-
-.mi-perfil__eliminar {
-  align-self: flex-start;
-  background-color: var(--color-white);
-  color: var(--color-error);
-  border: 2px solid var(--color-error);
-  font-weight: bold;
-}
-
-.mi-perfil__confirmar {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 16px 18px;
-  background-color: var(--color-error-bg);
-  border: 1px solid var(--color-error-border);
-  border-radius: var(--radius-input);
-
-  & p {
-    color: var(--color-text);
-  }
-}
-
-.mi-perfil__confirmar-botones {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.mi-perfil__error {
-  color: var(--color-error);
-  font-weight: bold;
 }
 
 /* Cerrar sesión va aparte, a todo el ancho */

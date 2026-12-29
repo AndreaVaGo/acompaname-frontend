@@ -106,7 +106,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="chat pantalla">
+  <div class="chat">
     <RouterLink :to="volverA" class="chat__volver">← Volver a mis solicitudes</RouterLink>
 
     <header class="chat__header">
@@ -118,7 +118,7 @@ onBeforeUnmount(() => {
 
     <p v-if="cargando" class="chat__cargando">Cargando mensajes…</p>
 
-    <div v-else class="chat__caja tarjeta-cristal">
+    <div v-else class="chat__caja">
       <ul ref="lista" class="chat__mensajes" aria-live="polite" aria-label="Mensajes">
         <li v-if="mensajes.length === 0" class="chat__vacio">
           Todavía no hay mensajes. ¡Escribe el primero!
@@ -187,8 +187,11 @@ onBeforeUnmount(() => {
 
 .chat__header {
   & h1 {
-    font-size: 1.6rem;
-    margin-bottom: 6px;
+    font-family: var(--font-display);
+    color: var(--color-accent-dark);
+    font-size: 2.2rem;
+    line-height: 1.1;
+    margin-bottom: 8px;
   }
 
   & p {
@@ -211,22 +214,15 @@ onBeforeUnmount(() => {
   color: var(--color-text-muted);
 }
 
-/* El cristal y la sombra vienen de la clase global tarjeta-cristal. En un chat la caja no debe
-   moverse ni brillar al pasar el ratón, porque se está escribiendo dentro */
+/* Caja blanca lisa, como en el prototipo: en un chat no se mueve, porque se está escribiendo dentro */
 .chat__caja {
   display: flex;
   flex-direction: column;
   padding: 0;
-  --borde-tarjeta: var(--color-secondary);
-}
-
-.chat__caja:hover {
-  transform: none;
-  box-shadow: var(--shadow-card);
-}
-
-.chat__caja::after {
-  display: none;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  overflow: hidden;
 }
 
 .chat__mensajes {
@@ -239,7 +235,6 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  background: linear-gradient(180deg, var(--color-secondary-bg), transparent 160px);
 }
 
 .chat__vacio {
@@ -261,10 +256,9 @@ onBeforeUnmount(() => {
 
 .chat__mensaje--mio {
   align-self: flex-end;
-  background: linear-gradient(135deg, var(--color-accent-bg), rgba(227, 169, 47, 0.28));
+  background-color: var(--color-accent-bg);
   border-color: var(--color-accent);
   border-radius: 16px 16px 4px 16px;
-  box-shadow: 0 2px 6px rgba(227, 169, 47, 0.2);
 }
 
 .chat__autor {
