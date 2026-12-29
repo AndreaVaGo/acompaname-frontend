@@ -38,8 +38,7 @@ function enviar() {
 
 <template>
   <form class="formulario codigo" @submit.prevent="enviar">
-    <span class="codigo__sobre" aria-hidden="true">✉️</span>
-    <h2 class="titulo-seccion" data-icono="🔐">Revisa tu correo</h2>
+    <h2 class="codigo__titulo">Revisa tu correo</h2>
     <p class="codigo__texto">
       Te hemos enviado un código de 6 cifras<span v-if="correo"> a <strong>{{ correo }}</strong></span>.
       Caduca en unos minutos.
@@ -88,27 +87,13 @@ function enviar() {
   text-align: center;
 }
 
-/* El sobre llega desde arriba con un pequeño rebote y luego flota despacio */
-.codigo__sobre {
-  display: inline-block;
-  font-size: 2.6rem;
-  animation:
-    sobre-llega 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) backwards,
-    sobre-flota 3s ease-in-out 0.7s infinite;
-}
-
-@keyframes sobre-llega {
-  from {
-    opacity: 0;
-    translate: 0 -40px;
-    rotate: -12deg;
-  }
-}
-
-@keyframes sobre-flota {
-  50% {
-    translate: 0 -5px;
-  }
+.codigo__titulo {
+  font-family: var(--font-display);
+  color: var(--color-accent-dark);
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 0 0 10px;
 }
 
 .codigo__texto {
@@ -142,10 +127,10 @@ function enviar() {
     box-shadow var(--dur-fast) var(--ease-out);
 }
 
-/* Al escribir una cifra, la casilla "salta" un poco y se tiñe de verde */
+/* Al escribir una cifra, la casilla "salta" un poco y se tiñe de azul */
 .codigo__casilla--llena {
-  border-color: var(--color-secondary);
-  background-color: var(--color-secondary-bg);
+  border-color: var(--color-accent-dark);
+  background-color: var(--color-info-bg);
   animation: casilla-pop 0.25s var(--ease-out);
 }
 
@@ -189,7 +174,11 @@ function enviar() {
 
 .codigo .btn {
   width: 100%;
+  min-height: 54px;
   padding: 14px;
+  border-radius: 14px;
+  font-size: 1.1rem;
+  font-weight: bold;
 }
 
 .codigo__volver {
