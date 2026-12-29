@@ -30,9 +30,9 @@ describe("pantallas · diseño", () => {
     expect(base).toContain("var(--tinte-tarjeta, transparent)");
   });
 
-  test("cada estado del historial tiene su velo de color y su icono", () => {
-    expect(historial.match(/--tinte-tarjeta:/g).length).toBe(2);
-    expect(historial).toContain('content: "🎉 "');
+  test("el historial no usa velos de color ni emojis en el estado", () => {
+    expect(historial).not.toContain("--tinte-tarjeta");
+    expect(historial).not.toContain("🎉");
   });
 
   test("Mi perfil tiene el avatar azul liso y el título en Fraunces", () => {
@@ -42,17 +42,19 @@ describe("pantallas · diseño", () => {
     expect(miPerfil).toContain("font-family: var(--font-display)");
   });
 
-  test("el historial usa el fondo y las tarjetas de cristal globales", () => {
-    expect(historial).toContain('class="historial pantalla"');
-    expect(historial).toContain('class="historial__card tarjeta-cristal"');
+  test("el historial usa tarjetas blancas lisas, sin el fondo ni el cristal globales", () => {
+    expect(historial).toContain('class="historial"');
+    expect(historial).toContain('class="historial__card"');
+    expect(historial).not.toContain("tarjeta-cristal");
+    expect(historial).not.toContain("pantalla");
   });
 
-  test("las tarjetas del historial entran una tras otra y siguen al ratón", () => {
-    expect(historial).toContain(":style=\"{ '--i': Math.min(indice, 8) }\"");
-    expect(historial).toContain('@mousemove="moverFoco"');
+  test("las tarjetas del historial no siguen al ratón", () => {
+    expect(historial).not.toContain("moverFoco");
+    expect(historial).not.toContain("@mousemove");
   });
 
   test("el color de la línea de arriba de cada tarjeta depende del estado", () => {
-    expect(historial).toContain("--borde-tarjeta: var(--color-info)");
+    expect(historial).toMatch(/\.historial__card--completada\s*\{[^}]*border-top-color: var\(--color-info\)/);
   });
 });
