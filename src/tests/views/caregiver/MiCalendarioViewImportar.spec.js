@@ -216,29 +216,18 @@ describe("MiCalendarioView · importar calendario", () => {
   });
 });
 
-// ACOM-236: la sección de sincronizar con un calendario externo está en Mi calendario
+// ACOM-236 / ACOM-312: en la beta la sincronización con un calendario externo está escondida
 describe("MiCalendarioView · sincronizar calendario", () => {
-  test("enseña la sección para vincular un calendario", async () => {
+  test("no enseña la sección para vincular un calendario externo", async () => {
     const wrapper = await montarVista();
 
-    expect(wrapper.text()).toContain("Sincronizar con otro calendario");
-    expect(wrapper.find("#calendario-url").exists()).toBe(true);
+    expect(wrapper.text()).not.toContain("Sincronizar con otro calendario");
+    expect(wrapper.find("#calendario-url").exists()).toBe(false);
   });
 
-  test("al vincular, vuelve a cargar los ratos ocupados", async () => {
+  test("sigue enseñando la importación de un archivo .ics", async () => {
     const wrapper = await montarVista();
-    vi.spyOn(BloqueOcupadoRepository.prototype, "vincularCalendario").mockResolvedValue({
-      vinculado: true,
-      ultimaSincronizacion: null,
-      ultimoError: null,
-    });
-    const getMios = BloqueOcupadoRepository.prototype.getMios;
-    getMios.mockClear();
 
-    await wrapper.find("#calendario-url").setValue("https://calendar.google.com/x.ics");
-    await wrapper.find("#vincular").trigger("click");
-    await flushPromises();
-
-    expect(getMios).toHaveBeenCalledTimes(1);
+    expect(wrapper.find("#calendario-archivo").exists()).toBe(true);
   });
 });

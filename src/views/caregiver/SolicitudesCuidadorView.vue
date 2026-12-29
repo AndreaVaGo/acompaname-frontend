@@ -5,8 +5,6 @@ import SolicitudRepository from "@/repositories/SolicitudRepository";
 import MensajeRepository from "@/repositories/MensajeRepository";
 import { mensajeDeError } from "@/utils/mensajeDeError";
 import { usarSolicitudesPaginadas } from "@/utils/solicitudesPaginadas";
-import { moverFoco } from "@/utils/focoTarjeta";
-
 const solicitudRepository = new SolicitudRepository();
 const mensajeRepository = new MensajeRepository();
 const cargando = ref(true);
@@ -73,7 +71,7 @@ async function completar(id) {
 </script>
 
 <template>
-  <div class="solicitudes pantalla">
+  <div class="solicitudes">
     <header class="solicitudes__header">
       <h1>Solicitudes recibidas</h1>
       <p>Solicitudes que las familias te han enviado.</p>
@@ -83,10 +81,8 @@ async function completar(id) {
 
     <div class="solicitudes__grid">
       <SolicitudCard
-        v-for="(solicitud, indice) in solicitudes"
+        v-for="solicitud in solicitudes"
         :key="solicitud.id"
-        :style="{ '--i': Math.min(indice, 8) }"
-        @mousemove="moverFoco"
         :solicitud="solicitud"
         :nombreMostrado="solicitud.familiaNombre"
         :mostrarAcciones="true"
@@ -124,8 +120,11 @@ async function completar(id) {
 
 .solicitudes__header {
   & h1 {
-    font-size: 1.8rem;
-    margin-bottom: 6px;
+    font-family: var(--font-display);
+    color: var(--color-accent-dark);
+    font-size: 2.6rem;
+    line-height: 1.1;
+    margin-bottom: 8px;
   }
 
   & p {
