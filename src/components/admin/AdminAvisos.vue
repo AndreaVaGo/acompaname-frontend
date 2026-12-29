@@ -1,4 +1,5 @@
 <script setup>
+import { PAGOS_ACTIVOS, VERIFICACIONES_ACTIVAS } from "@/utils/funcionesBeta";
 import { computed } from "vue";
 
 // Bloque «Requieren atención»: solo enseña los avisos que tienen algo que contar
@@ -59,10 +60,10 @@ const frases = computed(() => {
   if (props.avisos.pendientesVencidas > 0) {
     lista.push(textoVencidas(props.avisos.pendientesVencidas));
   }
-  if (props.avisos.pagosSinCobrarMasDeUnaSemana > 0) {
+  if (PAGOS_ACTIVOS && props.avisos.pagosSinCobrarMasDeUnaSemana > 0) {
     lista.push(textoPagos(props.avisos.pagosSinCobrarMasDeUnaSemana));
   }
-  if (props.avisos.verificacionesPendientes > 0) {
+  if (VERIFICACIONES_ACTIVAS && props.avisos.verificacionesPendientes > 0) {
     lista.push(textoVerificaciones(props.avisos.verificacionesPendientes));
   }
   if (props.avisos.sugerenciasUltimaSemana > 0) {
@@ -82,7 +83,9 @@ const hayPendientes = computed(() => {
   );
 });
 
-const hayVerificaciones = computed(() => props.avisos.verificacionesPendientes > 0);
+const hayVerificaciones = computed(
+  () => VERIFICACIONES_ACTIVAS && props.avisos.verificacionesPendientes > 0,
+);
 const haySugerencias = computed(() => props.avisos.sugerenciasUltimaSemana > 0);
 const hayUsuariosNuevos = computed(() => props.avisos.usuariosNuevosUltimaSemana > 0);
 </script>

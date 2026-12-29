@@ -1,4 +1,5 @@
 <script setup>
+import { PAGOS_ACTIVOS } from "@/utils/funcionesBeta";
 import { computed } from "vue";
 import { formatearEuros } from "@/utils/formatearEuros";
 
@@ -46,7 +47,7 @@ const valoracion = computed(() => {
       <div class="admin-tarjetas__numero">{{ totalSolicitudes }}</div>
     </div>
 
-    <div class="admin-tarjetas__tarjeta admin-tarjetas__tarjeta--verde">
+    <div v-if="PAGOS_ACTIVOS" class="admin-tarjetas__tarjeta admin-tarjetas__tarjeta--verde">
       <div class="admin-tarjetas__nombre">Ingresos cobrados</div>
       <div class="admin-tarjetas__numero">
         {{ formatearEuros(estadisticas.ingresosCobrados) }}

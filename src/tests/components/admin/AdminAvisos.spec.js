@@ -1,6 +1,14 @@
-import { describe, test, expect } from 'vitest'
+import { describe, test, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import AdminAvisos from '../../../components/admin/AdminAvisos.vue'
+
+// Estos tests comprueban pagos y verificaciones, que en la beta están escondidos:
+// se encienden los interruptores solo aquí. Lo que se ve con ellos apagados se prueba en AdminBeta.spec.js.
+vi.mock('@/utils/funcionesBeta', async (importOriginal) => ({
+  ...(await importOriginal()),
+  PAGOS_ACTIVOS: true,
+  VERIFICACIONES_ACTIVAS: true,
+}))
 
 function montar(proximas, vencidas, pagos, verificaciones = 0, sugerencias = 0, usuarios = 0) {
   return mount(AdminAvisos, {
