@@ -1,7 +1,7 @@
 <script setup>
 // Fila de botones para filtrar (por estado o por rol) del panel de administración.
 // Cada opción es { valor, nombre, color } y, si quiere contador, también { cuenta }.
-// color puede ser: neutro, naranja, verde, azul o gris (los mismos colores que las píldoras).
+// color puede ser: neutro, marino, naranja, verde, azul o gris (los mismos colores que las píldoras).
 // elegido es el valor que está marcado ("" = Todos). Al pulsar un botón avisa con "elegir".
 defineProps({
   opciones: { type: Array, required: true },
@@ -108,10 +108,20 @@ const emit = defineEmits(["elegir"]);
   --cuenta-activa: var(--color-info);
 }
 
-/* En los colores el contador no activo lleva el fondo del color */
-.admin-filtros__boton--naranja .admin-filtros__cuenta,
-.admin-filtros__boton--verde .admin-filtros__cuenta,
-.admin-filtros__boton--azul .admin-filtros__cuenta {
+/* Marino: el azul de la marca, para el botón «Todos» */
+.admin-filtros__boton--marino {
+  --letra: var(--color-accent-dark);
+  --fondo: var(--color-info-bg);
+  --borde: var(--color-accent-dark);
+  --cuenta-activa: var(--color-accent-dark);
+}
+
+/* En los colores el contador no activo lleva el fondo del color;
+   el activo mantiene la letra blanca sobre su círculo de color */
+.admin-filtros__boton--naranja:not(.admin-filtros__boton--activo) .admin-filtros__cuenta,
+.admin-filtros__boton--verde:not(.admin-filtros__boton--activo) .admin-filtros__cuenta,
+.admin-filtros__boton--azul:not(.admin-filtros__boton--activo) .admin-filtros__cuenta,
+.admin-filtros__boton--marino:not(.admin-filtros__boton--activo) .admin-filtros__cuenta {
   color: inherit;
 }
 </style>

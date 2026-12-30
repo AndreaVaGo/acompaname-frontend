@@ -102,50 +102,23 @@
   font-family: var(--font-display);
 }
 
-/* Cabecera de la tabla con un fondo suave del color de la sección */
+/* Tabla limpia: la cabecera es solo texto suave con una línea fina debajo
+   y entre fila y fila hay otra línea fina, sin cajas ni colores de fondo */
 .admin-panel .admin-tabla th {
-  background-color: color-mix(in srgb, var(--admin-color, var(--color-accent)) 12%, transparent);
-  color: var(--color-text);
-  border-bottom: 2px solid var(--admin-color, var(--color-accent));
-}
-
-.admin-panel .admin-tabla th:first-child {
-  border-top-left-radius: var(--radius-input);
-}
-
-.admin-panel .admin-tabla th:last-child {
-  border-top-right-radius: var(--radius-input);
-}
-
-/* Cada fila es una tarjeta suelta: hay un hueco entre ellas y cada una tiene su borde fino
-   por los cuatro lados, así se lee una línea sin mezclarla con la de al lado */
-.admin-panel .admin-tabla table {
-  border-collapse: separate;
-  border-spacing: 0 10px;
+  background-color: transparent;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .admin-panel .admin-tabla td {
-  background-color: var(--color-white);
-  border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
-  transition:
-    background-color var(--dur-med) var(--ease-out),
-    box-shadow var(--dur-med) var(--ease-out);
-}
-
-.admin-panel .admin-tabla td:first-child {
-  border-left: 1px solid var(--color-border);
-  border-radius: var(--radius-input) 0 0 var(--radius-input);
-}
-
-.admin-panel .admin-tabla td:last-child {
-  border-right: 1px solid var(--color-border);
-  border-radius: 0 var(--radius-input) var(--radius-input) 0;
+  transition: background-color var(--dur-med) var(--ease-out);
 }
 
 @media (hover: hover) {
   .admin-panel .admin-tabla tbody tr:hover td {
-    background-color: color-mix(in srgb, var(--admin-color, var(--color-accent)) 14%, white);
+    background-color: color-mix(in srgb, var(--admin-color, var(--color-accent)) 8%, white);
   }
 }
 
