@@ -6,6 +6,8 @@ const emojis = /[\u{1F300}-\u{1FAFF}\u{2B50}]/u;
 const archivos = [
   "src/components/admin/AdminSugerencias.vue",
   "src/components/SolicitudCard.vue",
+  "src/views/common/HistorialView.vue",
+  "src/views/family/ConfirmacionView.vue",
   "src/views/caregiver/EditarPerfilView.vue",
   "src/views/family/BuscarView.vue",
   "src/views/family/PerfilCuidadorView.vue",
