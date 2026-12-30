@@ -5,7 +5,6 @@ import EtiquetaCuidado from "@/components/EtiquetaCuidado.vue";
 import FichajeServicio from "@/components/FichajeServicio.vue";
 import { nombreGrupo } from "@/utils/catalogoGrupos";
 import { PAGOS_ACTIVOS } from "@/utils/funcionesBeta";
-import { iconoTipo } from "@/utils/nombreTipo";
 import {
   listaDePersonas,
   nombresDePersonas,
@@ -94,7 +93,7 @@ const avisoDireccion = computed(
 
     <ul class="solicitudes__detalles">
       <li class="solicitudes__tipo">
-        {{ iconoTipo(solicitud.tipoCuidado) }} {{ solicitud.tipoCuidado }}
+        {{ solicitud.tipoCuidado }}
       </li>
       <li v-if="textoGrupos(solicitud)" class="solicitudes__grupo">
         
@@ -176,7 +175,7 @@ const avisoDireccion = computed(
           <p class="solicitudes__bloque-titulo">Cuándo y qué tipo</p>
           <ul class="solicitudes__detalles solicitudes__detalles--modal">
             <li>
-              {{ iconoTipo(solicitud.tipoCuidado) }} {{ solicitud.tipoCuidado }}
+              {{ solicitud.tipoCuidado }}
             </li>
             <li v-if="textoGrupos(solicitud)">
               
