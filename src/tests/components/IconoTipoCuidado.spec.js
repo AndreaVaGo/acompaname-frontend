@@ -37,7 +37,7 @@ describe("Icono del tipo de cuidado", () => {
     expect(texto).not.toContain("🏥");
   });
 
-  test("en el panel de administración la píldora del tipo lleva su icono", () => {
+  test("en el panel de administración la píldora del tipo va sin icono, solo con su nombre", () => {
     const wrapper = mount(AdminSolicitudes, {
       props: {
         solicitudes: [
@@ -63,10 +63,12 @@ describe("Icono del tipo de cuidado", () => {
         estado: "",
       },
     });
-    const iconos = wrapper
-      .findAll("[data-icono]")
-      .map((e) => e.attributes("data-icono"));
+    const texto = wrapper.text();
 
-    expect(iconos).toEqual(expect.arrayContaining(["🏥", "🏠"]));
+    expect(wrapper.findAll("[data-icono]")).toHaveLength(0);
+    expect(texto).toContain("Hospitalario");
+    expect(texto).toContain("Domicilio");
+    expect(texto).not.toContain("🏥");
+    expect(texto).not.toContain("🏠");
   });
 });
