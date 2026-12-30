@@ -120,16 +120,21 @@ describe("Panel de administración · secciones", () => {
     expect(bloque).not.toContain("animation");
   });
 
-  test("las tablas del panel tienen cabecera con color y filas que se iluminan", () => {
+  test("las tablas del panel tienen cabecera discreta y filas que se iluminan", () => {
     expect(estilosTabla).toContain(".admin-panel .admin-tabla th {");
     expect(estilosTabla).toContain(".admin-panel .admin-tabla tbody tr:hover td");
   });
 
-  test("cada fila de las tablas es una tarjeta suelta con hueco entre ellas", () => {
-    expect(estilosTabla).toContain("border-spacing: 0 10px");
-    expect(estilosTabla).toContain(".admin-panel .admin-tabla td:first-child {");
-    expect(estilosTabla).not.toContain("border-left: 5px");
-    expect(estilosTabla).toMatch(/td:last-child\s*\{\s*border-right: 1px solid var\(--color-border\)/);
+  test("las tablas son planas: una línea fina entre filas, sin tarjetas sueltas ni huecos", () => {
+    const escritorio = estilosTabla.slice(
+      estilosTabla.indexOf(".admin-panel .admin-tabla th {"),
+      estilosTabla.indexOf("/* En el móvil cada fila es una tarjeta blanca */"),
+    );
+
+    expect(escritorio).toMatch(/\.admin-panel \.admin-tabla td \{[^}]*border-bottom: 1px solid var\(--color-border\)/);
+    expect(escritorio).toMatch(/\.admin-panel \.admin-tabla th \{[^}]*background-color: transparent/);
+    expect(estilosTabla).not.toContain("border-spacing: 0 10px");
+    expect(escritorio).not.toContain("border-radius");
     expect(estilosTabla).not.toContain("rgba(255, 255, 255");
   });
 });

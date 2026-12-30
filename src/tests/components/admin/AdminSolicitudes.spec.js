@@ -136,14 +136,17 @@ describe('AdminSolicitudes', () => {
   })
 })
 
-// Pulsa una flecha de la cabecera de una columna: direccion es 'asc' (▲) o 'desc' (▼)
-function pulsarFlecha(wrapper, nombre, direccion) {
+// Pulsa el nombre de una columna hasta que la tabla queda ordenada como se pide:
+// direccion es 'asc' (▲) o 'desc' (▼); el primer clic ordena de menor a mayor y el siguiente al revés
+async function pulsarFlecha(wrapper, nombre, direccion) {
   const cabecera = wrapper
     .findAll('th')
     .find((th) => th.find('.admin-cabecera-orden__texto').text() === nombre)
-  return cabecera.find(`button[data-direccion="${direccion}"]`).trigger('click')
+  const buscado = direccion === 'asc' ? 'ascending' : 'descending'
+  for (let i = 0; i < 2 && cabecera.attributes('aria-sort') !== buscado; i++) {
+    await cabecera.find('button').trigger('click')
+  }
 }
-
 function familias(wrapper) {
   return wrapper.findAll('tbody tr').map((fila) => fila.find('td[data-label="Familia"]').text())
 }
