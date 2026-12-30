@@ -116,11 +116,12 @@ const emit = defineEmits(["elegir"]);
   --cuenta-activa: var(--color-accent-dark);
 }
 
-/* En los colores el contador no activo lleva el fondo del color */
-.admin-filtros__boton--naranja .admin-filtros__cuenta,
-.admin-filtros__boton--verde .admin-filtros__cuenta,
-.admin-filtros__boton--azul .admin-filtros__cuenta,
-.admin-filtros__boton--marino .admin-filtros__cuenta {
+/* En los colores el contador no activo lleva el fondo del color;
+   el activo mantiene la letra blanca sobre su círculo de color */
+.admin-filtros__boton--naranja:not(.admin-filtros__boton--activo) .admin-filtros__cuenta,
+.admin-filtros__boton--verde:not(.admin-filtros__boton--activo) .admin-filtros__cuenta,
+.admin-filtros__boton--azul:not(.admin-filtros__boton--activo) .admin-filtros__cuenta,
+.admin-filtros__boton--marino:not(.admin-filtros__boton--activo) .admin-filtros__cuenta {
   color: inherit;
 }
 </style>
