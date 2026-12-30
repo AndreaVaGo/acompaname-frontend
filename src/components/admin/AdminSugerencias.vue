@@ -13,7 +13,7 @@ const props = defineProps({
 
 // Cada grupo lleva el color de su rol
 const GRUPOS = [
-  { valor: "", nombre: "Todas", color: "neutro" },
+  { valor: "", nombre: "Todas", color: "marino" },
   { valor: "FAMILIA", nombre: "Familias", color: "verde" },
   { valor: "CUIDADOR", nombre: "Personas cuidadoras", color: "naranja" },
 ];
