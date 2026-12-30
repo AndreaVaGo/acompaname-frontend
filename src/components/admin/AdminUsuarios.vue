@@ -19,7 +19,7 @@ const emit = defineEmits(["cambiarActivo"]);
 
 // Cada grupo lleva el color de su rol
 const GRUPOS = [
-  { valor: "", nombre: "Todos", color: "neutro" },
+  { valor: "", nombre: "Todos", color: "marino" },
   { valor: "FAMILIA", nombre: "Familias", color: "verde" },
   { valor: "CUIDADOR", nombre: "Personas cuidadoras", color: "naranja" },
   { valor: "ADMIN", nombre: "Administradores", color: "azul" },
@@ -348,13 +348,10 @@ function esMiCuenta(usuario, idPropio) {
     width: 100%;
   }
 
-  /* En el móvil el email va debajo de su etiqueta para tener todo el ancho */
+  /* En el móvil el email va a la derecha, como el resto de valores, y se parte si es muy largo */
   .admin-usuarios__celda-email {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
     min-width: 0;
-    text-align: left;
+    text-align: right;
   }
 }
 </style>
