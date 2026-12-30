@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed } from "vue";
 import { formatearFecha } from "@/utils/formatearFecha";
-import { nombreTipo, colorTipo, iconoTipo } from "@/utils/nombreTipo";
+import { nombreTipo, colorTipo } from "@/utils/nombreTipo";
 import AdminFiltros from "@/components/admin/AdminFiltros.vue";
 import AdminPildora from "@/components/admin/AdminPildora.vue";
 import AdminCabeceraOrden from "@/components/admin/AdminCabeceraOrden.vue";
@@ -112,10 +112,7 @@ function cambiarOrden(nuevoOrden) {
         <tbody>
           <tr v-for="solicitud in solicitudesOrdenadas" :key="solicitud.id">
             <td data-label="Tipo">
-              <AdminPildora
-                :color="colorTipo(solicitud.tipoCuidado)"
-                :data-icono="iconoTipo(solicitud.tipoCuidado)"
-              >
+              <AdminPildora :color="colorTipo(solicitud.tipoCuidado)">
                 {{ nombreTipo(solicitud.tipoCuidado) }}
               </AdminPildora>
             </td>
@@ -164,12 +161,8 @@ function cambiarOrden(nuevoOrden) {
   color: var(--color-text-muted);
 }
 
-/* Fecha en una pastilla suave y en negrita */
+/* Fecha en texto normal; los números tienen todos el mismo ancho para que se lean en columna */
 .admin-solicitudes__fecha {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: var(--radius-input);
-  background-color: color-mix(in srgb, var(--admin-color) 12%, white);
-  font-weight: bold;
+  font-variant-numeric: tabular-nums;
 }
 </style>
