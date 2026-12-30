@@ -1,12 +1,13 @@
 <script setup>
 import { computed } from "vue";
 
-// Cabecera de columna con dos flechitas para ordenar la tabla:
-// ▲ ordena de menor a mayor (de la A a la Z) y ▼ al revés. Un clic y listo.
+// Cabecera de columna que ordena la tabla al pulsar su nombre:
+// la primera vez de menor a mayor (de la A a la Z) y las siguientes alternando al revés.
+// Una sola flecha enseña cómo está ordenada la columna (▲ o ▼); si no lo está, sale ⇅ apagada.
 // - etiqueta: el texto de la columna
 // - clave: cómo se llama esta columna en el orden (por ejemplo "fecha")
 // - orden: { clave, direccion } con el orden actual de la tabla
-// Al pulsar una flecha avisa con "ordenar" y el nuevo orden { clave, direccion }.
+// Al pulsar avisa con "ordenar" y el nuevo orden { clave, direccion }.
 const props = defineProps({
   etiqueta: { type: String, required: true },
   clave: { type: String, required: true },
@@ -25,85 +26,72 @@ const ariaSort = computed(() => {
   return props.orden.direccion === "asc" ? "ascending" : "descending";
 });
 
-// Una flecha está encendida si la tabla está ordenada por esta columna y en ese sentido
-function encendida(direccion) {
-  return activa.value && props.orden.direccion === direccion;
-}
+// La flecha que se ve: la de la dirección actual, o ⇅ si la tabla no está ordenada por esta columna
+const flecha = computed(() => {
+  if (!activa.value) {
+    return "⇅";
+  }
+  return props.orden.direccion === "asc" ? "▲" : "▼";
+});
 
-function ordenar(direccion) {
+// Si ya está de menor a mayor, el siguiente clic la pone al revés; en cualquier otro caso, de menor a mayor
+function ordenar() {
+  const direccion = activa.value && props.orden.direccion === "asc" ? "desc" : "asc";
   emit("ordenar", { clave: props.clave, direccion: direccion });
 }
 </script>
 
 <template>
   <th class="admin-cabecera-orden" :aria-sort="ariaSort">
-    <span class="admin-cabecera-orden__contenido">
+    <button type="button" class="admin-cabecera-orden__boton" @click="ordenar">
       <span class="admin-cabecera-orden__texto">{{ etiqueta }}</span>
-      <span class="admin-cabecera-orden__flechas">
-        <button
-          type="button"
-          class="admin-cabecera-orden__flecha"
-          :class="{ 'admin-cabecera-orden__flecha--activa': encendida('asc') }"
-          data-direccion="asc"
-          :aria-label="`Ordenar ${etiqueta} de menor a mayor`"
-          :aria-pressed="encendida('asc')"
-          @click="ordenar('asc')"
-        >
-          ▲
-        </button>
-        <button
-          type="button"
-          class="admin-cabecera-orden__flecha"
-          :class="{ 'admin-cabecera-orden__flecha--activa': encendida('desc') }"
-          data-direccion="desc"
-          :aria-label="`Ordenar ${etiqueta} de mayor a menor`"
-          :aria-pressed="encendida('desc')"
-          @click="ordenar('desc')"
-        >
-          ▼
-        </button>
-      </span>
-    </span>
+      <span
+        class="admin-cabecera-orden__flecha"
+        :class="{ 'admin-cabecera-orden__flecha--activa': activa }"
+        aria-hidden="true"
+        >{{ flecha }}</span
+      >
+    </button>
   </th>
 </template>
 
 <style scoped>
-.admin-cabecera-orden__contenido {
+/* El nombre de la columna es el botón: sin aspecto de botón, con la letra de la cabecera */
+.admin-cabecera-orden__boton {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-}
-
-.admin-cabecera-orden__flechas {
-  display: inline-flex;
-  gap: 3px;
-}
-
-/* Cada flecha es una cajita redonda del color de la sección:
-   apagada (tono suave) y encendida (color pleno con la flecha blanca) */
-.admin-cabecera-orden__flecha {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  padding: 0;
+  gap: 6px;
+  padding: 2px 0;
   border: none;
-  border-radius: 50%;
-  background-color: color-mix(in srgb, var(--admin-color, var(--color-accent)) 18%, white);
-  color: var(--admin-color, var(--color-accent));
-  font-size: 0.7rem;
-  line-height: 1;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
   cursor: pointer;
 }
 
-.admin-cabecera-orden__flecha:hover {
-  background-color: color-mix(in srgb, var(--admin-color, var(--color-accent)) 40%, white);
+.admin-cabecera-orden__boton:focus-visible {
+  outline: 2px solid var(--color-accent-dark);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
-.admin-cabecera-orden__flecha--activa,
-.admin-cabecera-orden__flecha--activa:hover {
-  background-color: var(--admin-color, var(--color-accent));
-  color: var(--color-white);
+/* Apagada (tono suave) y, si la tabla está ordenada por esta columna, del color de la sección */
+.admin-cabecera-orden__flecha {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  line-height: 1;
+  opacity: 0.6;
+}
+
+.admin-cabecera-orden__flecha--activa {
+  color: var(--admin-color, var(--color-accent-dark));
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .admin-cabecera-orden__boton:hover .admin-cabecera-orden__flecha {
+    opacity: 1;
+  }
 }
 </style>
