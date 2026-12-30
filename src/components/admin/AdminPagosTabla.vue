@@ -21,7 +21,7 @@ const emit = defineEmits(["cambiarEstado"]);
 
 // Cada estado lleva el color de su píldora
 const ESTADOS = [
-  { valor: "", nombre: "Todos", color: "neutro" },
+  { valor: "", nombre: "Todos", color: "marino" },
   { valor: "PENDIENTE", nombre: "Pendiente", color: "naranja" },
   { valor: "COMPLETADO", nombre: "Cobrado", color: "verde" },
   { valor: "CANCELADO", nombre: "Cancelado", color: "gris" },
