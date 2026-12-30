@@ -1,0 +1,14 @@
+# Cabeceras de seguridad HTTP (ACOM-195). Cloudflare Pages las añade a todas las respuestas del front.
+# La política de contenido solo permite lo que la web usa de verdad:
+#   - Turnstile (captcha de Cloudflare): su script y su iframe
+#   - fuentes, imágenes y scripts propios (fuentes incluidas en la web, nada de Google Fonts)
+#   - llamadas y fotos del back, que vive en Render (*.onrender.com).
+#     Cuando haya dominio propio para el back, sustituir *.onrender.com por esa dirección exacta.
+#   - style-src con 'unsafe-inline': Vue pone estilos en línea en algunos elementos
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.onrender.com; font-src 'self' data:; connect-src 'self' https://*.onrender.com; frame-src https://challenges.cloudflare.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=()
+  X-Frame-Options: DENY
