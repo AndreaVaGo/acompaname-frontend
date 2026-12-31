@@ -461,22 +461,8 @@ function estrellas(puntuacion) {
 }
 
 .perfil__servicio {
-  background-color: var(--color-accent-bg);
-  color: var(--color-accent-dark);
   padding: 6px 14px;
-  border-radius: var(--radius-pill);
   font-size: 0.85rem;
-}
-
-/* Las etiquetas alternan coral, verde y azul, igual que en las solicitudes */
-.perfil__servicio:nth-child(3n + 2) {
-  background-color: var(--color-secondary-bg);
-  color: var(--color-secondary);
-}
-
-.perfil__servicio:nth-child(3n + 3) {
-  background-color: var(--color-info-bg);
-  color: var(--color-info);
 }
 
 /* Barras de valoraciones: cuántas personas han puesto cada número de estrellas */
