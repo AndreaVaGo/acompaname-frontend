@@ -13,7 +13,6 @@ import {
 } from "@/utils/personasSolicitud";
 import { formatearMomento } from "@/utils/formatearHora";
 import { mensajeDeError } from "@/utils/mensajeDeError";
-import { iconoTipo } from "@/utils/nombreTipo";
 const solicitudRepository = new SolicitudRepository();
 const valoracionRepository = new ValoracionRepository();
 const historial = ref([]);
@@ -105,7 +104,7 @@ function textoEstado(estado) {
 
         <ul class="historial__detalles">
           <li class="historial__tipo">
-            {{ iconoTipo(item.tipoCuidado) }} {{ item.tipoCuidado }}
+            {{ item.tipoCuidado }}
           </li>
           <li v-if="item.gruposTexto" class="historial__grupo">
             <strong>{{
