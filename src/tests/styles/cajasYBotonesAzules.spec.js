@@ -27,6 +27,11 @@ describe("Solicitudes: cajas y botones con la paleta de la marca", () => {
     expect(tarjeta).not.toMatch(/\.solicitudes__(detalles|chat-fila|btn-aceptar|chat--nuevo)[^}]*--color-secondary/);
   });
 
+  test("la dirección va en crema ocre en las solicitudes y en el historial", () => {
+    expect(tarjeta).toMatch(/\.solicitudes__detalles--lugar\s*\{[^}]*background-color:\s*var\(--color-accent-bg\)/);
+    expect(historial).toMatch(/\.historial__lugar\s*\{[^}]*background-color:\s*var\(--color-accent-bg\)/);
+  });
+
   test("'Dejar valoración' no sale subrayado", () => {
     expect(historial).toMatch(/\.historial__footer\s*\{[^]*?\.btn\s*\{[^}]*text-decoration:\s*none/);
   });
