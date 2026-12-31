@@ -244,14 +244,14 @@ function textoEstado(estado) {
   margin-bottom: 14px;
 }
 
-/* Los datos van dentro de un recuadro azul suave, como en las solicitudes */
+/* Los datos van dentro de un recuadro gris azulado, como en las solicitudes */
 .historial__detalles {
   list-style: none;
   padding: 12px 14px;
   margin: 0 0 20px;
   font-size: 0.9rem;
   color: var(--color-text);
-  background-color: var(--color-info-bg);
+  background-color: var(--color-soft-bg);
   border-radius: var(--radius-input);
 
   & li {
