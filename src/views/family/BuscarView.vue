@@ -812,13 +812,6 @@ const cuidadoresMostrados = computed(() => {
   font-family: inherit;
 }
 
-/* El icono va delante del nombre; el texto del botón sigue siendo solo el nombre */
-.buscar__filter-btn[data-icono]::before {
-  content: attr(data-icono);
-  content: attr(data-icono) / "";
-  margin-right: 6px;
-}
-
 /* Solo en pantallas con ratón: el botón se tiñe un poco al pasar por encima */
 @media (hover: hover) {
   .buscar__filter-btn:hover {

@@ -383,7 +383,7 @@ const avisoDireccion = computed(
   }
 }
 
-/* La etiqueta de estado lleva un icono (puesto con CSS, así el texto sigue siendo solo el estado) */
+/* Etiqueta de estado: su color depende del estado de la solicitud */
 .solicitudes__estado {
   padding: 5px 14px;
   border-radius: var(--radius-pill);

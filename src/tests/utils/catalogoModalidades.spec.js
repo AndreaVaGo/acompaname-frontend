@@ -7,7 +7,6 @@ import {
   codigoModalidad,
 } from "../../utils/catalogoModalidades";
 import { GRUPOS } from "../../utils/catalogoGrupos";
-import { PALETA } from "../../utils/paletaEtiquetas";
 
 describe("catalogoModalidades", () => {
   test("las modalidades son hospital, domicilio y las dos, con los nombres de siempre", () => {
@@ -22,22 +21,20 @@ describe("catalogoModalidades", () => {
     expect(EXTRAS.map((e) => e.nombre)).toEqual(["Disponible ahora", "Vehículo propio"]);
   });
 
-  test("todos llevan icono y un color que existe en la paleta", () => {
+  test("todos tienen código y nombre, y ya no llevan icono ni color", () => {
     for (const dato of [...MODALIDADES, ...EXTRAS, ...GRUPOS]) {
-      expect(dato.icono, dato.codigo).toBeTruthy();
-      expect(PALETA[dato.color], dato.codigo).toBeDefined();
+      expect(dato.codigo).toBeTruthy();
+      expect(dato.nombre, dato.codigo).toBeTruthy();
+      expect(dato, dato.codigo).not.toHaveProperty("icono");
+      expect(dato, dato.codigo).not.toHaveProperty("color");
     }
-  });
-
-  test("cada grupo de edad tiene su propio color", () => {
-    expect(new Set(GRUPOS.map((g) => g.color)).size).toBe(GRUPOS.length);
   });
 
   test("buscarModalidad y buscarExtra devuelven undefined si no existen", () => {
     expect(buscarModalidad("inventada")).toBeUndefined();
     expect(buscarExtra("inventado")).toBeUndefined();
-    expect(buscarModalidad("domicilio").icono).toBe("🏠");
-    expect(buscarExtra("vehiculo").icono).toBe("🚗");
+    expect(buscarModalidad("domicilio").nombre).toBe("A domicilio");
+    expect(buscarExtra("vehiculo").nombre).toBe("Vehículo propio");
   });
 
   test("codigoModalidad deja los conocidos y convierte el resto en 'ambos'", () => {

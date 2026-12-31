@@ -1,15 +1,14 @@
 import { describe, test, expect } from "vitest";
 import { TAREAS, buscarNecesidad } from "@/utils/catalogoTareas";
-import { PALETA } from "@/utils/paletaEtiquetas";
 
 describe("catalogoTareas", () => {
-  test("hay 6 tareas con código, nombre, icono y color de la paleta", () => {
+  test("hay 6 tareas con código y nombre, sin icono ni color", () => {
     expect(TAREAS).toHaveLength(6);
     for (const tarea of TAREAS) {
       expect(tarea.codigo).toBeTruthy();
       expect(tarea.nombre).toBeTruthy();
-      expect(tarea.icono).toBeTruthy();
-      expect(PALETA[tarea.color]).toBeDefined();
+      expect(tarea).not.toHaveProperty("icono");
+      expect(tarea).not.toHaveProperty("color");
     }
   });
 

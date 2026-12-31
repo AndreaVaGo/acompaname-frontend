@@ -29,6 +29,12 @@ h3 {
   box-shadow: none;
 }
 
+/* Un botón bloqueado se ve apagado, así no parece que esté roto */
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .btn--primary {
   background-color: var(--color-accent-dark);
   color: var(--color-white);
