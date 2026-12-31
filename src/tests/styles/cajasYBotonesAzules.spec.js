@@ -10,15 +10,15 @@ describe("Solicitudes: cajas y botones con la paleta de la marca", () => {
   const tarjeta = leer("src/components/SolicitudCard.vue");
   const historial = leer("src/views/common/HistorialView.vue");
 
-  test("la caja de datos de la solicitud es azul suave", () => {
-    expect(tarjeta).toMatch(/\.solicitudes__detalles\s*\{[^}]*background-color:\s*var\(--color-info-bg\)/);
+  test("la caja de datos de la solicitud es gris azulado", () => {
+    expect(tarjeta).toMatch(/\.solicitudes__detalles\s*\{[^}]*background-color:\s*var\(--color-soft-bg\)/);
   });
 
-  test("la caja de datos del historial es azul suave", () => {
-    expect(historial).toMatch(/\.historial__detalles\s*\{[^}]*background-color:\s*var\(--color-info-bg\)/);
+  test("la caja de datos del historial es gris azulado", () => {
+    expect(historial).toMatch(/\.historial__detalles\s*\{[^}]*background-color:\s*var\(--color-soft-bg\)/);
   });
 
-  test("el botón de chat es azul y el de aceptar es azul oscuro", () => {
+  test("el botón de chat lleva borde azul oscuro y el de aceptar es azul oscuro", () => {
     expect(tarjeta).toMatch(/\.solicitudes__chat-fila\s*\{[^]*?border:\s*1px solid var\(--color-accent-dark\)/);
     expect(tarjeta).toMatch(/\.solicitudes__btn-aceptar\s*\{[^}]*background-color:\s*var\(--color-accent-dark\)/);
   });
