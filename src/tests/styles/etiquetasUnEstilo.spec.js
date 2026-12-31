@@ -17,14 +17,22 @@ describe("Etiquetas con un solo estilo", () => {
     expect(etiqueta).not.toContain(":style");
   });
 
-  test("las etiquetas normales van en azul suave con letra azul oscura", () => {
-    expect(etiqueta).toMatch(/\.etiqueta\s*\{[^}]*background-color:\s*var\(--color-info-bg\)/);
-    expect(etiqueta).toMatch(/\.etiqueta\s*\{[^}]*color:\s*var\(--color-accent-dark\)/);
+  test("las etiquetas normales van en gris azulado con letra oscura, como en Buscar", () => {
+    expect(etiqueta).toMatch(/\.etiqueta\s*\{[^}]*background-color:\s*var\(--color-soft-bg\)/);
+    expect(etiqueta).toMatch(/\.etiqueta\s*\{[^}]*[^-]color:\s*var\(--color-text\)/);
   });
 
   test("las titulaciones se destacan en azul oscuro con letra blanca", () => {
     expect(etiqueta).toMatch(/\.etiqueta--titulacion\s*\{[^}]*background-color:\s*var\(--color-accent-dark\)/);
     expect(etiqueta).toMatch(/\.etiqueta--titulacion\s*\{[^}]*color:\s*var\(--color-white\)/);
+  });
+
+  test("Buscar usa el mismo gris azulado desde la variable, en las etiquetas y en la barra de filtros", () => {
+    const buscar = leer("src/views/family/BuscarView.vue");
+
+    expect(buscar).toMatch(/\.buscar__tag\s*\{[^}]*background-color:\s*var\(--color-soft-bg\)/);
+    expect(buscar).toMatch(/\.buscar__barra\s*\{[^}]*background-color:\s*var\(--color-soft-bg\)/);
+    expect(buscar).not.toContain("#dce8ee");
   });
 
   describe.each([
