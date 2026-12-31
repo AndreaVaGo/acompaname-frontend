@@ -1,16 +1,16 @@
-// Etiquetas que no son servicios ni titulaciones pero también llevan icono y color fijos:
+// Etiquetas que no son servicios ni titulaciones pero que se ven con el mismo estilo:
 //  - MODALIDADES: dónde cuida la persona (en el hospital, a domicilio o en los dos sitios)
 //  - EXTRAS: datos sueltos de su ficha (disponible ahora, vehículo propio)
-// "codigo" de las modalidades es lo que viaja al back (tipoCuidado); los colores salen de paletaEtiquetas.js
+// "codigo" de las modalidades es lo que viaja al back (tipoCuidado)
 export const MODALIDADES = [
-  { codigo: "hospitalario", nombre: "Hospitalario", icono: "🏥", color: "azul" },
-  { codigo: "domicilio", nombre: "A domicilio", icono: "🏠", color: "marron" },
-  { codigo: "ambos", nombre: "Hospital y domicilio", icono: "🏥🏠", color: "turquesa" },
+  { codigo: "hospitalario", nombre: "Hospitalario" },
+  { codigo: "domicilio", nombre: "A domicilio" },
+  { codigo: "ambos", nombre: "Hospital y domicilio" },
 ];
 
 export const EXTRAS = [
-  { codigo: "disponible", nombre: "Disponible ahora", icono: "🟢", color: "verde" },
-  { codigo: "vehiculo", nombre: "Vehículo propio", icono: "🚗", color: "naranja" },
+  { codigo: "disponible", nombre: "Disponible ahora" },
+  { codigo: "vehiculo", nombre: "Vehículo propio" },
 ];
 
 // Devuelve la modalidad completa a partir del código (o undefined si no existe)
