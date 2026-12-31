@@ -1,44 +1,34 @@
 import { describe, test, expect } from "vitest";
 import { mount } from "@vue/test-utils";
 import EtiquetaCuidado from "../../components/EtiquetaCuidado.vue";
-import { PALETA } from "../../utils/paletaEtiquetas";
-
-function rgb(hex) {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-  return `rgb(${r}, ${g}, ${b})`;
-}
 
 describe("EtiquetaCuidado · el resto de tipos", () => {
-  test("un grupo de edad lleva su icono y su nombre", () => {
+  test("un grupo de edad enseña su nombre, sin icono", () => {
     const wrapper = mount(EtiquetaCuidado, { props: { tipo: "grupo", codigo: "BEBES" } });
 
     expect(wrapper.text()).toBe("Bebés");
-    expect(wrapper.attributes("data-icono")).toBe("👶");
-    expect(wrapper.element.style.backgroundColor).toBe(rgb(PALETA.rosa.fondo));
+    expect(wrapper.attributes("data-icono")).toBeUndefined();
   });
 
-  test("la modalidad de domicilio lleva la casa", () => {
+  test("la modalidad de domicilio enseña su nombre, sin icono", () => {
     const wrapper = mount(EtiquetaCuidado, { props: { tipo: "modalidad", codigo: "domicilio" } });
 
     expect(wrapper.text()).toBe("A domicilio");
-    expect(wrapper.attributes("data-icono")).toBe("🏠");
+    expect(wrapper.attributes("data-icono")).toBeUndefined();
   });
 
-  test("hospital y domicilio lleva los dos iconos", () => {
+  test("hospital y domicilio enseña su nombre completo", () => {
     const wrapper = mount(EtiquetaCuidado, { props: { tipo: "modalidad", codigo: "ambos" } });
 
     expect(wrapper.text()).toBe("Hospital y domicilio");
-    expect(wrapper.attributes("data-icono")).toBe("🏥🏠");
   });
 
-  test("el vehículo propio lleva el coche y disponible ahora, el círculo verde", () => {
+  test("vehículo propio y disponible ahora enseñan solo su nombre", () => {
     const vehiculo = mount(EtiquetaCuidado, { props: { tipo: "extra", codigo: "vehiculo" } });
     const disponible = mount(EtiquetaCuidado, { props: { tipo: "extra", codigo: "disponible" } });
 
     expect(vehiculo.text()).toBe("Vehículo propio");
-    expect(vehiculo.attributes("data-icono")).toBe("🚗");
     expect(disponible.text()).toBe("Disponible ahora");
-    expect(disponible.attributes("data-icono")).toBe("🟢");
   });
 
   test("un tipo desconocido busca entre los cuidados", () => {
@@ -47,9 +37,9 @@ describe("EtiquetaCuidado · el resto de tipos", () => {
     expect(wrapper.text()).toBe("Medicación");
   });
 
-  test("los traslados llevan la ambulancia, para no repetir el coche del vehículo propio", () => {
+  test("los traslados enseñan su nombre", () => {
     const wrapper = mount(EtiquetaCuidado, { props: { codigo: "traslados" } });
 
-    expect(wrapper.attributes("data-icono")).toBe("🚑");
+    expect(wrapper.text()).toBe("Traslados y citas médicas");
   });
 });
