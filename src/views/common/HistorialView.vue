@@ -302,22 +302,8 @@ function textoEstado(estado) {
 }
 
 .historial__necesidad {
-  background-color: var(--color-accent-bg);
-  color: var(--color-accent-dark);
   padding: 4px 12px;
-  border-radius: var(--radius-pill);
   font-size: 0.8rem;
-}
-
-/* Las etiquetas alternan coral, verde y azul para distinguirse entre sí */
-.historial__necesidad:nth-child(3n + 2) {
-  background-color: var(--color-secondary-bg);
-  color: var(--color-secondary);
-}
-
-.historial__necesidad:nth-child(3n + 3) {
-  background-color: var(--color-info-bg);
-  color: var(--color-info);
 }
 
 @media (max-width: 768px) {
