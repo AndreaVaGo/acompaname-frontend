@@ -32,9 +32,9 @@ describe("SolicitudCard · diseño", () => {
 });
 
 describe("SolicitudCard · botón del chat", () => {
-  test("el botón del chat usa el verde de la paleta y cambia al pasar el ratón", () => {
+  test("el botón del chat lleva borde azul oscuro y cambia al pasar el ratón", () => {
     expect(tarjeta).toContain(".solicitudes__chat-fila");
-    expect(tarjeta).toContain("background-color: var(--color-secondary-bg)");
+    expect(tarjeta).toContain("border: 1px solid var(--color-accent-dark)");
     expect(tarjeta).toContain("& .btn:hover");
   });
 });

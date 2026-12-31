@@ -159,6 +159,13 @@ async function fichar(tipo) {
   display: none;
 }
 
+/* El botón ocupa todo el ancho, igual que los otros botones de la tarjeta */
+.fichaje .btn {
+  align-self: stretch;
+  padding: 12px;
+  text-align: center;
+}
+
 .fichaje__linea {
   margin: 0;
   font-size: 0.9rem;

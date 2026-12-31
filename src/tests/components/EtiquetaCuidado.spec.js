@@ -1,41 +1,34 @@
 import { describe, test, expect } from "vitest";
 import { mount } from "@vue/test-utils";
 import EtiquetaCuidado from "../../components/EtiquetaCuidado.vue";
-import { PALETA } from "../../utils/paletaEtiquetas";
 
-// El navegador (jsdom) convierte #RRGGBB en rgb(r, g, b): se hace lo mismo para comparar
-function rgb(hex) {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-  return `rgb(${r}, ${g}, ${b})`;
-}
-
+// Todas las etiquetas tienen el mismo estilo de la marca: sin iconos ni colores propios
 describe("EtiquetaCuidado", () => {
-  test("un servicio enseña solo su nombre, con su icono aparte", () => {
+  test("un servicio enseña solo su nombre, sin icono", () => {
     const wrapper = mount(EtiquetaCuidado, { props: { codigo: "medicacion" } });
 
     expect(wrapper.text()).toBe("Medicación");
-    expect(wrapper.attributes("data-icono")).toBe("💊");
+    expect(wrapper.attributes("data-icono")).toBeUndefined();
   });
 
-  test("un servicio usa el fondo suave y la letra oscura de su color", () => {
-    const wrapper = mount(EtiquetaCuidado, { props: { codigo: "medicacion" } });
-    const estilo = wrapper.element.style;
+  test("dos servicios distintos tienen exactamente el mismo aspecto, sin colores en línea", () => {
+    const medicacion = mount(EtiquetaCuidado, { props: { codigo: "medicacion" } });
+    const higiene = mount(EtiquetaCuidado, { props: { codigo: "higiene" } });
 
-    expect(estilo.backgroundColor).toBe(rgb(PALETA.verde.fondo));
-    expect(estilo.color).toBe(rgb(PALETA.verde.texto));
-    expect(wrapper.classes()).not.toContain("etiqueta--titulacion");
+    expect(medicacion.classes()).toEqual(["etiqueta"]);
+    expect(higiene.classes()).toEqual(["etiqueta"]);
+    expect(medicacion.attributes("style")).toBeUndefined();
+    expect(higiene.attributes("style")).toBeUndefined();
   });
 
-  test("una titulación se destaca: fondo lleno y letra blanca", () => {
+  test("una titulación se destaca con su propia clase y sin icono", () => {
     const wrapper = mount(EtiquetaCuidado, {
       props: { codigo: "ENFERMERIA", tipo: "titulacion" },
     });
-    const estilo = wrapper.element.style;
 
     expect(wrapper.classes()).toContain("etiqueta--titulacion");
-    expect(estilo.backgroundColor).toBe(rgb(PALETA.verde.solido));
-    expect(estilo.color).toBe("rgb(255, 255, 255)");
-    expect(wrapper.attributes("data-icono")).toBe("🩺");
+    expect(wrapper.attributes("data-icono")).toBeUndefined();
+    expect(wrapper.attributes("style")).toBeUndefined();
   });
 
   test("una titulación enseña el nombre completo, o el corto si se pide", () => {
@@ -50,12 +43,11 @@ describe("EtiquetaCuidado", () => {
     expect(corto.text()).toBe("TCAE");
   });
 
-  test("un código que no está en el catálogo se ve tal cual, sin icono y en gris", () => {
+  test("un código que no está en el catálogo se ve tal cual", () => {
     const wrapper = mount(EtiquetaCuidado, { props: { codigo: "inventado" } });
 
     expect(wrapper.text()).toBe("inventado");
-    expect(wrapper.attributes("data-icono")).toBe("");
-    expect(wrapper.element.style.backgroundColor).toBe(rgb(PALETA.neutro.fondo));
+    expect(wrapper.classes()).toEqual(["etiqueta"]);
   });
 
   test("conserva las clases que le pone la pantalla donde se usa", () => {

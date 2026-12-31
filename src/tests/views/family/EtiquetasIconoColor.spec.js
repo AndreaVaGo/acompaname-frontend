@@ -7,7 +7,7 @@ import CuidadorRepository from "../../../repositories/CuidadorRepository";
 import VerificacionRepository from "../../../repositories/VerificacionRepository";
 import { useAuthStore } from "../../../stores/auth";
 
-// ACOM-240: los servicios y las titulaciones llevan icono y color fijos, y la titulación se destaca
+// ACOM-240: los servicios y las titulaciones tienen un estilo fijo y sin iconos, y la titulación se destaca
 const esperar = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 const CUIDADOR = {
@@ -46,7 +46,7 @@ async function montarPerfil() {
   return wrapper;
 }
 
-describe("Etiquetas con icono y color", () => {
+describe("Etiquetas con estilo fijo", () => {
   afterEach(() => {
     vi.restoreAllMocks();
   });
@@ -59,11 +59,11 @@ describe("Etiquetas con icono y color", () => {
     expect(html.indexOf("perfil__formacion")).toBeLessThan(html.indexOf("perfil__servicios"));
   });
 
-  test("en el perfil la titulación lleva icono y las otras titulaciones salen como texto", async () => {
+  test("en el perfil la titulación se destaca y las otras titulaciones salen como texto", async () => {
     const wrapper = await montarPerfil();
     const formacion = wrapper.findAll(".perfil__formacion .perfil__servicio");
 
-    expect(formacion[0].attributes("data-icono")).toBe("🩺");
+    expect(formacion[0].attributes("data-icono")).toBeUndefined();
     expect(formacion[0].classes()).toContain("etiqueta--titulacion");
     expect(formacion[1].text()).toBe("Curso de geriatría");
     expect(formacion[1].attributes("data-icono")).toBeUndefined();

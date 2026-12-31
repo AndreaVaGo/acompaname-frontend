@@ -560,7 +560,7 @@ const cuidadoresMostrados = computed(() => {
   align-items: flex-end;
   margin-bottom: 14px;
   padding: 20px 22px;
-  background-color: #dce8ee;
+  background-color: var(--color-soft-bg);
   border-radius: 18px;
 }
 
@@ -915,7 +915,7 @@ const cuidadoresMostrados = computed(() => {
 .buscar__tag {
   padding: 5px 12px;
   border-radius: var(--radius-pill);
-  background-color: #dce8ee;
+  background-color: var(--color-soft-bg);
   font-size: 0.875rem;
   font-weight: 500;
 }

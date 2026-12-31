@@ -393,7 +393,7 @@ const pasos = [
   position: absolute;
   inset: 20px 20px 0 20px;
   border-radius: 50%;
-  background-color: #dce8ee;
+  background-color: var(--color-soft-bg);
   transform: translateZ(-30px);
 }
 
@@ -637,7 +637,7 @@ const pasos = [
   font-size: 6.9rem;
   font-weight: 600;
   line-height: 1;
-  color: #dce8ee;
+  color: var(--color-soft-bg);
 }
 
 .landing__step-card h3 {
@@ -734,7 +734,7 @@ const pasos = [
   gap: 16px;
   padding: 22px;
   border-radius: 20px;
-  background-color: #dce8ee;
+  background-color: var(--color-soft-bg);
 }
 
 .landing__calma-icono {

@@ -8,7 +8,7 @@ import CuidadorRepository from "../../../repositories/CuidadorRepository";
 import VerificacionRepository from "../../../repositories/VerificacionRepository";
 import { useAuthStore } from "../../../stores/auth";
 
-// ACOM-240: todas las etiquetas de la tarjeta y del perfil llevan icono
+// ACOM-240: todas las etiquetas de la tarjeta y del perfil tienen el mismo estilo, sin iconos
 const esperar = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 const CUIDADOR = {
@@ -76,12 +76,12 @@ describe("Todas las etiquetas con icono", () => {
     expect(wrapper.find(".buscar__tag--tipo").text()).toBe("Hospital y domicilio");
   });
 
-  test("en el perfil salen la modalidad y el vehículo con sus iconos", async () => {
+  test("en el perfil salen la modalidad y el vehículo, sin iconos", async () => {
     const wrapper = await montarPerfil();
     const etiquetas = wrapper.findAll('[data-testid="perfil-etiquetas"] .etiqueta');
 
     expect(etiquetas.map((e) => e.text())).toEqual(["A domicilio", "Vehículo propio"]);
-    expect(etiquetas.map((e) => e.attributes("data-icono"))).toEqual(["🏠", "🚗"]);
+    expect(etiquetas.map((e) => e.attributes("data-icono"))).toEqual([undefined, undefined]);
   });
 
   test("en el perfil sin vehículo solo sale la modalidad", async () => {
@@ -90,13 +90,13 @@ describe("Todas las etiquetas con icono", () => {
     expect(wrapper.findAll('[data-testid="perfil-etiquetas"] .etiqueta')).toHaveLength(1);
   });
 
-  test("en el perfil sale 'Atiende a' con los grupos de edad y sus iconos", async () => {
+  test("en el perfil sale 'Atiende a' con los grupos de edad, sin iconos", async () => {
     const wrapper = await montarPerfil();
     const grupos = wrapper.findAll(".perfil__atiende .etiqueta");
 
     expect(wrapper.find(".perfil__atiende h3").text()).toBe("Atiende a");
     expect(grupos.map((g) => g.text())).toEqual(["Bebés", "Personas mayores"]);
-    expect(grupos.map((g) => g.attributes("data-icono"))).toEqual(["👶", "🧓"]);
+    expect(grupos.map((g) => g.attributes("data-icono"))).toEqual([undefined, undefined]);
   });
 
   test("en el perfil sin grupos de edad no sale 'Atiende a'", async () => {
