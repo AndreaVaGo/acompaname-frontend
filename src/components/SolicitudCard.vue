@@ -616,7 +616,9 @@ const avisoDireccion = computed(
 /* Fila del chat: va aparte de los botones de acción para no mezclarse con ellos */
 .solicitudes__chat-fila {
   display: flex;
-  margin-top: 12px;
+  /* Sin botones de acción encima, el chat baja al fondo: así quedan alineados en tarjetas de distinta altura */
+  margin-top: auto;
+  padding-top: 12px;
 
   /* Verde suave de la paleta para que el chat se note más que un botón gris */
   & .btn {
@@ -637,6 +639,11 @@ const avisoDireccion = computed(
     background-color: var(--color-secondary);
     color: var(--color-white);
   }
+}
+
+/* Si hay botones de acción, ya son ellos los que bajan al fondo: el chat va justo debajo */
+.solicitudes__acciones ~ .solicitudes__chat-fila {
+  margin-top: 0;
 }
 
 /* Con mensajes sin leer el botón se llena de verde y sale un círculo coral con el número */
