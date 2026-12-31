@@ -7,7 +7,7 @@ import { buscarGrupo } from "@/utils/catalogoGrupos";
 import { buscarModalidad, buscarExtra } from "@/utils/catalogoModalidades";
 
 // Etiqueta con el estilo de la marca: la misma en todas las pantallas y en todos los perfiles.
-// Todas son iguales (fondo azul suave y letra azul oscura), sin iconos ni colores distintos.
+// Todas son iguales (fondo gris azulado y letra oscura), sin iconos ni colores distintos.
 // Según "tipo" busca el código en un catálogo u otro:
 //  - "cuidado": servicio en el que una persona cuidadora tiene experiencia (medicación, higiene...)
 //  - "necesidad": ayuda pedida en una solicitud (tareas nuevas; también entiende las antiguas)
@@ -63,8 +63,8 @@ const nombre = computed(() => {
   align-items: center;
   padding: 4px 12px;
   border-radius: var(--radius-pill);
-  background-color: var(--color-info-bg);
-  color: var(--color-accent-dark);
+  background-color: var(--color-soft-bg);
+  color: var(--color-text);
   font-family: var(--font-base);
   font-size: 0.85rem;
 }
