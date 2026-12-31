@@ -241,14 +241,14 @@ function textoEstado(estado) {
   margin-bottom: 14px;
 }
 
-/* Los datos van dentro de un recuadro; su color depende del estado */
+/* Los datos van dentro de un recuadro azul suave, como en las solicitudes */
 .historial__detalles {
   list-style: none;
   padding: 12px 14px;
   margin: 0 0 20px;
   font-size: 0.9rem;
   color: var(--color-text);
-  background-color: var(--color-neutral-bg);
+  background-color: var(--color-info-bg);
   border-radius: var(--radius-input);
 
   & li {
@@ -271,10 +271,15 @@ function textoEstado(estado) {
   margin-top: auto;
   border-top: 1px solid var(--color-border);
   padding-top: 16px;
+
+  /* "Dejar valoración" es un enlace con forma de botón: sin subrayado */
+  & .btn {
+    text-decoration: none;
+  }
 }
 
 .historial__valorado {
-  color: var(--color-secondary);
+  color: var(--color-accent-dark);
   font-weight: bold;
   font-size: 0.9rem;
 }
