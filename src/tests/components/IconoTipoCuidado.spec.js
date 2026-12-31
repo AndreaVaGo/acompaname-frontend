@@ -3,7 +3,7 @@ import { mount, RouterLinkStub } from "@vue/test-utils";
 import SolicitudCard from "../../components/SolicitudCard.vue";
 import AdminSolicitudes from "../../components/admin/AdminSolicitudes.vue";
 
-// ACOM-240: cada tipo de cuidado lleva su icono (antes todas las solicitudes llevaban la casa)
+// ACOM-240: el tipo de cuidado se enseña solo con su nombre, sin iconos (diseño sin emojis, ACOM-312)
 function tarjeta(tipoCuidado) {
   return mount(SolicitudCard, {
     props: {
@@ -22,18 +22,20 @@ function tarjeta(tipoCuidado) {
   });
 }
 
-describe("Icono del tipo de cuidado", () => {
-  test("una solicitud de hospital lleva el hospital, no la casa", () => {
+describe("Tipo de cuidado sin icono", () => {
+  test("una solicitud de hospital enseña su tipo sin icono", () => {
     const texto = tarjeta("hospitalario").find(".solicitudes__tipo").text();
 
-    expect(texto).toContain("🏥");
+    expect(texto).toBe("hospitalario");
+    expect(texto).not.toContain("🏥");
     expect(texto).not.toContain("🏠");
   });
 
-  test("una solicitud a domicilio lleva la casa", () => {
+  test("una solicitud a domicilio enseña su tipo sin icono", () => {
     const texto = tarjeta("domicilio").find(".solicitudes__tipo").text();
 
-    expect(texto).toContain("🏠");
+    expect(texto).toBe("domicilio");
+    expect(texto).not.toContain("🏠");
     expect(texto).not.toContain("🏥");
   });
 
