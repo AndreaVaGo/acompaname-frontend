@@ -426,14 +426,14 @@ const avisoDireccion = computed(
   overflow-wrap: anywhere;
 }
 
-/* Los datos van dentro de un recuadro azul suave, igual en todos los estados */
+/* Los datos van dentro de un recuadro gris azulado, igual en todos los estados */
 .solicitudes__detalles {
   list-style: none;
   padding: 12px 14px;
   margin: 0 0 20px;
   font-size: 0.9rem;
   color: var(--color-text);
-  background-color: var(--color-info-bg);
+  background-color: var(--color-soft-bg);
   border-radius: 14px;
   & li {
     margin-bottom: 6px;
@@ -626,13 +626,13 @@ const avisoDireccion = computed(
   margin-top: auto;
   padding-top: 12px;
 
-  /* Azul suave de la marca para que el chat se note más que un botón gris */
+  /* Botón con borde azul oscuro, como "Ver perfil" en la búsqueda */
   & .btn {
     flex: 1;
     padding: 12px;
     text-align: center;
     text-decoration: none;
-    background-color: var(--color-info-bg);
+    background-color: var(--color-white);
     border: 1px solid var(--color-accent-dark);
     color: var(--color-accent-dark);
     font-weight: bold;
