@@ -1,0 +1,33 @@
+import { describe, test, expect } from "vitest";
+import { readFileSync } from "node:fs";
+
+// Las cajas de datos y los botones de las solicitudes usan solo el azul y el ocre de la marca
+function leer(ruta) {
+  return readFileSync(ruta, "utf-8");
+}
+
+describe("Solicitudes: cajas y botones con la paleta de la marca", () => {
+  const tarjeta = leer("src/components/SolicitudCard.vue");
+  const historial = leer("src/views/common/HistorialView.vue");
+
+  test("la caja de datos de la solicitud es azul suave", () => {
+    expect(tarjeta).toMatch(/\.solicitudes__detalles\s*\{[^}]*background-color:\s*var\(--color-info-bg\)/);
+  });
+
+  test("la caja de datos del historial es azul suave", () => {
+    expect(historial).toMatch(/\.historial__detalles\s*\{[^}]*background-color:\s*var\(--color-info-bg\)/);
+  });
+
+  test("el botón de chat es azul y el de aceptar es azul oscuro", () => {
+    expect(tarjeta).toMatch(/\.solicitudes__chat-fila\s*\{[^]*?border:\s*1px solid var\(--color-accent-dark\)/);
+    expect(tarjeta).toMatch(/\.solicitudes__btn-aceptar\s*\{[^}]*background-color:\s*var\(--color-accent-dark\)/);
+  });
+
+  test("la tarjeta de solicitud ya no usa el verde en cajas ni botones", () => {
+    expect(tarjeta).not.toMatch(/\.solicitudes__(detalles|chat-fila|btn-aceptar|chat--nuevo)[^}]*--color-secondary/);
+  });
+
+  test("'Dejar valoración' no sale subrayado", () => {
+    expect(historial).toMatch(/\.historial__footer\s*\{[^]*?\.btn\s*\{[^}]*text-decoration:\s*none/);
+  });
+});
