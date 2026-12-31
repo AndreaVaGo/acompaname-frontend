@@ -426,14 +426,14 @@ const avisoDireccion = computed(
   overflow-wrap: anywhere;
 }
 
-/* Los datos van dentro de un recuadro; su color depende del estado */
+/* Los datos van dentro de un recuadro azul suave, igual en todos los estados */
 .solicitudes__detalles {
   list-style: none;
   padding: 12px 14px;
   margin: 0 0 20px;
   font-size: 0.9rem;
   color: var(--color-text);
-  background-color: var(--color-secondary-bg);
+  background-color: var(--color-info-bg);
   border-radius: 14px;
   & li {
     margin-bottom: 6px;
@@ -620,15 +620,15 @@ const avisoDireccion = computed(
   margin-top: auto;
   padding-top: 12px;
 
-  /* Verde suave de la paleta para que el chat se note más que un botón gris */
+  /* Azul suave de la marca para que el chat se note más que un botón gris */
   & .btn {
     flex: 1;
     padding: 12px;
     text-align: center;
     text-decoration: none;
-    background-color: var(--color-secondary-bg);
-    border: 1px solid var(--color-secondary);
-    color: var(--color-secondary);
+    background-color: var(--color-info-bg);
+    border: 1px solid var(--color-accent-dark);
+    color: var(--color-accent-dark);
     font-weight: bold;
     transition:
       background-color var(--dur-fast) var(--ease-out),
@@ -636,7 +636,7 @@ const avisoDireccion = computed(
   }
 
   & .btn:hover {
-    background-color: var(--color-secondary);
+    background-color: var(--color-accent-dark);
     color: var(--color-white);
   }
 }
@@ -646,9 +646,9 @@ const avisoDireccion = computed(
   margin-top: 0;
 }
 
-/* Con mensajes sin leer el botón se llena de verde y sale un círculo coral con el número */
+/* Con mensajes sin leer el botón se llena de azul oscuro y sale un círculo ocre con el número */
 .solicitudes__chat-fila .solicitudes__chat--nuevo {
-  background-color: var(--color-secondary);
+  background-color: var(--color-accent-dark);
   color: var(--color-white);
 }
 
@@ -664,9 +664,9 @@ const avisoDireccion = computed(
   line-height: 1.5;
 }
 
-/* Colores de la paleta: verde para aceptar y borde coral para rechazar */
+/* Colores de la marca: azul oscuro para aceptar y borde ocre para rechazar */
 .solicitudes__btn-aceptar {
-  background-color: var(--color-secondary);
+  background-color: var(--color-accent-dark);
   color: var(--color-white);
 }
 
