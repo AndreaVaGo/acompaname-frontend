@@ -233,7 +233,7 @@ const avisoDireccion = computed(
           Más datos
         </p>
         <ul
-          class="solicitudes__detalles"
+          class="solicitudes__detalles solicitudes__detalles--lugar"
           v-if="solicitud.direccion || solicitud.notas || avisoDireccion"
         >
           <li v-if="solicitud.direccion && direccionVisible">
@@ -442,6 +442,12 @@ const avisoDireccion = computed(
   & li:last-child {
     margin-bottom: 0;
   }
+}
+
+/* La dirección y las notas van en crema ocre para distinguirse de los datos del servicio */
+.solicitudes__detalles--lugar {
+  background-color: var(--color-accent-bg);
+  color: var(--color-accent-dark);
 }
 
 .solicitudes__detalles--modal {
