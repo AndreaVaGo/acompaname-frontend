@@ -120,7 +120,10 @@ function textoEstado(estado) {
             <strong>Fin:</strong>
             {{ formatearMomento(item.fechaFin || item.fechaInicio, item.horaFin) }}
           </li>
-          <li v-if="item.direccion && item.estado === 'completada'">
+          <li
+            v-if="item.direccion && item.estado === 'completada'"
+            class="historial__lugar"
+          >
             <strong class="historial__direccion">{{ item.direccion }}</strong>
           </li>
           <li v-if="item.notas">{{ item.notas }}</li>
@@ -259,6 +262,15 @@ function textoEstado(estado) {
   & li:last-child {
     margin-bottom: 0;
   }
+}
+
+/* La dirección va en crema ocre para distinguirse de los datos del servicio */
+.historial__lugar {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-input);
+  background-color: var(--color-accent-bg);
+  color: var(--color-accent-dark);
 }
 
 /* El tipo de cuidado llega en minúsculas del servidor; así sale con la primera en mayúscula */
