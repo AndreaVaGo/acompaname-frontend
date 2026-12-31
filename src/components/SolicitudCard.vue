@@ -233,7 +233,7 @@ const avisoDireccion = computed(
           Más datos
         </p>
         <ul
-          class="solicitudes__detalles"
+          class="solicitudes__detalles solicitudes__detalles--lugar"
           v-if="solicitud.direccion || solicitud.notas || avisoDireccion"
         >
           <li v-if="solicitud.direccion && direccionVisible">
@@ -426,14 +426,14 @@ const avisoDireccion = computed(
   overflow-wrap: anywhere;
 }
 
-/* Los datos van dentro de un recuadro; su color depende del estado */
+/* Los datos van dentro de un recuadro gris azulado, igual en todos los estados */
 .solicitudes__detalles {
   list-style: none;
   padding: 12px 14px;
   margin: 0 0 20px;
   font-size: 0.9rem;
   color: var(--color-text);
-  background-color: var(--color-secondary-bg);
+  background-color: var(--color-soft-bg);
   border-radius: 14px;
   & li {
     margin-bottom: 6px;
@@ -442,6 +442,12 @@ const avisoDireccion = computed(
   & li:last-child {
     margin-bottom: 0;
   }
+}
+
+/* La dirección y las notas van en crema ocre para distinguirse de los datos del servicio */
+.solicitudes__detalles--lugar {
+  background-color: var(--color-accent-bg);
+  color: var(--color-accent-dark);
 }
 
 .solicitudes__detalles--modal {
@@ -620,15 +626,15 @@ const avisoDireccion = computed(
   margin-top: auto;
   padding-top: 12px;
 
-  /* Verde suave de la paleta para que el chat se note más que un botón gris */
+  /* Botón con borde azul oscuro, como "Ver perfil" en la búsqueda */
   & .btn {
     flex: 1;
     padding: 12px;
     text-align: center;
     text-decoration: none;
-    background-color: var(--color-secondary-bg);
-    border: 1px solid var(--color-secondary);
-    color: var(--color-secondary);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-accent-dark);
+    color: var(--color-accent-dark);
     font-weight: bold;
     transition:
       background-color var(--dur-fast) var(--ease-out),
@@ -636,7 +642,7 @@ const avisoDireccion = computed(
   }
 
   & .btn:hover {
-    background-color: var(--color-secondary);
+    background-color: var(--color-accent-dark);
     color: var(--color-white);
   }
 }
@@ -646,9 +652,9 @@ const avisoDireccion = computed(
   margin-top: 0;
 }
 
-/* Con mensajes sin leer el botón se llena de verde y sale un círculo coral con el número */
+/* Con mensajes sin leer el botón se llena de azul oscuro y sale un círculo ocre con el número */
 .solicitudes__chat-fila .solicitudes__chat--nuevo {
-  background-color: var(--color-secondary);
+  background-color: var(--color-accent-dark);
   color: var(--color-white);
 }
 
@@ -664,9 +670,9 @@ const avisoDireccion = computed(
   line-height: 1.5;
 }
 
-/* Colores de la paleta: verde para aceptar y borde coral para rechazar */
+/* Colores de la marca: azul oscuro para aceptar y borde ocre para rechazar */
 .solicitudes__btn-aceptar {
-  background-color: var(--color-secondary);
+  background-color: var(--color-accent-dark);
   color: var(--color-white);
 }
 
@@ -715,21 +721,7 @@ const avisoDireccion = computed(
 }
 
 .solicitudes__necesidad {
-  background-color: var(--color-accent-bg);
-  color: var(--color-accent-dark);
   padding: 4px 12px;
-  border-radius: var(--radius-pill);
   font-size: 0.8rem;
-}
-
-/* Las etiquetas alternan coral, verde y azul para distinguirse entre sí */
-.solicitudes__necesidad:nth-child(3n + 2) {
-  background-color: var(--color-secondary-bg);
-  color: var(--color-secondary);
-}
-
-.solicitudes__necesidad:nth-child(3n + 3) {
-  background-color: var(--color-info-bg);
-  color: var(--color-info);
 }
 </style>

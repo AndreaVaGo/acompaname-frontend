@@ -11,6 +11,8 @@
   --color-neutral-bg: #eef2f4;
   --color-info: #2d5fa8;
   --color-info-bg: #dbe9fb;
+  /* Gris azulado suave: etiquetas (servicios, modalidad, vehículo...) y barra de filtros */
+  --color-soft-bg: #dce8ee;
   --color-white: #ffffff;
   --color-border: #d3dee3;
 

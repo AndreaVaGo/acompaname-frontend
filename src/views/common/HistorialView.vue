@@ -120,7 +120,10 @@ function textoEstado(estado) {
             <strong>Fin:</strong>
             {{ formatearMomento(item.fechaFin || item.fechaInicio, item.horaFin) }}
           </li>
-          <li v-if="item.direccion && item.estado === 'completada'">
+          <li
+            v-if="item.direccion && item.estado === 'completada'"
+            class="historial__lugar"
+          >
             <strong class="historial__direccion">{{ item.direccion }}</strong>
           </li>
           <li v-if="item.notas">{{ item.notas }}</li>
@@ -241,14 +244,14 @@ function textoEstado(estado) {
   margin-bottom: 14px;
 }
 
-/* Los datos van dentro de un recuadro; su color depende del estado */
+/* Los datos van dentro de un recuadro gris azulado, como en las solicitudes */
 .historial__detalles {
   list-style: none;
   padding: 12px 14px;
   margin: 0 0 20px;
   font-size: 0.9rem;
   color: var(--color-text);
-  background-color: var(--color-neutral-bg);
+  background-color: var(--color-soft-bg);
   border-radius: var(--radius-input);
 
   & li {
@@ -261,6 +264,15 @@ function textoEstado(estado) {
   }
 }
 
+/* La dirección va en crema ocre para distinguirse de los datos del servicio */
+.historial__lugar {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-input);
+  background-color: var(--color-accent-bg);
+  color: var(--color-accent-dark);
+}
+
 /* El tipo de cuidado llega en minúsculas del servidor; así sale con la primera en mayúscula */
 .historial__tipo {
   font-weight: bold;
@@ -271,10 +283,15 @@ function textoEstado(estado) {
   margin-top: auto;
   border-top: 1px solid var(--color-border);
   padding-top: 16px;
+
+  /* "Dejar valoración" es un enlace con forma de botón: sin subrayado */
+  & .btn {
+    text-decoration: none;
+  }
 }
 
 .historial__valorado {
-  color: var(--color-secondary);
+  color: var(--color-accent-dark);
   font-weight: bold;
   font-size: 0.9rem;
 }
@@ -302,22 +319,8 @@ function textoEstado(estado) {
 }
 
 .historial__necesidad {
-  background-color: var(--color-accent-bg);
-  color: var(--color-accent-dark);
   padding: 4px 12px;
-  border-radius: var(--radius-pill);
   font-size: 0.8rem;
-}
-
-/* Las etiquetas alternan coral, verde y azul para distinguirse entre sí */
-.historial__necesidad:nth-child(3n + 2) {
-  background-color: var(--color-secondary-bg);
-  color: var(--color-secondary);
-}
-
-.historial__necesidad:nth-child(3n + 3) {
-  background-color: var(--color-info-bg);
-  color: var(--color-info);
 }
 
 @media (max-width: 768px) {
