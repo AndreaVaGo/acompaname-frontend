@@ -389,7 +389,7 @@ function estrellas(puntuacion) {
 .perfil__chip {
   padding: 6px 14px;
   border-radius: var(--radius-pill);
-  background-color: #dce8ee;
+  background-color: var(--color-soft-bg);
   font-size: 0.95rem;
   font-weight: bold;
 }
@@ -491,7 +491,7 @@ function estrellas(puntuacion) {
   height: 12px;
   overflow: hidden;
   border-radius: var(--radius-pill);
-  background-color: #dce8ee;
+  background-color: var(--color-soft-bg);
 }
 
 .perfil__barras-relleno {
