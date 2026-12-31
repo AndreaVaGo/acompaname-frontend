@@ -35,6 +35,10 @@ describe("Etiquetas con un solo estilo", () => {
     expect(buscar).not.toContain("#dce8ee");
   });
 
+  test("la búsqueda ya no tiene CSS de iconos en los botones de filtro", () => {
+    expect(leer("src/views/family/BuscarView.vue")).not.toContain("data-icono");
+  });
+
   describe.each([
     "src/components/SolicitudCard.vue",
     "src/views/common/HistorialView.vue",
