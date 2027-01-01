@@ -603,15 +603,18 @@ const cuidadoresMostrados = computed(() => {
   border-radius: var(--radius-pill);
 }
 
+/* Activa: ocre, como la etiqueta «Disponible ahora» */
 .buscar__pastilla--activa {
-  color: var(--color-white);
-  background-color: var(--color-accent-dark);
+  color: var(--color-text);
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
+/* «Ver resultados» es la acción principal de la pantalla: ocre sólido con texto azul oscuro */
 .buscar__ver {
   padding: 0 26px;
-  color: var(--color-white);
-  background-color: var(--color-accent-dark);
+  color: var(--color-text);
+  background-color: var(--color-accent);
   border: 0;
   border-radius: 12px;
 }
