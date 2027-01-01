@@ -5,6 +5,7 @@ import AuthRepository from "@/repositories/AuthRepository";
 import { useAuthStore } from "@/stores/auth";
 import { mensajeDeError } from "@/utils/mensajeDeError";
 import CampoPassword from "@/components/CampoPassword.vue";
+import ReenviarConfirmacion from "@/components/ReenviarConfirmacion.vue";
 import PantallaConFoto from "@/components/PantallaConFoto.vue";
 import CaptchaTurnstile from "@/components/CaptchaTurnstile.vue";
 import CodigoDosPasos from "@/components/CodigoDosPasos.vue";
@@ -14,6 +15,9 @@ import { demoActiva, TIPOS_DEMO } from "@/utils/demo";
 const email = ref("");
 const password = ref("");
 const error = ref("");
+// true cuando la contraseña es correcta pero el correo aún no se ha confirmado (ACOM-266):
+// entonces se enseña el botón para reenviar el correo
+const sinConfirmar = ref(false);
 // CAPTCHA: solo se muestra y se exige si hay clave de Turnstile configurada
 const conCaptcha = captchaActivo();
 const captchaToken = ref("");
@@ -94,6 +98,7 @@ async function handleSubmit() {
     return;
   }
   error.value = "";
+  sinConfirmar.value = false;
 
   try {
     const data = conCaptcha
@@ -111,6 +116,11 @@ async function handleSubmit() {
     // 401: el servidor no reconoce el email o la contraseña, o la cuenta está bloqueada
     if (err.status === 401) {
       error.value = "Email o contraseña incorrectos, o tu cuenta está bloqueada.";
+    } else if (err.status === 403 && err.detalle === "EMAIL_NO_VERIFICADO") {
+      // La contraseña es correcta, pero falta pulsar el enlace del correo
+      sinConfirmar.value = true;
+      error.value =
+        "Todavía no has confirmado tu correo. Mira tu bandeja de entrada (y el spam) o pide otro enlace.";
     } else {
       error.value = mensajeDeError(err, "No se pudo iniciar sesión.");
     }
@@ -166,6 +176,7 @@ async function handleSubmit() {
               v-model="captchaToken"
             />
             <p role="alert" v-if="error" class="login__error">{{ error }}</p>
+            <ReenviarConfirmacion v-if="sinConfirmar" :email="email" />
             <button type="submit" class="btn btn--primary">Entrar</button>
           </form>
         </Transition>
