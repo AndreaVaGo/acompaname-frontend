@@ -18,8 +18,8 @@ describe("Solicitudes: cajas y botones con la paleta de la marca", () => {
     expect(historial).toMatch(/\.historial__detalles\s*\{[^}]*background-color:\s*var\(--color-soft-bg\)/);
   });
 
-  test("el botón de chat lleva borde azul oscuro y el de aceptar es azul oscuro", () => {
-    expect(tarjeta).toMatch(/\.solicitudes__chat-fila\s*\{[^]*?border:\s*1px solid var\(--color-accent-dark\)/);
+  test("el botón de chat es azul oscuro relleno con texto blanco, y el de aceptar es azul oscuro", () => {
+    expect(tarjeta).toMatch(/\.solicitudes__chat-fila\s*\{[^]*?background-color:\s*var\(--color-accent-dark\);[^}]*border:\s*1px solid var\(--color-accent-dark\);[^}]*color:\s*var\(--color-white\)/);
     expect(tarjeta).toMatch(/\.solicitudes__btn-aceptar\s*\{[^}]*background-color:\s*var\(--color-accent-dark\)/);
   });
 
