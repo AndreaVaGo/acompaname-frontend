@@ -11,7 +11,7 @@ Final project of the Full Stack Web Development bootcamp (850 h) at **Factoría 
 ![Vue](https://img.shields.io/badge/Vue-3-42b883) ![Vite](https://img.shields.io/badge/Vite-8-646CFF) ![Pinia](https://img.shields.io/badge/Pinia-state-yellow) ![Vitest](https://img.shields.io/badge/tests-Vitest-success) ![E2E](https://img.shields.io/badge/e2e-Playwright-45ba4b) ![Responsive](https://img.shields.io/badge/responsive-768px-blue)
 
 > [!TIP]
-> 📚 **Full documentation is in the [project wiki](https://github.com/AndreaVaGo/acompaname-frontend/wiki).** This README has what you need to understand, run and test the frontend; the details (decisions, design, diagrams and tests) are in the wiki.
+> 📚 **Full documentation is in the [project wiki](https://github.com/AndreaVaGo/xuntinos-frontend/wiki).** This README has what you need to understand, run and test the frontend; the details (decisions, design, diagrams and tests) are in the wiki.
 
 ---
 
@@ -88,10 +88,10 @@ Any visitor can read the **legal notice**, the **privacy policy** and the **term
 
 ```bash
 # Clone the repository
-git clone https://github.com/AndreaVaGo/acompaname-frontend.git
+git clone https://github.com/AndreaVaGo/xuntinos-frontend.git
 
 # Enter the project folder
-cd acompaname-frontend
+cd xuntinos-frontend
 
 # Install dependencies
 npm install
@@ -300,7 +300,7 @@ Some of the main decisions:
 - 🗑️ **Inline confirmation** when deleting a review, instead of a pop-up.
 - ♿ **Accessibility**: labels, `aria-label` on calendar cells, focus handling and motion-aware animations (covered by tests).
 
-👉 All the decisions and the way of working: [Technical decisions](https://github.com/AndreaVaGo/acompaname-frontend/wiki/Decisiones-tecnicas).
+👉 All the decisions and the way of working: [Technical decisions](https://github.com/AndreaVaGo/xuntinos-frontend/wiki/Decisiones-tecnicas).
 
 ---
 
@@ -316,7 +316,7 @@ Design process: sketches → wireframes → mockups → prototype, for mobile, t
 |---|---|
 | ![admin panel on desktop](docs/screenshots/admin-escritorio.png) | ![admin panel on mobile](docs/screenshots/admin-movil.png) |
 
-👉 Sketches, mockups and all the app screenshots: [Design and screenshots](https://github.com/AndreaVaGo/acompaname-frontend/wiki/Diseno-y-capturas).
+👉 Sketches, mockups and all the app screenshots: [Design and screenshots](https://github.com/AndreaVaGo/xuntinos-frontend/wiki/Diseno-y-capturas).
 
 ---
 
@@ -324,7 +324,7 @@ Design process: sketches → wireframes → mockups → prototype, for mobile, t
 
 Frontend architecture, navigation flow, use cases, sequence diagrams (sign up and login, requesting a service), entity-relationship diagram and class diagram, all in Mermaid and rendered directly on GitHub.
 
-👉 [Technical diagrams](https://github.com/AndreaVaGo/acompaname-frontend/wiki/Diagramas-tecnicos)
+👉 [Technical diagrams](https://github.com/AndreaVaGo/xuntinos-frontend/wiki/Diagramas-tecnicos)
 
 ---
 
@@ -342,7 +342,7 @@ npm run test:e2e       # e2e tests (with the backend running)
 ![Frontend test results](docs/screenshots/tests-frontend.png)
 ![Frontend test coverage](docs/screenshots/cobertura-frontend.png)
 
-👉 What each test folder checks, and the e2e tests: [Tests](https://github.com/AndreaVaGo/acompaname-frontend/wiki/Tests).
+👉 What each test folder checks, and the e2e tests: [Tests](https://github.com/AndreaVaGo/xuntinos-frontend/wiki/Tests).
 
 ---
 
@@ -365,8 +365,8 @@ npm run test:e2e       # e2e tests (with the backend running)
 
 | Resource | Link |
 |---|---|
-| 🍃 Backend repository | https://github.com/AndreaVaGo/acompaname-backend |
-| 🖥️ Frontend repository | https://github.com/AndreaVaGo/acompaname-frontend |
+| 🍃 Backend repository | https://github.com/AndreaVaGo/xuntinos-backend |
+| 🖥️ Frontend repository | https://github.com/AndreaVaGo/xuntinos-frontend |
 | 📊 Project management (JIRA) | https://saludosalamanecer-1780468848301.atlassian.net/jira/software/projects/ACOM/boards/34/timeline?rangeMode=MONTHS |
 | 🎨 Design in Figma | https://www.figma.com/design/iNrrCJOe6CkQXTxhGzK7rj/Acomp%C3%A1%C3%B1ame |
 | 💜 Prototype (Lovable) | https://care-connection-hub-18.lovable.app |
