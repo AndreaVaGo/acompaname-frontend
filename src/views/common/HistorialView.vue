@@ -177,7 +177,9 @@ function textoEstado(estado) {
 .historial__grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: var(--gap-md);
+  /* El espacio entre filas lo pone cada tarjeta con su margen inferior (ver más abajo) */
+  column-gap: var(--gap-md);
+  row-gap: 0;
 }
 
 /* Tarjeta blanca lisa, como en el prototipo */
@@ -189,6 +191,7 @@ function textoEstado(estado) {
   border-top: 5px solid var(--color-border);
   border-radius: 20px;
   padding: 22px 24px;
+  margin-bottom: var(--gap-md);
 }
 
 /* El color de la línea de arriba cambia según el estado de la solicitud */
@@ -284,9 +287,17 @@ function textoEstado(estado) {
   border-top: 1px solid var(--color-border);
   padding-top: 16px;
 
-  /* "Dejar valoración" es un enlace con forma de botón: sin subrayado */
+  /* "Dejar valoración" es un enlace con forma de botón: sin subrayado, y en bloque
+     para que su relleno empuje y no quede pegado a la línea de arriba */
   & .btn {
+    display: inline-block;
     text-decoration: none;
+  }
+
+  /* Valorar es lo que queda por hacer: va en ocre, el color de "pendiente" */
+  & .btn--primary {
+    background-color: var(--color-accent);
+    color: var(--color-text);
   }
 }
 
@@ -294,6 +305,38 @@ function textoEstado(estado) {
   color: var(--color-accent-dark);
   font-weight: bold;
   font-size: 0.9rem;
+}
+
+/* Alineación: las tarjetas de una misma fila comparten las alturas de cada parte
+   (título, etiquetas, recuadro de datos y pie). Si una tarjeta tiene menos etiquetas,
+   queda un hueco y el recuadro de datos empieza y acaba a la misma altura que el de al lado.
+   Se usa una sub-rejilla de 5 filas; los navegadores antiguos mantienen la columna normal. */
+@supports (grid-template-rows: subgrid) {
+  .historial__card {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  .historial__card-top {
+    grid-row: 1;
+  }
+  .historial__paciente {
+    grid-row: 2;
+  }
+  .historial__necesidades {
+    grid-row: 3;
+    /* Las etiquetas se quedan arriba con su tamaño; el espacio que sobra queda en blanco */
+    align-content: flex-start;
+  }
+  .historial__detalles {
+    grid-row: 4;
+  }
+  .historial__footer {
+    grid-row: 5;
+    align-self: end;
+  }
 }
 
 .historial__error {
