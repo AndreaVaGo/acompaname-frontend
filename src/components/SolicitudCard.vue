@@ -619,6 +619,12 @@ const avisoDireccion = computed(
   }
 }
 
+/* Valorar (o pagar) es lo que le queda por hacer a la familia: va en ocre, el color de "pendiente" */
+.solicitudes__acciones .btn--primary {
+  background-color: var(--color-accent);
+  color: var(--color-text);
+}
+
 /* Fila del chat: va aparte de los botones de acción para no mezclarse con ellos */
 .solicitudes__chat-fila {
   display: flex;
@@ -626,15 +632,15 @@ const avisoDireccion = computed(
   margin-top: auto;
   padding-top: 12px;
 
-  /* Botón con borde azul oscuro, como "Ver perfil" en la búsqueda */
+  /* Botón relleno en azul oscuro: así se distingue de las acciones pendientes, que van en ocre */
   & .btn {
     flex: 1;
     padding: 12px;
     text-align: center;
     text-decoration: none;
-    background-color: var(--color-white);
+    background-color: var(--color-accent-dark);
     border: 1px solid var(--color-accent-dark);
-    color: var(--color-accent-dark);
+    color: var(--color-white);
     font-weight: bold;
     transition:
       background-color var(--dur-fast) var(--ease-out),
@@ -642,8 +648,7 @@ const avisoDireccion = computed(
   }
 
   & .btn:hover {
-    background-color: var(--color-accent-dark);
-    color: var(--color-white);
+    filter: brightness(0.95);
   }
 }
 
@@ -652,11 +657,7 @@ const avisoDireccion = computed(
   margin-top: 0;
 }
 
-/* Con mensajes sin leer el botón se llena de azul oscuro y sale un círculo ocre con el número */
-.solicitudes__chat-fila .solicitudes__chat--nuevo {
-  background-color: var(--color-accent-dark);
-  color: var(--color-white);
-}
+/* Con mensajes sin leer sale un círculo ocre con el número, junto a la palabra Chat */
 
 .solicitudes__chat-nuevos {
   display: inline-block;
@@ -680,6 +681,12 @@ const avisoDireccion = computed(
   background-color: var(--color-white);
   color: var(--color-text);
   border: 1px solid var(--color-accent);
+}
+
+/* Marcar como completada es lo que le queda por hacer a la persona cuidadora: ocre, el color de "pendiente" */
+.solicitudes__completar {
+  background-color: var(--color-accent);
+  color: var(--color-text);
 }
 
 .solicitudes__btn-aceptar:hover,
