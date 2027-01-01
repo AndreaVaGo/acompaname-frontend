@@ -1,6 +1,6 @@
 <script setup>
 import { ref, watch, onMounted, nextTick } from "vue";
-import { RouterLink, useRouter, useRoute } from "vue-router";
+import { RouterLink, useRoute } from "vue-router";
 import AuthRepository from "@/repositories/AuthRepository";
 import RoleRepository from "../../repositories/RoleRepository";
 import { mensajeDeError } from "@/utils/mensajeDeError";
@@ -11,6 +11,7 @@ import {
   hayErrores,
 } from "@/utils/erroresDeCampos";
 import CampoPassword from "@/components/CampoPassword.vue";
+import ReenviarConfirmacion from "@/components/ReenviarConfirmacion.vue";
 import PantallaConFoto from "@/components/PantallaConFoto.vue";
 import CaptchaTurnstile from "@/components/CaptchaTurnstile.vue";
 import { captchaActivo } from "@/utils/captcha";
@@ -47,7 +48,8 @@ const captchaToken = ref("");
 const captchaRef = ref(null);
 
 const authRepository = new AuthRepository();
-const router = useRouter();
+// Cuando el registro va bien, se enseña "Revisa tu correo" en vez del formulario (ACOM-266)
+const registrado = ref(false);
 const roleRepository = new RoleRepository();
 const rolesDisponibles = ref([]);
 
@@ -133,7 +135,7 @@ async function handleSubmit() {
 
   try {
     await authRepository.register(datos);
-    router.push("/login");
+    registrado.value = true;
   } catch (err) {
     // El token del CAPTCHA ya se ha usado: se pide uno nuevo
     captchaRef.value?.reiniciar();
@@ -160,8 +162,21 @@ async function handleSubmit() {
   <PantallaConFoto modo="registro">
     <div class="register">
       <div class="register__wrapper">
-        <h1>Crear cuenta</h1>
-        <div class="register__box">
+        <h1>{{ registrado ? "Revisa tu correo" : "Crear cuenta" }}</h1>
+        <div v-if="registrado" class="register__hecho" data-testid="revisa-correo">
+          <p class="register__exito" role="status">
+            Te hemos enviado un enlace a <strong>{{ email }}</strong>. Púlsalo para confirmar que el
+            correo es tuyo; hasta entonces no podrás iniciar sesión.
+          </p>
+          <p class="register__ayuda">
+            Si no lo ves, mira en la carpeta de spam. El enlace caduca en 24 horas.
+          </p>
+          <ReenviarConfirmacion :email="email" />
+          <RouterLink to="/login" class="btn btn--primary register__volver"
+            >Ir a iniciar sesión</RouterLink
+          >
+        </div>
+        <div v-else class="register__box">
           <p class="register__demo" role="note" data-testid="aviso-demostracion">
             <strong>Proyecto de demostración.</strong> No introduzcas datos reales: usa datos
             inventados.
@@ -329,7 +344,7 @@ async function handleSubmit() {
           </form>
         </div>
 
-        <p class="register__switch">
+        <p v-if="!registrado" class="register__switch">
           ¿Ya tienes cuenta? <RouterLink to="/login">Iniciar sesión</RouterLink>
         </p>
       </div>
@@ -338,6 +353,23 @@ async function handleSubmit() {
 </template>
 
 <style scoped>
+.register__exito {
+  background-color: var(--color-secondary-bg);
+  border: 1px solid var(--color-secondary);
+  color: var(--color-secondary);
+  font-size: 0.95rem;
+  padding: 12px 14px;
+  border-radius: var(--radius-input);
+  margin: 0 0 16px;
+}
+
+.register__volver {
+  display: block;
+  text-align: center;
+  padding: 14px;
+  text-decoration: none;
+}
+
 .register {
   display: flex;
   align-items: flex-start;

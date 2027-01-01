@@ -102,7 +102,8 @@ describe('RegisterView con CAPTCHA', () => {
 
     expect(registrar.mock.calls[0][0].captchaToken).toBe('token-captcha')
     expect(registrar.mock.calls[0][0].rolesIds).toEqual([4])
-    expect(push).toHaveBeenCalledWith('/login')
+    expect(push).not.toHaveBeenCalled()
+    expect(wrapper.text()).toContain('Revisa tu correo')
   })
 
   test('si el registro falla se pide un CAPTCHA nuevo', async () => {

@@ -90,7 +90,7 @@ describe('RegisterView', () => {
     )
   })
 
-  test('registra a una familia con el id de su rol y va al login', async () => {
+  test('registra a una familia con el id de su rol y enseña que revise el correo', async () => {
     const registrar = vi
       .spyOn(AuthRepository.prototype, 'register')
       .mockResolvedValue({})
@@ -110,7 +110,8 @@ describe('RegisterView', () => {
       aceptaTerminos: true,
       rolesIds: [4],
     })
-    expect(push).toHaveBeenCalledWith('/login')
+    expect(push).not.toHaveBeenCalled()
+    expect(wrapper.text()).toContain('Revisa tu correo')
   })
 
   test('al elegir cuidador se registra con el id del rol cuidador', async () => {
@@ -235,13 +236,14 @@ describe('RegisterView', () => {
     const wrapper = await montarVista()
 
     await rellenarFormulario(wrapper)
+    // Se comprueba antes de enviar: después del registro el formulario ya no se ve
+    expect(
+      wrapper.findAll('.register__role')[1].classes()
+    ).toContain('register__role--active')
     await wrapper.find('form').trigger('submit')
     await esperar()
 
     expect(registrar.mock.calls[0][0].rolesIds).toEqual([5])
-    expect(
-      wrapper.findAll('.register__role')[1].classes()
-    ).toContain('register__role--active')
   })
 
   test('si la contraseña es débil, dice qué le falta y no registra', async () => {

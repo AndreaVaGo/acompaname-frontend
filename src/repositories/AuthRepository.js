@@ -82,4 +82,32 @@ export default class AuthRepository extends Repository {
       await lanzarError(response, "No se pudo cambiar la contraseña", true);
     }
   }
+
+  // Confirma el correo con el token del enlace que llegó al registrarse (ACOM-266).
+  // Si va bien, el servidor contesta 204 (sin cuerpo)
+  async confirmarEmail(token) {
+    const response = await fetch(`${this.uri}/confirmar-email`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token }),
+    });
+    // true: es una ruta pública, un 401 aquí nunca es una sesión caducada
+    if (!response.ok) {
+      await lanzarError(response, "No se pudo confirmar el correo", true);
+    }
+  }
+
+  // Pide otro enlace de confirmación. El servidor contesta siempre lo mismo,
+  // exista o no el correo, y devuelve un texto (no un JSON)
+  async reenviarConfirmacion(email) {
+    const response = await fetch(`${this.uri}/reenviar-confirmacion`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+    if (!response.ok) {
+      await lanzarError(response, "No se pudo reenviar el correo", true);
+    }
+    return await response.text();
+  }
 }
