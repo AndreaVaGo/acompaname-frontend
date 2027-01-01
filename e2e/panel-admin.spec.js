@@ -3,7 +3,7 @@ import { iniciarSesion } from "./helpers/auth.js";
 
 // Cuenta del administrador de pruebas (la que crea el back con ADMIN_EMAIL y ADMIN_PASSWORD).
 // Se puede cambiar con variables de entorno sin tocar el código.
-const EMAIL_ADMIN = process.env.ADMIN_E2E_EMAIL || "admin.prueba@acompaname.com";
+const EMAIL_ADMIN = process.env.ADMIN_E2E_EMAIL || "admin.prueba@xuntinos.es";
 const PASSWORD_ADMIN = process.env.ADMIN_E2E_PASSWORD || "Prueba1234";
 
 // Botón del menú lateral del panel

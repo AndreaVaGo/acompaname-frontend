@@ -16,4 +16,4 @@ Disallow: /cambiar-password
 Disallow: /historial
 
 # La dirección es de ejemplo hasta publicar la web
-Sitemap: https://acompaname.example/sitemap.xml
+Sitemap: https://xuntinos.es/sitemap.xml
